@@ -1,0 +1,411 @@
+--------- beginning of main
+12-02 04:53:42.082  6750 31642 I PersonalSafety: ConnectivityProtectionLockingIntentOperation: cancelled task [CONTEXT service_id=310 ]
+12-02 04:53:42.093  6750 31641 I MultiDeviceSwitchIntentOp: Multi-device fast switch flag is disabled; ignoring intent.
+--------- beginning of events
+12-02 04:53:42.096   645   756 I input_focus: [Focus entering 3c5f2c2 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity,reason=Window became focusable. Previous reason: NOT_VISIBLE]
+12-02 04:53:42.096 31566 31566 I input_focus: ViewRootImpl focus=true for dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity
+--------- beginning of system
+12-02 04:53:42.100   645   766 I ImeTracker: dev.hingeprobe.subject_app:fa9b3a0: onRequestHide at ORIGIN_SERVER reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR fromUser false userId 0 displayId 0
+12-02 04:53:42.107  6750 31641 I NearbyMediums: ModuleInitializer handles incoming intent android.intent.action.USER_PRESENT
+12-02 04:53:42.108  6750  6750 I RCNIntentOperation: RCN is disabled on this network.
+12-02 04:53:42.108   645  1364 W ActivityManager: Skipping manifest association check for null package. SourceUid: 10227, SourcePkg: null, TargetUid: 10227, TargetPkg: com.google.android.gms
+12-02 04:53:42.108 31566 31566 D InsetsController: hide(ime())
+12-02 04:53:42.109 31566 31566 I ImeTracker: dev.hingeprobe.subject_app:fa9b3a0: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-02 04:53:42.112   645   766 W InputChannel-JNI: Channel already disposed.
+12-02 04:53:42.131  6750  6750 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsApiService }
+12-02 04:53:42.131  6750  6750 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsApiService }
+12-02 04:53:42.141  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2159 
+12-02 04:53:42.142  6607  6607 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 0, locked = false
+12-02 04:53:42.145  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1434 onStartInput(EditorInfo{EditorInfo{packageName=dev.hingeprobe.subject_app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-02 04:53:42.145  6607  6607 W AndroidIME: LatinIMEBase.updateInputViewCoverNavigation():317 Null input view, cannot update padding!
+12-02 04:53:42.146  6607  6607 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 1, locked = false
+12-02 04:53:42.147   645  1357 W PackageConfigPersister: App-specific configuration not found for packageName: dev.hingeprobe.subject_app and userId: 0
+12-02 04:53:42.157   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:42.174   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:42.178   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:42.296  7739  7761 I jank_cuj_events_end_request: [39,1796169222296335000,2415862084026,2415862084068]
+12-02 04:53:42.312   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:53:42.312   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:53:42.312   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:53:42.446  7739  7739 D KeyguardUnlock: surfaceBehindEntryAnimator#onAnimationEnd
+12-02 04:53:42.446  7739  7739 D KeyguardViewMediator: exitKeyguardAndFinishSurfaceBehindRemoteAnimation
+12-02 04:53:42.446  7739  7761 I jank_cuj_events_end_request: [29,1796169222446676000,2416012425401,2416012425860]
+12-02 04:53:42.468  7739  7739 D DismissCallbackRegistry: notifyDismissSucceeded(0)
+12-02 04:53:42.468  7739  7739 D KeyguardViewMediator: skip hideKeyguardViewAfterRemoteAnimation dismissFromSwipe=false wasShowing=false
+12-02 04:53:42.471  7739  7739 D KeyguardService: Finish IRemoteAnimationRunner.
+12-02 04:53:42.487  1376  1376 D CannedAnimCoordinator: Wrong controller access from o7.t@ed503f4, actual provider null
+12-02 04:53:42.487  1376  1376 D CannedAnimCoordinator: Wrong controller access from o7.t@ed503f4, actual provider null
+12-02 04:53:42.487  7739  7756 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#389) android.os.BinderProxy@3521330@0
+12-02 04:53:42.497   645  1357 I wm_set_keyguard_occluded: [0,0,0,setOccluded]
+12-02 04:53:42.497  7739  7832 D KeyguardService: setOccluded(false)
+12-02 04:53:42.497  7739  7832 D KeyguardViewMediator: setOccluded(false)
+12-02 04:53:42.498  7739  7756 V WindowManagerShell: Track 0 became idle
+12-02 04:53:42.498  7739  7756 V WindowManagerShell: All active transition animations finished
+12-02 04:53:42.500   645   664 V WindowManager: Finish Transition (#389): created at 12-02 04:53:40.763 collect-started=0.031ms request-sent=0.06ms started=25.924ms ready=25.915ms sent=857.801ms commit=143.917ms finished=1728.75ms
+12-02 04:53:42.501  7739  7739 D KeyguardViewMediator: handleSetOccluded(false)
+12-02 04:53:42.501  7739  7739 I sysui_keyguard: [0,0]
+12-02 04:53:42.501  7739  7739 D KeyguardViewMediator: KeyguardViewMediator queue processing message: SET_OCCLUDED
+12-02 04:53:42.501  7739  7761 I jank_cuj_events_cancel_request: [23,1796169222501707000,2416067456401,2416067456651]
+12-02 04:53:42.502   645   659 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 16
+12-02 04:53:42.502   645   660 E AppOps  : attributionTag  not declared in manifest of com.android.systemui
+12-02 04:53:42.503   645   659 E AppOps  : attributionTag  not declared in manifest of com.android.systemui
+12-02 04:53:42.503   645  2297 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 16
+12-02 04:53:42.547  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:date +"%m-%d %H:%M:%S.000"'
+12-02 04:53:42.575   487   579 D AudioFlinger: mixer(0xb4007e5377213790) throttle end: throttle time(14)
+12-02 04:53:42.612   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:53:42.612   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:53:42.612   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:53:42.678  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:am crash dev.hingeprobe.subject_app'
+12-02 04:53:42.693   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:42.701   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:42.713   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:42.723   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:42.744   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:42.783   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:42.783   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:42.783   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:42.810   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:42.810   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:42.811   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:42.816 31566 31566 D AndroidRuntime: Shutting down VM
+--------- beginning of crash
+12-02 04:53:42.816 31566 31566 E AndroidRuntime: FATAL EXCEPTION: main
+12-02 04:53:42.816 31566 31566 E AndroidRuntime: Process: dev.hingeprobe.subject_app, PID: 31566
+12-02 04:53:42.816 31566 31566 E AndroidRuntime: android.app.RemoteServiceException$CrashedByAdbException: shell-induced crash
+12-02 04:53:42.816 31566 31566 E AndroidRuntime: 	at android.app.ActivityThread.throwRemoteServiceException(ActivityThread.java:2581)
+12-02 04:53:42.816 31566 31566 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mthrowRemoteServiceException(ActivityThread.java:0)
+12-02 04:53:42.816 31566 31566 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2950)
+12-02 04:53:42.816 31566 31566 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:142)
+12-02 04:53:42.816 31566 31566 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:125)
+12-02 04:53:42.816 31566 31566 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:296)
+12-02 04:53:42.816 31566 31566 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:397)
+12-02 04:53:42.816 31566 31566 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9523)
+12-02 04:53:42.816 31566 31566 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-02 04:53:42.816 31566 31566 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+12-02 04:53:42.816 31566 31566 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:939)
+12-02 04:53:42.817   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:42.817   645  1364 I am_crash: [31566,0,dev.hingeprobe.subject_app,547995204,android.app.RemoteServiceException$CrashedByAdbException,shell-induced crash,ActivityThread.java,2581,0]
+12-02 04:53:42.858   645 31657 I DropBoxManagerService: add tag=data_app_crash isTagEnabled=true flags=0x2
+12-02 04:53:42.868   645  1364 W ActivityTaskManager:   Force finishing activity dev.hingeprobe.subject_app/.MainActivity
+12-02 04:53:42.869   645  1364 W TransitionChain: Combining AR.finish-force-crash into #390(CLOSE|R|0x10) from finishTopCrash
+12-02 04:53:42.878   645  1364 I wm_finish_activity: [0,252436304,36,dev.hingeprobe.subject_app/.MainActivity,force-crash]
+12-02 04:53:42.883   645  1364 I wm_pause_activity: [0,252436304,dev.hingeprobe.subject_app/.MainActivity,userLeaving=false,finish]
+12-02 04:53:42.892   645  1364 I sysui_multi_action: [757,316,758,4,759,-1]
+12-02 04:53:42.893 31566 31566 I Process : Sending signal. PID: 31566 SIG: 9
+12-02 04:53:42.896   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:42.903   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:42.914   645  1364 E AppOps  : attributionTag  not declared in manifest of com.android.systemui
+12-02 04:53:42.915  7739  7756 V WindowManagerShell: Transition requested (#390): android.os.BinderProxy@fd58c8f TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=36 effectiveUid=10229 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.hingeprobe.subject_app/.MainActivity } baseActivity=ComponentInfo{dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity} topActivity=ComponentInfo{dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity} origActivity=null realActivity=ComponentInfo{dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=2414331 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@ef27b30} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{45a9b1c dev.hingeprobe.subject_app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= true topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 2076, 2152) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 16, debugId = 390 }
+12-02 04:53:42.915  7739  7756 W DisconnectHandler: No disconnect change found in the transition, not handling request.
+12-02 04:53:42.915  7739  7756 V ShellDesktopMode: DesktopTasksController: skipping handleRequest reason=triggerTask's display doesn't support desktop mode
+12-02 04:53:42.920  7739  7764 I viewroot_draw_event: [VRI[subject_app]67f32c7,Not drawing due to not visible. Reason=View.GONE]
+12-02 04:53:42.927   645  2297 E AppOps  : attributionTag  not declared in manifest of com.android.systemui
+12-02 04:53:42.932  7739  7764 W FrameTracker: Missed App frame:jankTypeLegacy: UNKNOWN: 3, jankTypeExperimental: UNKNOWN: 3, vsyncId: 226890, totalDuration: 86045141, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-02 04:53:42.932  7739  7764 W FrameTracker: Missed SF frame:jankTypeLegacy: UNKNOWN: 3, jankTypeExperimental: UNKNOWN: 3, vsyncId: 226890, totalDuration: 86045141, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-02 04:53:42.932  7739  7764 W FrameTracker: Missed App frame:jankTypeLegacy: JANK_APPLICATION, jankTypeExperimental: UNKNOWN: 3, vsyncId: 226898, totalDuration: 149409012, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-02 04:53:42.932  7739  7764 W FrameTracker: Missed App frame:jankTypeLegacy: UNKNOWN: 3, jankTypeExperimental: UNKNOWN: 3, vsyncId: 226941, totalDuration: 168422961, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-02 04:53:42.932  7739  7764 W FrameTracker: Missed SF frame:jankTypeLegacy: UNKNOWN: 3, jankTypeExperimental: UNKNOWN: 3, vsyncId: 226941, totalDuration: 168422961, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-02 04:53:42.932  7739  7764 W FrameTracker: Missed App frame:jankTypeLegacy: JANK_APPLICATION, jankTypeExperimental: UNKNOWN: 3, vsyncId: 226963, totalDuration: 205582602, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-02 04:53:42.932  7739  7764 W FrameTracker: Missed App frame:jankTypeLegacy: UNKNOWN: 3, jankTypeExperimental: UNKNOWN: 3, vsyncId: 227015, totalDuration: 302975772, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-02 04:53:42.932  7739  7764 W FrameTracker: Missed SF frame:jankTypeLegacy: UNKNOWN: 3, jankTypeExperimental: UNKNOWN: 3, vsyncId: 227015, totalDuration: 302975772, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-02 04:53:42.932  7739  7764 W FrameTracker: Missed App frame:jankTypeLegacy: UNKNOWN: 3, jankTypeExperimental: UNKNOWN: 3, vsyncId: 227061, totalDuration: 308720778, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-02 04:53:42.932  7739  7764 W FrameTracker: Missed SF frame:jankTypeLegacy: UNKNOWN: 3, jankTypeExperimental: UNKNOWN: 3, vsyncId: 227061, totalDuration: 308720778, CUJ=J<SPLASHSCREEN_EXIT_ANIM>
+12-02 04:53:42.937  7739  7746 W System  : A resource failed to call release. 
+12-02 04:53:42.937  7739  7746 W System  : A resource failed to call release. 
+12-02 04:53:42.937  7739  7746 W System  : A resource failed to call release. 
+12-02 04:53:42.938  7739  7746 W System  : A resource failed to call release. 
+12-02 04:53:42.938  7739  7746 W System  : A resource failed to call release. 
+12-02 04:53:42.938  7739  7746 W System  : A resource failed to call release. 
+12-02 04:53:42.940  7739  7746 W System  : A resource failed to call release. 
+12-02 04:53:42.940  7739  7746 W System  : A resource failed to call release. 
+12-02 04:53:42.940  7739  7746 W System  : A resource failed to call release. 
+12-02 04:53:42.940  7739  7746 W System  : A resource failed to call release. 
+12-02 04:53:42.940  7739  7746 W System  : A resource failed to call release. 
+12-02 04:53:42.945  7739  7746 W System  : A resource failed to call release. 
+12-02 04:53:42.945  7739  7746 W System  : A resource failed to call release. 
+12-02 04:53:42.945  7739  7746 W System  : A resource failed to call release. 
+12-02 04:53:42.945  7739  7746 W System  : A resource failed to call release. 
+12-02 04:53:42.945  7739  7746 W System  : A resource failed to call release. 
+12-02 04:53:42.945  7739  7746 W System  : A resource failed to call release. 
+12-02 04:53:42.945  7739  7746 W System  : A resource failed to call release. 
+12-02 04:53:42.945  7739  7746 W System  : A resource failed to call release. 
+12-02 04:53:42.961   645   756 W InputDispatcher: channel '3c5f2c2 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-02 04:53:42.961   645   756 E InputDispatcher: channel '3c5f2c2 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity' ~ Channel is unrecoverably broken and will be disposed!
+12-02 04:53:42.961   645   756 I WindowManager: WINDOW DIED Window{3c5f2c2 u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}
+12-02 04:53:42.968   645   726 I WindowManager: WIN DEATH: Window{3c5f2c2 u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity EXITING}
+12-02 04:53:42.968   645  2393 I ImeTracker: dev.hingeprobe.subject_app:a6ae75d1: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false userId 0 displayId 0
+12-02 04:53:42.969   645  2393 I ImeTracker: dev.hingeprobe.subject_app:a6ae75d1: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-02 04:53:42.970  6607  6607 W InputChannel-JNI: Channel already disposed.
+12-02 04:53:42.970   645   724 I ActivityManager: Process dev.hingeprobe.subject_app (pid 31566) has died: fg  TOP 
+12-02 04:53:42.970   645   724 I am_proc_died: [0,31566,dev.hingeprobe.subject_app,0,2]
+12-02 04:53:42.974   436   436 I Zygote  : Process 31566 exited due to signal 9 (Killed)
+12-02 04:53:42.977   645   675 I libprocessgroup: Removed cgroup /sys/fs/cgroup/apps/uid_10229/pid_31566
+12-02 04:53:42.977   645   724 I am_uid_stopped: 10229
+12-02 04:53:42.980   645   724 W TransitionChain: Combining appDied into #390(CLOSE|R|0x10) from finishTopCrash
+12-02 04:53:42.981   645   724 I wm_set_resumed_activity: [0,com.google.android.apps.nexuslauncher/.NexusLauncherActivity,resumeTopActivity - onActivityStateChanged]
+12-02 04:53:42.981   645   724 I wm_resume_activity: [0,212408956,3,com.google.android.apps.nexuslauncher/.NexusLauncherActivity]
+12-02 04:53:42.985   487   568 I APM_AudioPolicyManager: getNewOutputDevices io 13 recent device override {AUDIO_DEVICE_OUT_SPEAKER, @:}
+12-02 04:53:42.997   645   724 V WindowManager: Defer transition id=390 for TaskFragmentTransaction=android.os.Binder@a3f8ca4
+12-02 04:53:43.002   645   667 W ActivityManager: setHasOverlayUi called on unknown pid: 31566
+12-02 04:53:43.006  7739  7756 V RecentTasksController: Notify recent tasks changed
+12-02 04:53:43.008  6750  6884 I NearbyDiscovery: (REDACTED) FastPairHandler: Received action %s
+12-02 04:53:43.008  6750  6884 I NearbyDiscovery: FastPairController: onSystemStateChanged: skip due to flag disabled [CONTEXT service_id=265 ]
+12-02 04:53:43.015   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:53:43.015   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:53:43.015   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:53:43.035   645   667 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+12-02 04:53:43.120   645  1015 I AdbWifiNetworkMonitor: Wi-Fi network available
+12-02 04:53:43.120   645  1015 I AdbWifiNetworkMonitor: Received the same Wi-Fi SSID. Ignoring.
+12-02 04:53:43.161  6750 31641 I MultiDeviceSwitchIntentOp: Multi-device fast switch flag is disabled; ignoring intent.
+12-02 04:53:43.162  6750 31641 I NearbyMediums: ModuleInitializer handles incoming intent android.intent.action.USER_PRESENT
+12-02 04:53:43.163  6750  6750 I RCNIntentOperation: RCN is disabled on this network.
+12-02 04:53:43.165   645  2316 W ActivityManager: Skipping manifest association check for null package. SourceUid: 10227, SourcePkg: null, TargetUid: 10227, TargetPkg: com.google.android.gms
+12-02 04:53:43.198  1376  1376 I wm_on_restart_called: [212408956,com.google.android.apps.nexuslauncher.NexusLauncherActivity,performRestart,1]
+12-02 04:53:43.198  1376  1376 D BaseActivity: Launcher flags updated: [state_started] +[state_started]
+12-02 04:53:43.198  1376  1376 I wm_on_start_called: [212408956,com.google.android.apps.nexuslauncher.NexusLauncherActivity,handleStartActivity,0]
+12-02 04:53:43.199  1376  1376 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_user_active] +[state_resumed|state_user_active]
+12-02 04:53:43.199  1376  1376 I wm_on_resume_called: [212408956,com.google.android.apps.nexuslauncher.NexusLauncherActivity,RESUME_ACTIVITY,0]
+12-02 04:53:43.200  1376  1376 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: 190
+12-02 04:53:43.200  1376  1376 V TaskbarRecentAppsController: reloadRecentTasksIfNeeded: load recents tasks
+12-02 04:53:43.200  1376  1376 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_user_active] +[state_deferred_resumed]
+12-02 04:53:43.200  1376  1376 D StatsLog: LAUNCHER_ONRESUME
+12-02 04:53:43.200   645   985 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-02 04:53:43.201  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:53:43.201  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:53:43.201  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:53:43.201  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:53:43.201  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:53:43.202  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 04:53:43.204   645  1122 V WindowManager: Continue transition id=390 for TaskFragmentTransaction=android.os.Binder@a3f8ca4
+12-02 04:53:43.206  6750 31644 I PersonalSafety: ConnectivityProtectionLockingIntentOperation: cancelled task [CONTEXT service_id=310 ]
+12-02 04:53:43.208  1376  1376 D SmartspaceInteractor: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=6}
+12-02 04:53:43.212   645  1358 D WindowManager: setClientSurface Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#1716)/@0xee17028 for b0940f8 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity
+12-02 04:53:43.214  3002  3249 I AiAiEcho: AmbientDataPredictorImpl No tracked ambient data found for ID: null; for event type: 6, skipping event processing.
+12-02 04:53:43.215   645   668 I input_focus: [Focus request b0940f8 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity,reason=UpdateInputWindows]
+12-02 04:53:43.215  1376  1449 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+12-02 04:53:43.216  1376  1376 I Surface : Creating surface for consumer unnamed-1376-343 with slotExpansion=1 for 64 slots
+12-02 04:53:43.217  1376  1376 I Surface : Creating surface for consumer VRI[NexusLauncherActivity]#17(BLAST Consumer)17 with slotExpansion=1 for 64 slots
+12-02 04:53:43.217  1376  1376 I viewroot_draw_event: [VRI[NexusLauncherActivity]f325368,applyTransactionOnDraw applyImmediately]
+12-02 04:53:43.218  6750  6785 I NullBinder: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl, calling uid: 1000, calling pid: 0
+12-02 04:53:43.220  6750  6785 W libbinder.Binder: Large reply transaction of 1056768 bytes, interface descriptor , function: UNKNOWN_FUNCTION_NAME, code: 1, flags: 17
+12-02 04:53:43.222  1376  1376 D SsBaseTemplateCard: Date view text is empty
+12-02 04:53:43.223  1376  1376 D SsBaseTemplateCard: Passed-in item info is null
+12-02 04:53:43.223  1376  1376 D SsBaseTemplateCard: Passed-in item info is null
+12-02 04:53:43.223  1376  1376 D SsBaseTemplateCard: Passed-in item info is null
+12-02 04:53:43.223  1376  1376 D SsBaseTemplateCard: Passed-in item info is null
+12-02 04:53:43.223  1376  1376 I SsBaseTemplateCard: Secondary card pane is null
+12-02 04:53:43.224  1376  1376 D SmartspaceInteractor: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=SmartspaceTarget{mSmartspaceTargetId='date_card_794317_92634', mHeaderAction=null, mBaseAction=null, mCreationTimeMillis=0, mExpiryTimeMillis=0, mScore=0.0, mActionChips=[], mIconGrid=[], mFeatureType=1, mSensitive=false, mShouldShowExpanded=false, mSourceNotificationKey='null', mComponentName=ComponentInfo{com.google.android.apps.nexuslauncher/a9.x}, mUserHandle=UserHandle{0}, mAssociatedSmartspaceTargetId='null', mSliceUri=null, mWidget=null, mTemplateData=BaseTemplateData{mTemplateType=1, mPrimaryItem=null, mSubtitleItem=null, mSubtitleSupplementalItem=null, mSupplementalLineItem=null, mSupplementalAlarmItem=null, mLayoutWeight=0}, mRemoteViews=null}, mSmartspaceActionId='null', mEventType=3}
+12-02 04:53:43.224  1376  1376 D SmartspaceInteractor: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=SmartspaceTarget{mSmartspaceTargetId='date_card_794317_92634', mHeaderAction=null, mBaseAction=null, mCreationTimeMillis=0, mExpiryTimeMillis=0, mScore=0.0, mActionChips=[], mIconGrid=[], mFeatureType=1, mSensitive=false, mShouldShowExpanded=false, mSourceNotificationKey='null', mComponentName=ComponentInfo{com.google.android.apps.nexuslauncher/a9.x}, mUserHandle=UserHandle{0}, mAssociatedSmartspaceTargetId='null', mSliceUri=null, mWidget=null, mTemplateData=BaseTemplateData{mTemplateType=1, mPrimaryItem=null, mSubtitleItem=null, mSubtitleSupplementalItem=null, mSupplementalLineItem=null, mSupplementalAlarmItem=null, mLayoutWeight=0}, mRemoteViews=null}, mSmartspaceActionId='null', mEventType=2}
+12-02 04:53:43.224  1376  1376 D ShortcutAndWidgetContainer: appWidgetScale - [x,y]: [1.0,1.0]
+12-02 04:53:43.224  1376  1376 D NavigableAppWidgetHostView: updateScale - [fitScale,bounceScale]: [1.0,1.0]
+12-02 04:53:43.226  1376  1376 D b/387844520: calling updateRingPath from onSizeChanged
+12-02 04:53:43.226  1376  1376 D b/387844520: getOutlineOffsetX: measured width = 139, mNormalizedIconSize = 128, last updated width = 139
+12-02 04:53:43.226  1376  1376 D b/387844520: calling updateRingPath from onSizeChanged
+12-02 04:53:43.226  1376  1376 D b/387844520: getOutlineOffsetX: measured width = 139, mNormalizedIconSize = 128, last updated width = 139
+12-02 04:53:43.226  1376  1376 D b/387844520: calling updateRingPath from onSizeChanged
+12-02 04:53:43.226  1376  1376 D b/387844520: getOutlineOffsetX: measured width = 139, mNormalizedIconSize = 128, last updated width = 139
+12-02 04:53:43.226  1376  1376 I viewroot_draw_event: [VRI[NexusLauncherActivity]f325368,Start draw after previous draw not visible]
+12-02 04:53:43.226  1376  1376 D BaseDepthController: setSurface:
+12-02 04:53:43.226  1376  1376 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+12-02 04:53:43.226  1376  1376 D BaseDepthController: 	mBaseSurface: Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#1716)/@0x7a4ae7e
+12-02 04:53:43.226  1376  1376 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#1716)/@0x7a4ae7e applyImmediately: false
+12-02 04:53:43.226  1376  1376 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{795979c V.ED..... ......ID 0,0-2076,2152 #7f0a0486 app:id/workspace}, com.android.launcher3.Hotseat{1bcdfdf V.ED..... ......ID 0,1739-2076,2152 #7f0a01f6 app:id/hotseat}]
+12-02 04:53:43.229   645   991 D ConnectivityService: NetReassign [no changes] [c 0] [a 5] [i 1]
+12-02 04:53:43.230  6750 31620 I NearbyMediums: Wifi changed new SSID: "AndroidWifi"
+12-02 04:53:43.230  6750 31620 I NearbyMediums: WifiLanConnectivityInfo is not changed, skip notify.
+12-02 04:53:43.231  7739  7836 D WallpaperService: onVisibilityChanged(true): com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine@8988085
+12-02 04:53:43.231  3002  3249 I AiAiEcho: AmbientDataPredictorImpl No tracked ambient data found for ID: date_card_794317_92634; for event type: 3, skipping event processing.
+12-02 04:53:43.231  3002  3249 I AiAiEcho: AmbientDataPredictorImpl No tracked ambient data found for ID: date_card_794317_92634; for event type: 2, skipping event processing.
+12-02 04:53:43.241   491   575 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb400725008029630) with descriptor: '(not cached)'
+12-02 04:53:43.242   645   668 I wm_wallpaper_surface: [0,1,Window{b0940f8 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}]
+12-02 04:53:43.268  6750 31658 I DropBoxUtil: (REDACTED) Reading dropbox entry with tag %s and timestamp %d
+12-02 04:53:43.270  7739  7756 V RecentTasksController: generateList(getRecentTasks)
+12-02 04:53:43.270  7739  7756 V RecentTasksController: initializeDesksMap - allDeskIds: []
+12-02 04:53:43.270  7739  7756 V RecentTasksController: Task 36 is not an active desktop task
+12-02 04:53:43.270  7739  7756 V RecentTasksController: Added fullscreen task: 36
+12-02 04:53:43.270  7739  7756 V RecentTasksController: Task 35 is not an active desktop task
+12-02 04:53:43.270  7739  7756 V RecentTasksController: Added fullscreen task: 35
+12-02 04:53:43.270  7739  7756 V RecentTasksController: Task 9 is not an active desktop task
+12-02 04:53:43.270  7739  7756 V RecentTasksController: Added fullscreen task: 9
+12-02 04:53:43.270  7739  7756 V RecentTasksController: generateList - complete
+12-02 04:53:43.270  7739  7756 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=true, height=398
+12-02 04:53:43.271  1376  1447 D RecentTasksList: loadTasksInBackground - isDeviceLocked(0): false
+12-02 04:53:43.271  1376  1447 D RecentTasksList: getTasks - loadTasksInBackground: 191
+12-02 04:53:43.396   645   667 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{252436304 u0 dev.hingeprobe.subject_app/.MainActivity t36 f} isExiting}
+12-02 04:53:43.409  1376  1376 I viewroot_draw_event: [VRI[NexusLauncherActivity]f325368,reportDrawFinished seqId=4]
+12-02 04:53:43.415  1376  1376 D RecentTasksList: getTasks - updating mResultsUi: 191
+12-02 04:53:43.415  1376  1376 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_user_active] +[]
+12-02 04:53:43.415  1376  1376 I wm_on_top_resumed_gained_called: [212408956,com.google.android.apps.nexuslauncher.NexusLauncherActivity,topStateChangedWhenResumed]
+12-02 04:53:43.423  7739  7797 V WindowManagerShell: onTransitionReady(transaction=2770253935270)
+12-02 04:53:43.424  7739  7756 V WindowManagerShell: onTransitionReady (#390) android.os.BinderProxy@fd58c8f: {id=390 t=CLOSE f=0x10 trk=0 r=[0@Point(0, 0)] c=[
+12-02 04:53:43.424  7739  7756 V WindowManagerShell:         {m=CLOSE f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=36#1678)/@0xe0c8cfa sb=Rect(0, 0 - 2076, 2152) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 taskParent=-1 winMode=1 userId=0},
+12-02 04:53:43.424  7739  7756 V WindowManagerShell:         {m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#211)/@0x1a862ab sb=Rect(0, 0 - 2076, 2152) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 taskParent=-1 winMode=1 userId=0},
+12-02 04:53:43.424  7739  7756 V WindowManagerShell:         {m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{8bf3ff9}#37)/@0xe044d08 sb=Rect(0, 0 - 2076, 2152) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0}
+12-02 04:53:43.424  7739  7756 V WindowManagerShell:     ]}
+12-02 04:53:43.426  1376  1376 D SsBaseTemplateCard: Passed-in item info is null
+12-02 04:53:43.426  7739  7756 V WindowManagerShell: Playing animation for (#390) android.os.BinderProxy@fd58c8f@0
+12-02 04:53:43.426  1376  1376 D SsBaseTemplateCard: Passed-in item info is null
+12-02 04:53:43.426  1376  1376 D SsBaseTemplateCard: Passed-in item info is null
+12-02 04:53:43.426  1376  1376 D SsBaseTemplateCard: Passed-in item info is null
+12-02 04:53:43.426  1376  1376 I SsBaseTemplateCard: Secondary card pane is null
+12-02 04:53:43.426  7739  7756 D ShellSplitScreen: startAnimation: transition=390 isSplitActive=false
+12-02 04:53:43.426  7739  7756 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-02 04:53:43.426  7739  7756 V ShellDesktopMode: DesktopMixedTransitionHandler: No pending desktop transition
+12-02 04:53:43.426  7739  7756 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=390 t=CLOSE f=0x10 trk=0 r=[0@Point(0, 0)] c=[{m=CLOSE f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=36#1678)/@0xe0c8cfa sb=Rect(0, 0 - 2076, 2152) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#211)/@0x1a862ab sb=Rect(0, 0 - 2076, 2152) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{8bf3ff9}#37)/@0xe044d08 sb=Rect(0, 0 - 2076, 2152) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0}]}
+12-02 04:53:43.427  7739  7756 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@9b114a9 windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@8677a2e, appThread = android.app.IApplicationThread$Stub$Proxy@8dd39cf, debugName = overlayBackTransition, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@9b114a9 windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-02 04:53:43.427  7739  7756 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@2e8df5c, appThread = android.app.IApplicationThread$Stub$Proxy@e5d5265, debugName = LauncherToDream, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-02 04:53:43.427  7739  7756 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=false modes=[CHANGE] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=true}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@bf50b3a, appThread = android.app.IApplicationThread$Stub$Proxy@99da3eb, debugName = QuickstepDisplayMove, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=false modes=[CHANGE] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=true}]} }}
+12-02 04:53:43.427  7739  7756 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@2d29548, appThread = android.app.IApplicationThread$Stub$Proxy@ad5afe1, debugName = QuickstepLaunchHome, filter = {types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-02 04:53:43.427  7739  7756 D RemoteTransitionHandler: Found filterPair{{types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@2d29548, appThread = android.app.IApplicationThread$Stub$Proxy@ad5afe1, debugName = QuickstepLaunchHome, filter = {types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-02 04:53:43.427  7739  7756 V WindowManagerShell:  Delegate animation for (#390) to RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@2d29548, appThread = android.app.IApplicationThread$Stub$Proxy@ad5afe1, debugName = QuickstepLaunchHome, filter = {types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} }
+12-02 04:53:43.501   645   756 I input_focus: [Focus entering b0940f8 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity,reason=Window became focusable. Previous reason: NOT_VISIBLE]
+12-02 04:53:43.529   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:53:43.529   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:53:43.530  1376  1376 I input_focus: ViewRootImpl focus=true for com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity
+12-02 04:53:43.572   645   664 V WindowManager: Sent Transition (#390) createdAt=12-02 04:53:42.868 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=36 effectiveUid=10229 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.hingeprobe.subject_app/.MainActivity } baseActivity=ComponentInfo{dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity} topActivity=ComponentInfo{dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity} origActivity=null realActivity=ComponentInfo{dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=2414331 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{482b4ba Task{df8a549 #36 type=standard I=dev.hingeprobe.subject_app/.MainActivity}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{93cf6b dev.hingeprobe.subject_app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= true topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 2076, 2152) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 16, debugId = 390 }
+12-02 04:53:43.572   645   664 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+12-02 04:53:43.572   645   664 V WindowManager:     info={id=390 t=CLOSE f=0x10 trk=0 r=[0@Point(0, 0)] c=[
+12-02 04:53:43.572   645   664 V WindowManager:         {WCT{RemoteToken{482b4ba Task{df8a549 #36 type=standard I=dev.hingeprobe.subject_app/.MainActivity}}} m=CLOSE f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=36#1678)/@0x8a50cdc sb=Rect(0, 0 - 2076, 2152) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 taskParent=-1 winMode=1 userId=0},
+12-02 04:53:43.572   645   664 V WindowManager:         {WCT{RemoteToken{3483628 Task{9dce2ff #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#211)/@0xda2989c sb=Rect(0, 0 - 2076, 2152) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 taskParent=-1 winMode=1 userId=0},
+12-02 04:53:43.572   645   664 V WindowManager:         {m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{8bf3ff9}#37)/@0x694d02a sb=Rect(0, 0 - 2076, 2152) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0}
+12-02 04:53:43.572   645   664 V WindowManager:     ]}
+12-02 04:53:43.579   645  2316 W ActivityTaskManager: setRunningRemoteTransition: no process for null
+12-02 04:53:43.580  7739  7756 V WindowManagerShell:  animated by com.android.wm.shell.transition.RemoteTransitionHandler@94d1808
+12-02 04:53:43.589   491   720 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb40072500801a590) with descriptor: '(not cached)'
+12-02 04:53:43.589  1376  1433 I jank_cuj_events_begin_request: [60,1796169223589069000,2417154819693,2417154820318,App to Home]
+12-02 04:53:43.628  1376  1376 D LauncherStateManager: StateManager.cancelAnimation: animation ongoing: false, partial trace:
+12-02 04:53:43.628  1376  1376 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.setCurrentAnimation(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:59)
+12-02 04:53:43.628  1376  1376 D LauncherStateManager: 	at com.android.launcher3.QuickstepTransitionManager.createWallpaperOpenAnimations(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:734)
+12-02 04:53:43.628  1376  1376 D LauncherStateManager: 	at com.android.launcher3.QuickstepTransitionManager$WallpaperOpenLauncherAnimationRunner.onAnimationStart(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:135)
+12-02 04:53:43.628  1376  1376 D LauncherStateManager: StateManager.createAtomicAnimation: fromState: Normal, toState: Normal, partial trace:
+12-02 04:53:43.628  1376  1376 D LauncherStateManager: 	at com.android.quickstep.util.WorkspaceRevealAnim.prepareToAnimate(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:19)
+12-02 04:53:43.628  1376  1376 D LauncherStateManager: 	at com.android.quickstep.util.WorkspaceRevealAnim.<init>(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:10)
+12-02 04:53:43.628  1376  1376 D LauncherStateManager: 	at com.android.launcher3.QuickstepTransitionManager.createWallpaperOpenAnimations(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:775)
+12-02 04:53:43.628  1376  1376 D AllAppsTransitionController: shouldProtectHeader: false skipScrim: true state: Normal stateManager.getState(): Normal
+12-02 04:53:43.628  1376  1376 D KeyboardInsetsHandler: removePendingImeController: pendingImeController=null
+12-02 04:53:43.629  1376  1376 D b/311077782: LauncherAnimationRunner.setAnimation
+12-02 04:53:43.629  1376  1376 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused|state_user_active] +[state_window_focused]
+12-02 04:53:43.631   645   766 I ImeTracker: com.google.android.apps.nexuslauncher:2f7a4229: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false userId 0 displayId 0
+12-02 04:53:43.632  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2159 
+12-02 04:53:43.632  6607  6607 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 0, locked = false
+12-02 04:53:43.632  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1434 onStartInput(EditorInfo{EditorInfo{packageName=com.google.android.apps.nexuslauncher, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-02 04:53:43.632  6607  6607 W AndroidIME: LatinIMEBase.updateInputViewCoverNavigation():317 Null input view, cannot update padding!
+12-02 04:53:43.632  6607  6607 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 1, locked = false
+12-02 04:53:43.633   645   724 W PackageConfigPersister: App-specific configuration not found for packageName: com.google.android.apps.nexuslauncher and userId: 0
+12-02 04:53:43.633  1376  1376 D InsetsController: hide(ime())
+12-02 04:53:43.633  1376  1376 I ImeTracker: com.google.android.apps.nexuslauncher:2f7a4229: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-02 04:53:43.634   645  2233 I ImeTracker: system_server:378d737d: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false displayId 0
+12-02 04:53:43.635   645   766 W InputChannel-JNI: Channel already disposed.
+12-02 04:53:43.636   645   667 I ImeTracker: system_server:378d737d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-02 04:53:43.698  1376  1433 I jank_cuj_events_begin_request: [78,1796169223698183000,2417263932527,2417263932860,]
+12-02 04:53:43.723  6750 31620 I NearbySharing: Network state changed: NetworkState(isRestricted=false, isOnline=true, isCongested=false, isMetered=false, isWifiConnected=true)
+12-02 04:53:43.862  1243  1372 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-02 04:53:43.862  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-02 04:53:43.862  1243  1372 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-02 04:53:43.862  1243  1372 V SatelliteController: satelliteConfigParser is not ready
+12-02 04:53:43.862  1243  1372 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-02 04:53:43.867  1243  1372 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-02 04:53:43.867  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-02 04:53:43.867  1243  1372 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-02 04:53:43.867  1243  1372 V SatelliteController: satelliteConfigParser is not ready
+12-02 04:53:43.867  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-02 04:53:43.869  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-02 04:53:43.870  1243  1372 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-02 04:53:43.870  1243  1372 V SatelliteController: satelliteConfigParser is not ready
+12-02 04:53:43.870  1243  1372 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-02 04:53:43.870  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-02 04:53:43.870  1243  1372 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-02 04:53:43.870  1243  1372 V SatelliteController: satelliteConfigParser is not ready
+12-02 04:53:43.870  1243  1372 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-02 04:53:43.870  1243  1372 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-02 04:53:43.870  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-02 04:53:43.870  1243  1372 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-02 04:53:43.870  1243  1372 V SatelliteController: satelliteConfigParser is not ready
+12-02 04:53:43.870  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-02 04:53:43.871  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-02 04:53:43.871  1243  1372 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-02 04:53:43.871  1243  1372 V SatelliteController: satelliteConfigParser is not ready
+12-02 04:53:43.871  1243  1372 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-02 04:53:43.964   451   451 I RanchuHwc: logCompositionFallbackIfChanged: layer 765 CompositionType fallback from 2 to 1
+12-02 04:53:43.964   451   451 I RanchuHwc: logCompositionFallbackIfChanged: layer 767 CompositionType fallback from 2 to 1
+12-02 04:53:43.964   451   451 I RanchuHwc: logCompositionFallbackIfChanged: layer 769 CompositionType fallback from 2 to 1
+12-02 04:53:43.964   451   451 I RanchuHwc: logCompositionFallbackIfChanged: layer 776 CompositionType fallback from 2 to 1
+12-02 04:53:43.964   451   451 I RanchuHwc: logCompositionFallbackIfChanged: layer 766 CompositionType fallback from 2 to 1
+12-02 04:53:43.964   451   451 I RanchuHwc: logCompositionFallbackIfChanged: layer 777 CompositionType fallback from 2 to 1
+12-02 04:53:43.964   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:53:43.964   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:53:43.964   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:53:43.964   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:53:43.964   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:53:43.964   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:53:43.964   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:53:43.964   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:53:44.080  1376  1376 D WorkspaceRevealAnim: onAnimationEnd: workspace alpha = 1.0
+12-02 04:53:44.080  7739 13069 V WindowManagerShell: Received remote transition finished callback for (#390)
+12-02 04:53:44.080  1376  1433 I jank_cuj_events_end_request: [78,1796169224080123000,2417645872985,2417645873277]
+12-02 04:53:44.080  7739  7756 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#390) android.os.BinderProxy@fd58c8f@0
+12-02 04:53:44.084   645  2233 E libbinder.IPCThreadState: Binder transaction failure. id: 1049130, cmd: BR_DEAD_REPLY (29189), error: -22 (Invalid argument)
+12-02 04:53:44.084   645  2233 W ActivityManager: pid 645 system sent binder code 7 with flags 1 and got error -32
+12-02 04:53:44.084   645  2233 W WindowManager: Exception thrown during dispatchAppVisibility Window{3c5f2c2 u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity EXITING}
+12-02 04:53:44.084   645  2233 W WindowManager: android.os.DeadObjectException
+12-02 04:53:44.084   645  2233 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-02 04:53:44.084   645  2233 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:626)
+12-02 04:53:44.084   645  2233 W WindowManager: 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:602)
+12-02 04:53:44.084   645  2233 W WindowManager: 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3388)
+12-02 04:53:44.084   645  2233 W WindowManager: 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1245)
+12-02 04:53:44.084   645  2233 W WindowManager: 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:392)
+12-02 04:53:44.084   645  2233 W WindowManager: 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5654)
+12-02 04:53:44.084   645  2233 W WindowManager: 	at com.android.server.wm.Transition.finishTransition(Transition.java:1629)
+12-02 04:53:44.084   645  2233 W WindowManager: 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:1220)
+12-02 04:53:44.084   645  2233 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:533)
+12-02 04:53:44.084   645  2233 W WindowManager: 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:265)
+12-02 04:53:44.084   645  2233 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:239)
+12-02 04:53:44.084   645  2233 W WindowManager: 	at android.os.Binder.execTransactInternal(Binder.java:1364)
+12-02 04:53:44.084   645  2233 W WindowManager: 	at android.os.Binder.execTransact(Binder.java:1323)
+12-02 04:53:44.084   645  2233 W Process : Unable to open /proc/31566/status
+12-02 04:53:44.085   645   664 V WindowManager: Finish Transition (#390): created at 12-02 04:53:42.868 collect-started=0.15ms request-sent=0.517ms started=46.991ms ready=338.602ms sent=554.791ms commit=45.47ms finished=1214.153ms
+12-02 04:53:44.088   645  2233 I wm_task_removed: [36,36,0,removeChild, last child = ActivityRecord{252436304 u0 dev.hingeprobe.subject_app/.MainActivity t-1 f}} in Task{df8a549 #36 type=standard I=dev.hingeprobe.subject_app/.MainActivity}]
+12-02 04:53:44.092  7739  7756 V WindowManagerShell: Track 0 became idle
+12-02 04:53:44.092  7739  7756 V WindowManagerShell: All active transition animations finished
+12-02 04:53:44.101  7739  7756 V ShellTaskOrganizer: Task vanished taskId=36
+12-02 04:53:44.101  7739  7756 V ShellTaskOrganizer: Fullscreen Task Vanished: #36
+12-02 04:53:44.101  7739  7756 V ShellDesktopMode: Task Vanished: #36 closed=true
+12-02 04:53:44.101  7739  7756 V RecentTasksController: Notify recent tasks changed
+12-02 04:53:44.101  7739  7756 D ShellDesktopMode: AppToWebRepository: Task 36 is vanishing. Removing task data from repository
+12-02 04:53:44.101  7739  7756 V AppCompat: SingleSurfaceLetterboxController: []
+12-02 04:53:44.101  7739  7756 V AppCompat: MultiSurfaceLetterboxController: []
+12-02 04:53:44.101  7739  7756 V AppCompat: LetterboxInputController: []
+12-02 04:53:44.101  7739  7756 V AppCompat: RoundedCornersLetterboxController: {}
+12-02 04:53:44.108   645  1065 I Surface : Creating surface for consumer unnamed-645-69 with slotExpansion=1 for 64 slots
+12-02 04:53:44.113   645  1065 I Surface : Creating surface for consumer ImageReader-1660x1721f1m1-645-61 with slotExpansion=1 for 64 slots
+12-02 04:53:44.113   645  1065 W ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+12-02 04:53:44.150   491   491 E BpTransactionCompletedListener: Failed to transact (-32)
+12-02 04:53:44.151   491   491 E BpTransactionCompletedListener: Failed to transact (-32)
+12-02 04:53:44.161   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:44.162   645  1065 E ConsumerBase: [ImageReader-1660x1721f1m1-645-61] abandonLocked: ConsumerBase is abandoned!
+12-02 04:53:44.170   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:44.180   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:44.196   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:44.447  1376  1376 D RecentsView: onTaskRemoved: 36, not handling task stack changes
+12-02 04:53:44.447  1376  1376 D RecentsView: onTaskRemoved: 36, not handling task stack changes
+12-02 04:53:44.447  1376  1376 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: 191
+12-02 04:53:44.447  1376  1376 V TaskbarRecentAppsController: reloadRecentTasksIfNeeded: load recents tasks
+12-02 04:53:44.450  7739  7756 V RecentTasksController: generateList(getRecentTasks)
+12-02 04:53:44.451  7739  7756 V RecentTasksController: initializeDesksMap - allDeskIds: []
+12-02 04:53:44.451  7739  7756 V RecentTasksController: Task 36 is not an active desktop task
+12-02 04:53:44.451  7739  7756 V RecentTasksController: Added fullscreen task: 36
+12-02 04:53:44.451  7739  7756 V RecentTasksController: Task 35 is not an active desktop task
+12-02 04:53:44.452  7739  7756 V RecentTasksController: Added fullscreen task: 35
+12-02 04:53:44.452  7739  7756 V RecentTasksController: Task 9 is not an active desktop task
+12-02 04:53:44.452  7739  7756 V RecentTasksController: Added fullscreen task: 9
+12-02 04:53:44.452  7739  7756 V RecentTasksController: generateList - complete
+12-02 04:53:44.452  1376  1447 D RecentTasksList: loadTasksInBackground - isDeviceLocked(0): false
+12-02 04:53:44.452  1376  1447 D RecentTasksList: getTasks - loadTasksInBackground: 192
+12-02 04:53:44.452  1376  1376 D RecentTasksList: getTasks - updating mResultsUi: 192
+12-02 04:53:44.712  1376  1433 I jank_cuj_events_end_request: [60,1796169224710488000,2418276236694,2418276236777]
+12-02 04:53:45.167   439 31637 D android.hardware.audio@7.1-impl.ranchu: 544 frames of silence written
+12-02 04:53:45.866   439  7230 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 2195584
+12-02 04:53:45.866   439  7230 D android.hardware.audio@7.1-impl.ranchu: ~TinyalsaSink: joining consumeThread
+12-02 04:53:45.866   439 31637 D android.hardware.audio@7.1-impl.ranchu: consumeThread: exiting
+12-02 04:53:45.867   439  7230 D android.hardware.audio@7.1-impl.ranchu: ~TinyalsaSink: stopping PCM stream
+12-02 04:53:45.915  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:logcat -d -b main,system,crash,events -v threadtime -T '12-02 04:53:42.000''

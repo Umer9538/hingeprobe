@@ -1,0 +1,21 @@
+RootTask id=23 bounds=[103,215][1972,1183] displayId=0 userId=0
+ configuration={1.0 310mcc260mnc [en_US] ldltr sw397dp w767dp h397dp 390dpi nrml compactNeeded land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(103, 215 - 1972, 1183) mAppBounds=Rect(103, 215 - 1972, 1183) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=freeform mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.3069 fontWeightAdjustment=0}
+  taskId=23: dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity bounds=[103,215][1972,1183] userId=0 visible=true topActivity=ComponentInfo{dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}
+
+RootTask id=22 bounds=[0,0][2076,2152] displayId=0 userId=0
+ configuration={1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h883dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.3069 fontWeightAdjustment=0}
+  taskId=22: com.android.settings/com.android.settings.Settings bounds=[0,0][2076,2152] userId=0 visible=true topActivity=ComponentInfo{com.android.settings/com.android.settings.Settings}
+
+RootTask id=12 bounds=[0,0][2076,2152] displayId=0 userId=0
+ configuration={1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h883dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.3069 fontWeightAdjustment=0}
+  taskId=13: unknown bounds=[0,0][1024,2152] userId=0 visible=false
+  taskId=14: unknown bounds=[1048,0][2076,2152] userId=0 visible=false
+
+RootTask id=1 bounds=[0,0][2076,2152] displayId=0 userId=0
+ configuration={1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h883dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.3069 fontWeightAdjustment=0}
+  taskId=3: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity bounds=[0,0][2076,2152] userId=0 visible=false topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+
+RootTask id=11 bounds=[0,0][2076,2152] displayId=0 userId=0
+ configuration={1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h883dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.3069 fontWeightAdjustment=0}
+  taskId=0: unknown bounds=[0,0][2076,2152] userId=0 visible=false
+

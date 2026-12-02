@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Umer9538/hingeprobe/schema/report.schema.json",
+  "title": "hingeprobe report",
+  "description": "One run of hingeprobe against one app on one device. Paths in 'files' and 'evidence' are relative to the directory that holds report.json.",
+  "type": "object",
+  "required": ["schema_version", "tool", "started_at", "finished_at", "duration_seconds", "options", "host", "device", "app", "policy", "summary", "tests", "observations", "static_cross_check", "cannot_judge", "steps", "command_log"],
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["1"]},
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {"name": {"type": "string"}, "version": {"type": "string"}}
+    },
+    "started_at": {"type": "string"},
+    "finished_at": {"type": "string"},
+    "duration_seconds": {"type": "number"},
+    "options": {"type": "object"},
+    "host": {
+      "type": "object",
+      "required": ["os", "python", "adb_version", "emulator_version", "aapt2"],
+      "properties": {
+        "os": {"type": "string"},
+        "python": {"type": "string"},
+        "adb_version": {"type": ["string", "null"]},
+        "emulator_version": {"type": ["string", "null"]},
+        "aapt2": {"type": ["string", "null"], "description": "build-tools version that provided aapt2, null when the built-in parser was used"}
+      }
+    },
+    "device": {
+      "type": "object",
+      "required": ["serial", "is_emulator", "model", "android_release", "sdk", "fingerprint", "avd_name", "avd_device_profile", "system_image", "device_states"],
+      "properties": {
+        "serial": {"type": "string"},
+        "is_emulator": {"type": "boolean"},
+        "model": {"type": "string"},
+        "android_release": {"type": "string"},
+        "sdk": {"type": "string"},
+        "fingerprint": {"type": "string"},
+        "avd_name": {"type": ["string", "null"]},
+        "avd_device_profile": {"type": ["string", "null"]},
+        "system_image": {"type": ["string", "null"]},
+        "device_states": {"type": "object", "description": "id -> name from `cmd device_state print-states`"}
+      }
+    },
+    "app": {
+      "type": "object",
+      "required": ["package", "activity", "apk"],
+      "properties": {
+        "package": {"type": "string"},
+        "activity": {"type": "string"},
+        "version_name": {"type": ["string", "null"]},
+        "apk": {
+          "type": ["object", "null"],
+          "required": ["file", "sha256", "bytes"],
+          "properties": {"file": {"type": "string"}, "sha256": {"type": "string"}, "bytes": {"type": "integer"}}
+        },
+        "manifest": {"type": ["object", "null"]}
+      }
+    },
+    "policy": {
+      "type": "object",
+      "required": ["source", "url", "quote", "caveat"],
+      "properties": {"source": {"type": "string"}, "url": {"type": "string"}, "quote": {"type": "string"}, "tier3_url": {"type": "string"}, "caveat": {"type": "string"}}
+    },
+    "summary": {
+      "type": "object",
+      "required": ["oracle_results", "steps_total", "steps_exercised", "steps_blocked_by_app", "steps_not_exercised", "tests_failed", "exit_code"],
+      "properties": {
+        "oracle_results": {
+          "type": "object",
+          "required": ["pass", "fail", "cannot_judge"],
+          "properties": {"pass": {"type": "integer"}, "fail": {"type": "integer"}, "cannot_judge": {"type": "integer"}}
+        },
+        "steps_total": {"type": "integer"},
+        "steps_exercised": {"type": "integer"},
+        "steps_blocked_by_app": {"type": "integer"},
+        "steps_not_exercised": {"type": "integer"},
+        "tests_failed": {"type": "array", "items": {"type": "string"}},
+        "exit_code": {"type": "integer", "enum": [0, 1]}
+      }
+    },
+    "tests": {
+      "type": "object",
+      "description": "Keyed by Google Tier 3 test ID, plus X-Density_Change which is a hingeprobe extra.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["title", "status", "pass", "fail", "cannot_judge", "by_oracle", "steps", "steps_not_exercised", "failures"],
+        "properties": {
+          "title": {"type": "string"},
+          "status": {"type": "string", "enum": ["pass", "fail", "cannot-judge", "not-exercised"]},
+          "pass": {"type": "integer"},
+          "fail": {"type": "integer"},
+          "cannot_judge": {"type": "integer"},
+          "by_oracle": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["status", "pass", "fail", "cannot_judge"],
+              "properties": {"status": {"type": "string", "enum": ["pass", "fail", "cannot-judge"]}, "pass": {"type": "integer"}, "fail": {"type": "integer"}, "cannot_judge": {"type": "integer"}}
+            }
+          },
+          "steps": {"type": "array", "items": {"type": "string"}},
+          "steps_not_exercised": {"type": "array", "items": {"type": "string"}},
+          "failures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["step", "oracle", "summary"],
+              "properties": {"step": {"type": "string"}, "oracle": {"type": "string"}, "summary": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    "observations": {"type": "array", "items": {"type": "string"}, "description": "Things worth a look that are not counted as failures."},
+    "static_cross_check": {"$ref": "#/$defs/oracle"},
+    "multi_window_focus_observation": {"type": ["object", "null"]},
+    "cannot_judge": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["test_ids", "what", "why"],
+        "properties": {"test_ids": {"type": "array", "items": {"type": "string"}}, "what": {"type": "string"}, "why": {"type": "string"}}
+      }
+    },
+    "steps": {"type": "array", "items": {"$ref": "#/$defs/step"}},
+    "command_log": {
+      "type": "array",
+      "description": "Every adb command the tool ran, in order, except the read-only polling it does while waiting (dumpsys, pidof, uiautomator dump, screencap, logcat).",
+      "items": {
+        "type": "object",
+        "required": ["command", "exit_code", "seconds"],
+        "properties": {"command": {"type": "string"}, "exit_code": {"type": "integer"}, "seconds": {"type": "number"}}
+      }
+    }
+  },
+  "$defs": {
+    "oracle": {
+      "type": "object",
+      "required": ["status", "summary", "evidence"],
+      "properties": {
+        "status": {"type": "string", "enum": ["pass", "fail", "cannot-judge"]},
+        "summary": {"type": "string"},
+        "evidence": {"type": "object"}
+      }
+    },
+    "observed": {
+      "type": ["object", "null"],
+      "required": ["display_size", "display_rotation", "display_density", "device_state", "pid", "activity", "task_bounds", "window_frame"],
+      "properties": {
+        "display_size": {"type": ["array", "null"], "items": {"type": "integer"}},
+        "display_rotation": {"type": ["integer", "null"], "description": "0, 1, 2, 3 = 0, 90, 180, 270 degrees"},
+        "display_density": {"type": ["integer", "null"]},
+        "display_natural_size": {"type": ["array", "null"]},
+        "display_sw_dp": {"type": ["number", "null"]},
+        "device_state": {"type": "object", "required": ["id", "name"], "properties": {"id": {"type": ["integer", "null"]}, "name": {"type": ["string", "null"]}}},
+        "pid": {"type": ["integer", "null"]},
+        "activity": {"type": ["object", "null"]},
+        "task_bounds": {"type": ["array", "null"]},
+        "window_frame": {"type": ["array", "null"]},
+        "top_resumed": {"type": ["string", "null"]},
+        "ui": {"type": ["object", "null"]},
+        "screenshot": {"type": ["object", "null"]},
+        "files": {"type": ["object", "null"]}
+      }
+    },
+    "step": {
+      "type": "object",
+      "required": ["index", "id", "title", "kind", "test_ids", "expected_transition", "commands", "verified", "status", "reason", "observed_before", "observed_after", "oracles", "notes", "evidence"],
+      "properties": {
+        "index": {"type": "integer"},
+        "id": {"type": "string"},
+        "title": {"type": "string"},
+        "kind": {"type": "string", "enum": ["launch", "rotate", "fold", "posture", "density", "split", "freeform-launch", "resize", "second-app"]},
+        "test_ids": {"type": "array", "items": {"type": "string"}},
+        "expected_transition": {"type": "string"},
+        "commands": {"type": "array", "items": {"type": "string"}},
+        "verified": {"type": "boolean", "description": "true when the device itself reported the new state after the command"},
+        "verification": {"type": "string"},
+        "status": {"type": "string", "enum": ["exercised", "blocked-by-app", "not-exercised"]},
+        "reason": {"type": ["string", "null"]},
+        "observed_before": {"$ref": "#/$defs/observed"},
+        "observed_after": {"$ref": "#/$defs/observed"},
+        "oracles": {
+          "type": "object",
+          "properties": {
+            "process": {"$ref": "#/$defs/oracle"},
+            "recreation": {"$ref": "#/$defs/oracle"},
+            "letterbox": {"$ref": "#/$defs/oracle"},
+            "orientation_lock": {"$ref": "#/$defs/oracle"},
+            "state_continuity": {"$ref": "#/$defs/oracle"}
+          },
+          "additionalProperties": false
+        },
+        "notes": {"type": "array", "items": {"type": "string"}},
+        "evidence": {"type": "object"},
+        "log_summary": {"type": "object"},
+        "seed": {"type": "object"}
+      }
+    }
+  }
+}

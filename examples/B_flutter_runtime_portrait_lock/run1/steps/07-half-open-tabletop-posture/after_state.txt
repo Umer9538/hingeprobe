@@ -1,0 +1,67 @@
+# hingeprobe evidence: extracts of what the device reported
+$ wm size / dumpsys window displays (display 0)
+cur=(2076, 2152) init=(2076, 2152) density=390 rotation=0 user_rotation=0 (USER_ROTATION_LOCKED)
+$ cmd device_state print-state
+1 (HALF_OPENED)
+$ pidof dev.hingeprobe.subject_app
+21833
+$ am stack list (task of the app)
+{'task_id': 76, 'label': 'dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity', 'bounds': (0, 0, 2076, 2152), 'visible': True}
+$ dumpsys window windows (main window of the app)
+{'title': 'dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity', 'type': 'BASE_APPLICATION', 'parent_frame': (0, 0, 2076, 2152), 'frame': (0, 0, 2076, 2152)}
+$ dumpsys activity activities (ActivityRecord of the app)
+    * Hist  #0: ActivityRecord{143910424 u0 dev.hingeprobe.subject_app/.MainActivity t76}
+      packageName=dev.hingeprobe.subject_app processName=dev.hingeprobe.subject_app
+      launchedFromUid=2000 launchedFromPackage=com.android.shell launchedFromFeature=null userId=0
+      app=ProcessRecord{1cc11e2 21833:dev.hingeprobe.subject_app/u0a229}
+      Intent { flg=0x10000000 xflg=0x5 cmp=dev.hingeprobe.subject_app/.MainActivity }
+      rootOfTask=true task=Task{5a47871 #76 type=standard I=dev.hingeprobe.subject_app/.MainActivity}
+      taskAffinity=null
+      mActivityComponent=dev.hingeprobe.subject_app/.MainActivity
+      baseDir=/data/app/~~Q2cIhBXs1VyVxBYfX3BEZg==/dev.hingeprobe.subject_app-zUg4HcAa6WFoBB2ItxKXlQ==/base.apk
+      dataDir=/data/user/0/dev.hingeprobe.subject_app
+      stateNotNeeded=false componentSpecified=true mActivityType=standard
+      compat={390dpi always-compat} theme=0x7f0c0000
+      mLastReportedConfigurations:
+        mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h883dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.16025 fontWeightAdjustment=0}
+        mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h883dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.9 fontWeightAdjustment=0}
+      mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 2076, 2152), taskFragmentBounds=Rect(0, 0 - 2076, 2152)}
+      CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h883dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.11 fontWeightAdjustment=0}
+      RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+      taskDescription: label="Flutter Demo" icon=null iconResource=dev.hingeprobe.subject_app/0 iconFilename=null primaryColor=ff68548e
+        backgroundColor=ffffffff statusBarColor=ff000000 navigationBarColor=808080
+       backgroundColorFloating=ffffffff
+      launchFailed=false launchCount=0 lastLaunchTime=-1m6s773ms
+      mHaveState=false mIcicle=null
+      state=RESUMED finishing=false
+      keysPaused=false inHistory=true idle=true
+      occludesParent=true mNoDisplay=false immersive=false launchMode=1
+      mActivityType=standard
+      windows=[Window{455003e u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}]
+      windowType=2
+      mOccludesParent=true
+      overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      requestedOrientation=SCREEN_ORIENTATION_PORTRAIT
+      mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
+      mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true)
+      startingData=null firstWindowDrawn=true
+      nowVisible=true lastVisibleTime=-11s328ms
+      resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+      mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+      supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+      configChanges=0x40007fff
+      neverSandboxDisplayApis=false
+      alwaysSandboxDisplayApis=false
+      isTransparentPolicyRunning=false
+      areBoundsLetterboxed=false
+      isLetterboxRunning=false
+      mRecreateConfigMask=0
+      AppCompatCameraDisplayRotationPolicy:
+        isTreatmentEnabledForDisplay=true
+        mLastReportedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+       isTreatmentEnabledForActivity=false
+      AppCompatCameraSimReqOrientationPolicy:
+      CameraStateMonitor:
+        activeCameraConnections= mCameraAppInfoSet={ mCameraAppInfoSet={} }
+        mAvailableRotateAndCropModesForCamera={}
+

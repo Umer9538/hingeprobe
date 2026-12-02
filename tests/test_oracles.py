@@ -1,0 +1,269 @@
+"""Oracle tests. Snapshots are assembled from recorded device output with
+the same parsers the runner uses, so each verdict below is the verdict the
+tool gives for a state that really occurred on the emulator."""
+
+import os
+import unittest
+
+from hingeprobe import image, oracles as o, parsers as p
+
+FIX = os.path.join(os.path.dirname(__file__), "fixtures")
+PKG = "dev.hingeprobe.subject_app"
+
+
+def fx(*parts):
+    with open(os.path.join(FIX, *parts), encoding="utf-8") as f:
+        return f.read()
+
+
+def snap(displays, activity, stack=None, windows=None, screenshot=None, package=PKG):
+    """Build a snapshot the way Runner.read_state does."""
+    act = p.parse_activity(fx("device", activity), package)
+    task = None
+    if stack:
+        for t in p.parse_tasks(fx("device", stack), package):
+            if act and t["task_id"] == act["task_id"]:
+                task = t
+    s = {
+        "display": p.parse_display(fx("device", displays)),
+        "activity": act,
+        "task": task,
+        "window": p.parse_app_window(fx("device", windows), package) if windows else None,
+        "pid": act["pid"] if act else None,
+    }
+    if screenshot:
+        s["screenshot"] = {"bars": image.detect_bars(image.read_png(os.path.join(FIX, "screens", screenshot)))}
+    return s
+
+
+def ui(name, package=PKG):
+    return p.parse_ui(fx("ui", name), package)
+
+
+QUIET = {"crashes": [], "anrs": [], "proc_deaths": [], "proc_starts": [], "kills": [], "recreate_events": []}
+
+
+class Letterbox(unittest.TestCase):
+    def test_fullscreen_fills(self):
+        s = snap("window_displays_unfolded_rot0.txt", "activity_fullscreen_c.txt",
+                 windows="window_windows_fullscreen.txt", screenshot="subject_c_unfolded.png")
+        r = o.letterbox_oracle(s)
+        self.assertEqual(r["status"], "pass", r["summary"])
+        self.assertEqual(r["evidence"]["fill_ratio"], 1.0)
+
+    def test_split_half_is_not_a_letterbox(self):
+        s = snap("window_displays_unfolded_rot0.txt", "activity_split_c.txt", stack="am_stack_list_split.txt")
+        self.assertEqual(o.letterbox_oracle(s)["status"], "pass")
+
+    def test_freeform_fills_its_window(self):
+        s = snap("window_displays_unfolded_rot0.txt", "activity_freeform_wide_c.txt",
+                 stack="am_stack_list_freeform.txt", windows="window_windows_freeform.txt")
+        r = o.letterbox_oracle(s)
+        self.assertEqual(r["status"], "pass")
+        self.assertIn("window", r["summary"])
+
+    def test_pillarboxed_portrait_lock(self):
+        s = snap("window_displays_b_letterboxed_compat.txt", "activity_b_letterboxed_compat.txt",
+                 stack="am_stack_list_b_letterboxed_compat.txt", windows="window_windows_b_letterboxed_compat.txt",
+                 screenshot="subject_b_pillarboxed_compat.png")
+        r = o.letterbox_oracle(s)
+        self.assertEqual(r["status"], "fail")
+        self.assertIn("pillarboxed", r["summary"])
+        self.assertLess(r["evidence"]["fill_ratio"], 0.8)
+        self.assertTrue(r["evidence"]["screenshot_bars"]["pillarbox_suspected"])
+
+    def test_aspect_ratio_letterbox_on_cover_display(self):
+        # subject S folded: maxAspectRatio 1.8 on a 1080x2424 cover display
+        s = snap("window_displays_s_folded.txt", "activity_s_folded_aspect_ratio_letterbox.txt",
+                 stack="am_stack_list_s_folded.txt", windows="window_windows_s_folded.txt")
+        self.assertEqual(s["activity"]["bounds"], (0, 240, 1080, 2184))
+        r = o.letterbox_oracle(s)
+        self.assertEqual(r["status"], "cannot-judge")      # sw443dp: reported, not counted
+        self.assertIn("letterboxed (bars top/bottom)", r["summary"])
+        self.assertIn("below the 600dp", r["summary"])
+        self.assertEqual(o.letterbox_oracle(s, strict=True)["status"], "fail")
+
+    def test_bars_in_screenshot_only_is_cannot_judge(self):
+        # real fullscreen state, combined with the real pillarboxed picture:
+        # bounds say "fills", pixels say "bars" -> the tool must not guess
+        s = snap("window_displays_unfolded_rot90.txt", "activity_b_unfolded_landscape_fills.txt",
+                 screenshot="subject_b_pillarboxed_compat.png")
+        self.assertEqual(o.letterbox_oracle(s)["status"], "cannot-judge")
+
+    def test_app_that_never_drew(self):
+        # the headroom example app on this emulator: resumed, bounds fine,
+        # but reportedDrawn=false and a white screen
+        s = snap("window_displays_headroom_never_drawn.txt", "activity_headroom_never_drawn.txt",
+                 screenshot="headroom_never_drawn_white.png", package="com.umer9538.headroom_example")
+        self.assertIs(s["activity"]["reported_drawn"], False)
+        r = o.letterbox_oracle(s)
+        self.assertEqual(r["status"], "cannot-judge")
+        self.assertIn("has not drawn a frame", r["summary"])
+
+    def test_no_activity(self):
+        s = {"display": p.parse_display(fx("device", "window_displays_unfolded_rot0.txt")), "activity": None}
+        self.assertEqual(o.letterbox_oracle(s)["status"], "cannot-judge")
+
+    def test_stopped_app(self):
+        s = snap("window_displays_folded_rot0.txt", "activity_keyguard_after_fold.txt")
+        self.assertEqual(o.letterbox_oracle(s)["status"], "cannot-judge")
+
+
+class OrientationLock(unittest.TestCase):
+    def test_rotation_followed(self):
+        before = snap("window_displays_unfolded_rot0.txt", "activity_fullscreen_c.txt")
+        after = snap("window_displays_unfolded_rot90.txt", "activity_b_unfolded_landscape_fills.txt")
+        r = o.orientation_oracle(before, after, {"kind": "rotate", "verified": True}, "unspecified")
+        self.assertEqual(r["status"], "pass")
+        # this recording is subject B: the lock is requested but not applied here
+        self.assertIn("SCREEN_ORIENTATION_PORTRAIT", r["summary"])
+        self.assertTrue(r["evidence"]["lock_set_in_code"])
+
+    def test_lock_letterboxes_on_large_screen(self):
+        before = snap("window_displays_unfolded_rot0.txt", "activity_fullscreen_c.txt")
+        after = snap("window_displays_b_letterboxed_compat.txt", "activity_b_letterboxed_compat.txt",
+                     stack="am_stack_list_b_letterboxed_compat.txt")
+        r = o.orientation_oracle(before, after, {"kind": "rotate", "verified": True}, "unspecified")
+        self.assertEqual(r["status"], "fail")
+        self.assertIn("set at runtime, not in the manifest", r["summary"])
+
+    def test_lock_in_manifest_is_not_called_runtime(self):
+        before = snap("window_displays_unfolded_rot0.txt", "activity_fullscreen_c.txt")
+        after = snap("window_displays_b_letterboxed_compat.txt", "activity_b_letterboxed_compat.txt",
+                     stack="am_stack_list_b_letterboxed_compat.txt")
+        r = o.orientation_oracle(before, after, {"kind": "rotate", "verified": True}, "portrait")
+        self.assertEqual(r["status"], "fail")
+        self.assertNotIn("not in the manifest", r["summary"])
+
+    def test_aspect_ratio_letterbox_is_not_called_an_orientation_lock(self):
+        s = snap("window_displays_s_folded.txt", "activity_s_folded_aspect_ratio_letterbox.txt",
+                 stack="am_stack_list_s_folded.txt")
+        r = o.orientation_oracle(s, s, {"kind": "fold", "verified": True}, "portrait", strict=True)
+        self.assertEqual(r["status"], "pass")
+        self.assertFalse(r["evidence"]["lock_set_in_code"])
+
+    def test_blocked_rotation_on_small_display(self):
+        # folded (sw443dp): display refused to rotate, app requests portrait
+        st = snap("window_displays_folded_rot0.txt", "activity_b_folded_portrait_lock.txt")
+        step = {"kind": "rotate", "verified": False}
+        r = o.orientation_oracle(st, st, step, "unspecified")
+        self.assertEqual(r["status"], "cannot-judge")
+        self.assertIn("below the 600dp", r["summary"])
+        self.assertEqual(o.orientation_oracle(st, st, step, "unspecified", strict=True)["status"], "fail")
+
+    def test_unrotated_without_lock_is_not_blamed_on_app(self):
+        st = snap("window_displays_unfolded_rot0.txt", "activity_fullscreen_c.txt")
+        r = o.orientation_oracle(st, st, {"kind": "rotate", "verified": False}, "unspecified")
+        self.assertEqual(r["status"], "cannot-judge")
+
+
+class Process(unittest.TestCase):
+    def test_same_pid(self):
+        self.assertEqual(o.process_oracle({"pid": 10}, {"pid": 10}, QUIET)["status"], "pass")
+
+    def test_restart(self):
+        r = o.process_oracle({"pid": 10}, {"pid": 11}, QUIET)
+        self.assertEqual(r["status"], "fail")
+        self.assertIn("restarted", r["summary"])
+
+    def test_gone(self):
+        self.assertEqual(o.process_oracle({"pid": 10}, {"pid": None}, QUIET)["status"], "fail")
+
+    def test_real_crash_log(self):
+        log = p.parse_logcat(fx("device", "logcat_am_crash.txt"), PKG)
+        r = o.process_oracle({"pid": 31566}, {"pid": None}, log)
+        self.assertEqual(r["status"], "fail")
+        self.assertIn("crash", r["summary"])
+
+    def test_not_running_before(self):
+        self.assertEqual(o.process_oracle({"pid": None}, {"pid": 5}, QUIET)["status"], "cannot-judge")
+
+
+class Recreation(unittest.TestCase):
+    def test_not_recreated(self):
+        a = {"activity": {"record_id": "1"}}
+        r = o.recreation_oracle(a, a, QUIET)
+        self.assertEqual(r["status"], "pass")
+        self.assertIs(r["evidence"]["recreated"], False)
+
+    def test_recreated_from_real_log(self):
+        log = p.parse_logcat(fx("device", "logcat_settings_density_recreate.txt"), "com.android.settings",
+                             ["100555595"])
+        a = {"activity": {"record_id": "100555595"}}
+        r = o.recreation_oracle(a, a, log)
+        self.assertEqual(r["status"], "cannot-judge")  # allowed by Android, never a fail by itself
+        self.assertIs(r["evidence"]["recreated"], True)
+
+    def test_no_record(self):
+        self.assertEqual(o.recreation_oracle({"activity": None}, {"activity": None}, QUIET)["status"], "cannot-judge")
+
+
+class Continuity(unittest.TestCase):
+    SEED = {"token": "hp48213", "text_ok": True, "scroll_ok": True,
+            "top_labels": ["Row %d" % i for i in range(13)],
+            "visible": ["Row %d" % i for i in range(21, 35)],
+            "anchors": ["Row %d" % i for i in range(21, 35)]}
+
+    def test_kept_after_fold(self):
+        r = o.continuity_oracle(self.SEED, ui("subject_c_seeded_folded.xml"))
+        self.assertEqual(r["status"], "pass")
+        self.assertEqual((r["evidence"]["text_status"], r["evidence"]["scroll_status"]), ("pass", "pass"))
+
+    def test_lost_after_fold(self):
+        # subject D after the same fold: field empty, list back at Row 0
+        r = o.continuity_oracle(self.SEED, ui("subject_d_after_fold_state_lost.xml"))
+        self.assertEqual(r["status"], "fail")
+        self.assertEqual((r["evidence"]["text_status"], r["evidence"]["scroll_status"]), ("fail", "fail"))
+        self.assertIn("typed text", r["summary"])
+        self.assertIn("scroll position", r["summary"])
+
+    def test_no_field_no_list_is_cannot_judge(self):
+        seed = {"token": None, "text_ok": False, "scroll_ok": False, "anchors": []}
+        r = o.continuity_oracle(seed, ui("subject_b_counter.xml"))
+        self.assertEqual(r["status"], "cannot-judge")
+
+    def test_dump_failed(self):
+        self.assertEqual(o.continuity_oracle(self.SEED, None)["status"], "cannot-judge")
+
+    def test_overlap_only_is_not_a_fail(self):
+        # Before the step the list showed Row 21..40 and the top was Row 0..25.
+        # Afterwards (the recorded screen) Row 21..34 are visible. Suppose the
+        # anchors were Row 36..40 only: none is visible, but nothing that had
+        # been scrolled out (Row 0..20) is back either -> no verdict.
+        nodes = ui("subject_c_seeded_fullscreen.xml")
+        seed = {"token": None, "text_ok": False, "scroll_ok": True,
+                "top_labels": ["Row %d" % i for i in range(0, 36)],
+                "visible": ["Row %d" % i for i in range(21, 41)],
+                "anchors": ["Row %d" % i for i in range(36, 41)]}
+        r = o.continuity_oracle(seed, nodes)
+        self.assertEqual(r["evidence"]["scroll_status"], "cannot-judge")
+
+    def test_scrolled_out_item_back_is_a_fail(self):
+        nodes = ui("subject_c_seeded_fullscreen.xml")  # shows Row 21..34
+        seed = {"token": None, "text_ok": False, "scroll_ok": True,
+                "top_labels": ["Row %d" % i for i in range(21, 35)],
+                "visible": ["Row %d" % i for i in range(60, 75)],
+                "anchors": ["Row %d" % i for i in range(60, 75)]}
+        self.assertEqual(o.continuity_oracle(seed, nodes)["evidence"]["scroll_status"], "fail")
+
+    def test_field_gone_is_cannot_judge(self):
+        # the Settings window has no trace of our token or field
+        nodes = p.parse_ui(fx("ui", "windows_dump_two_apps.xml"), "com.android.settings")
+        r = o.continuity_oracle(dict(self.SEED, scroll_ok=False, anchors=[]), nodes)
+        self.assertEqual(r["evidence"]["text_status"], "cannot-judge")
+
+
+class Helpers(unittest.TestCase):
+    def test_sw_dp(self):
+        s = snap("window_displays_folded_rot0.txt", "activity_fullscreen_c.txt")
+        self.assertAlmostEqual(o.display_sw_dp(s), 443.1, places=1)
+
+    def test_container_prefers_task(self):
+        s = snap("window_displays_unfolded_rot0.txt", "activity_split_c.txt", stack="am_stack_list_split.txt")
+        self.assertEqual(o.container_bounds(s), (1048, 0, 2076, 2152))
+        s["task"] = None
+        self.assertEqual(o.container_bounds(s), (0, 0, 2076, 2152))
+
+
+if __name__ == "__main__":
+    unittest.main()

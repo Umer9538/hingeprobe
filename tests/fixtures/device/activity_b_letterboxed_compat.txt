@@ -1,0 +1,557 @@
+ACTIVITY MANAGER ACTIVITIES (dumpsys activity activities)
+Display #0 (activities from top to bottom):
+  * Task{571a2c7 #33 type=standard I=dev.hingeprobe.subject_app/.MainActivity U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    fullscreenRequestAllowMode=NONE
+    isSleeping=false
+    topResumedActivity=ActivityRecord{109612038 u0 dev.hingeprobe.subject_app/.MainActivity t33}
+    * Hist  #0: ActivityRecord{109612038 u0 dev.hingeprobe.subject_app/.MainActivity t33}
+      packageName=dev.hingeprobe.subject_app processName=dev.hingeprobe.subject_app
+      launchedFromUid=2000 launchedFromPackage=com.android.shell launchedFromFeature=null userId=0
+      app=ProcessRecord{bad5860 26708:dev.hingeprobe.subject_app/u0a229}
+      Intent { flg=0x10000000 xflg=0x5 cmp=dev.hingeprobe.subject_app/.MainActivity }
+      rootOfTask=true task=Task{571a2c7 #33 type=standard I=dev.hingeprobe.subject_app/.MainActivity}
+      taskAffinity=null
+      mActivityComponent=dev.hingeprobe.subject_app/.MainActivity
+      baseDir=/data/app/~~G8mypgLf97YAcBPWZUcRLQ==/dev.hingeprobe.subject_app-ogLbsGZCppaKgD42x2NYkA==/base.apk
+      dataDir=/data/user/0/dev.hingeprobe.subject_app
+      stateNotNeeded=false componentSpecified=true mActivityType=standard
+      compat={390dpi always-compat} theme=0x7f0c0000
+      mLastReportedConfigurations:
+        mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw639dp w639dp h852dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(298, 0 - 1855, 2076) mAppBounds=Rect(298, 0 - 1855, 2076) mMaxBounds=Rect(0, 0 - 2152, 2076) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.7 s.4154 fontWeightAdjustment=0}
+        mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw639dp w639dp h852dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(298, 0 - 1855, 2076) mAppBounds=Rect(298, 0 - 1855, 2076) mMaxBounds=Rect(0, 0 - 2152, 2076) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_90} as.7 s.3 fontWeightAdjustment=0}
+      mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 2152, 2076), taskFragmentBounds=Rect(0, 0 - 2152, 2076)}
+      CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw639dp w639dp h852dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(298, 0 - 1855, 2076) mAppBounds=Rect(298, 0 - 1855, 2076) mMaxBounds=Rect(0, 0 - 2152, 2076) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_90} as.7 s.3 fontWeightAdjustment=0}
+      RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+      ResolvedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir sw639dp w639dp h852dp ?density lrg ?round compactNeeded ?ldr ?wideColorGamut port ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(298, 0 - 1855, 2076) mAppBounds=Rect(298, 0 - 1855, 2076) mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined} s.3 ?fontWeightAdjustment}
+      bounds=Rect(298, 0 - 1855, 2076)
+      taskDescription: label="Flutter Demo" icon=null iconResource=dev.hingeprobe.subject_app/0 iconFilename=null primaryColor=ff68548e
+        backgroundColor=ffffffff statusBarColor=ff000000 navigationBarColor=808080
+       backgroundColorFloating=ffffffff
+      launchFailed=false launchCount=1 lastLaunchTime=-16s904ms
+      mHaveState=false mIcicle=null
+      state=RESUMED finishing=false
+      keysPaused=false inHistory=true idle=true
+      occludesParent=true mNoDisplay=false immersive=false launchMode=1
+      mActivityType=standard
+      windows=[Window{d70b325 u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}]
+      windowType=2
+      mOccludesParent=true
+      overrideOrientation=SCREEN_ORIENTATION_PORTRAIT
+      requestedOrientation=SCREEN_ORIENTATION_PORTRAIT
+      mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
+      mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true)
+      startingData=null firstWindowDrawn=true
+      nowVisible=true lastVisibleTime=-3s636ms
+      resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+      mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+      supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+      configChanges=0x40007fff
+      neverSandboxDisplayApis=false
+      alwaysSandboxDisplayApis=false
+      isTransparentPolicyRunning=false
+      areBoundsLetterboxed=true
+      isLetterboxRunning=true
+        letterboxReason=FIXED_ORIENTATION
+        isVerticalThinLetterboxed=false
+        isHorizontalThinLetterboxed=false
+        isHorizontalReachabilityEnabled=true
+        isVerticalReachabilityEnabled=false
+        letterboxHorizontalPositionMultiplier=0.5
+        letterboxVerticalPositionMultiplier=0.5
+        letterboxBackgroundColor=ff000000
+        letterboxBackgroundType=LETTERBOX_BACKGROUND_SOLID_COLOR
+        letterboxCornerRadius=85
+        letterboxPositionForHorizontalReachability=LETTERBOX_HORIZONTAL_REACHABILITY_POSITION_CENTER
+        letterboxPositionForVerticalReachability=LETTERBOX_VERTICAL_REACHABILITY_POSITION_CENTER
+        fixedOrientationLetterboxAspectRatio=1.333
+        defaultMinAspectRatioForUnresizableApps=0.0
+        isSplitScreenAspectRatioForUnresizableAppsEnabled=true
+        isDisplayAspectRatioEnabledForFixedOrientationLetterbox=false
+      AppCompatCameraDisplayRotationPolicy:
+        isTreatmentEnabledForDisplay=true
+        mLastReportedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+       isTreatmentEnabledForActivity=false
+      AppCompatCameraSimReqOrientationPolicy:
+      CameraStateMonitor:
+        activeCameraConnections= mCameraAppInfoSet={ mCameraAppInfoSet={} }
+        mAvailableRotateAndCropModesForCamera={}
+
+  * Task{9dce2ff #1 type=home U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+    fullscreenRequestAllowMode=NONE
+    * Task{892f18b #3 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity U=0 rootTaskId=1 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+      fullscreenRequestAllowMode=NONE
+      mLastPausedActivity: ActivityRecord{212408956 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}
+      isSleeping=false
+      * Hist  #1: ActivityRecord{212408956 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}
+        packageName=com.google.android.apps.nexuslauncher processName=com.google.android.apps.nexuslauncher
+        launchedFromUid=0 launchedFromPackage=null launchedFromFeature=null userId=0
+        app=ProcessRecord{173315 1376:com.google.android.apps.nexuslauncher/u0a192}
+        Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras) }
+        rootOfTask=true task=Task{892f18b #3 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+        taskAffinity=null
+        mActivityComponent=com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+        baseDir=/system_ext/priv-app/NexusLauncherRelease/NexusLauncherRelease.apk
+        dataDir=/data/user/0/com.google.android.apps.nexuslauncher
+        stateNotNeeded=true componentSpecified=true mActivityType=home
+        compat={390dpi always-compat} theme=0x7f140024
+        mLastReportedConfigurations:
+          mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h883dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.4151 fontWeightAdjustment=0}
+          mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h883dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.98 fontWeightAdjustment=0}
+        mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 2076, 2152), taskFragmentBounds=Rect(0, 0 - 2076, 2152)}
+        CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw852dp w883dp h852dp 390dpi lrg compactNeeded land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2152, 2076) mAppBounds=Rect(0, 0 - 2152, 2076) mMaxBounds=Rect(0, 0 - 2152, 2076) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_90} as.7 s.99 fontWeightAdjustment=0}
+        RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=home mAlwaysOnTop=undefined mRotation=undefined} as.7 ?fontWeightAdjustment}
+        taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=fff2f0f6
+          backgroundColor=ffeeedf6 statusBarColor=0 navigationBarColor=0
+         backgroundColorFloating=fff2f0f6
+        launchFailed=false launchCount=0 lastLaunchTime=-35m52s863ms
+        mHaveState=true mIcicle=Bundle[mParcelledData.dataSize=10476]
+        state=STOPPED finishing=false
+        keysPaused=false inHistory=true idle=true
+        occludesParent=true mNoDisplay=false immersive=false launchMode=2
+        mActivityType=home
+        windows=[Window{a15917f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}]
+        windowType=2
+        mOccludesParent=true
+        overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+        requestedOrientation=SCREEN_ORIENTATION_NOSENSOR
+        mVisibleRequested=false mVisible=false mClientVisible=false reportedDrawn=false reportedVisible=false
+        mAppStopped=true
+        mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=false)
+        nowVisible=false lastVisibleTime=-1m43s853ms
+        resizeMode=RESIZE_MODE_RESIZEABLE
+        mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+        supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+        configChanges=0x4ffb
+        neverSandboxDisplayApis=false
+        alwaysSandboxDisplayApis=false
+        isTransparentPolicyRunning=false
+        areBoundsLetterboxed=false
+        isLetterboxRunning=false
+        mRecreateConfigMask=0
+        AppCompatCameraDisplayRotationPolicy:
+          isTreatmentEnabledForDisplay=true
+          mLastReportedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+         isTreatmentEnabledForActivity=false
+        AppCompatCameraSimReqOrientationPolicy:
+        CameraStateMonitor:
+          activeCameraConnections= mCameraAppInfoSet={ mCameraAppInfoSet={} }
+          mAvailableRotateAndCropModesForCamera={}
+      * TaskFragment{cb5f64d mode=multi-window organizerUid=10192 organizerProc=com.google.android.apps.nexuslauncher}
+        mForceHiddenFlags=4
+        fullscreenRequestAllowMode=NONE
+
+  * Task{bc5d547 #12 name=SplitRoot type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+    fullscreenRequestAllowMode=ENTER
+    mCreatedByOrganizer=true
+    * Task{f3b469d #14 name=side type=undefined U=0 rootTaskId=12 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+      mBounds=Rect(1048, 0 - 2076, 2152)
+      fullscreenRequestAllowMode=ENTER
+      mCreatedByOrganizer=true
+      mDisallowOverrideBoundsForChildren=true
+      isSleeping=false
+    * Task{621a174 #13 name=main type=undefined U=0 rootTaskId=12 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+      mBounds=Rect(0, 0 - 1024, 2152)
+      fullscreenRequestAllowMode=ENTER
+      mCreatedByOrganizer=true
+      mDisallowOverrideBoundsForChildren=true
+      isSleeping=false
+
+  * Task{e9bf886 #11 name=Bubbles type=undefined U=0 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+    fullscreenRequestAllowMode=NONE
+    mCreatedByOrganizer=true
+    mDisablePip=true
+    * Task{a45e17a #0 name=Bubbles-visibility-barrier type=undefined U=0 rootTaskId=11 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+      fullscreenRequestAllowMode=NONE
+      mCreatedByOrganizer=true
+      isSleeping=false
+
+  Resumed activities in task display areas (from top to bottom):
+    Resumed: ActivityRecord{109612038 u0 dev.hingeprobe.subject_app/.MainActivity t33}
+
+  ResumedActivity: ActivityRecord{109612038 u0 dev.hingeprobe.subject_app/.MainActivity t33}
+
+ActivityTaskSupervisor state:
+  topDisplayFocusedRootTask=Task{571a2c7 #33 type=standard I=dev.hingeprobe.subject_app/.MainActivity}
+  Display: mDisplayId=0 (organized)
+    init=2076x2152 390dpi mMinSizeOfResizeableTaskDp=220 cur=2152x2076 app=2152x2076 rng=2076x2076-2152x2152
+    deferred=false mLayoutNeeded=false
+  mSetIgnoreOrientationRequest=true
+  overrideConfig={1.0 310mcc260mnc [en_US] ldltr sw852dp w883dp h852dp 390dpi lrg compactNeeded land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2152, 2076) mAppBounds=Rect(0, 0 - 2152, 2076) mMaxBounds=Rect(0, 0 - 2152, 2076) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.7 s.4154 fontWeightAdjustment=0}
+  mHasSetIgnoreOrientationRequest=true ignoreOrientationRequest=true
+  mSleeping=false mAllSleepTokens=[]
+  mLayoutSeq=2336
+  mImeWindow=Window{7b94de9 u0 InputMethod}
+  mImeLayeringTarget=Window{d70b325 u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}
+  mImeInputTarget=Window{d70b325 u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}
+  mImeControlTarget=Window{d70b325 u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}
+  ImeContainer
+    mNeedsLayer=false
+    mImeWindowToken=ImeWindowToken{3304e93 u0 android.os.Binder@8e29782}
+  mImeParent=ImePlaceholder:13:14@156337564
+  mRemoteInsetsControlTarget=RemoteInsetsControlTarget{e0ff454 displayId=0 requestedVisibleTypes=503 animatingTypes=0}
+  mCurrentFocus=Window{d70b325 u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}
+  mFocusedApp=ActivityRecord{109612038 u0 dev.hingeprobe.subject_app/.MainActivity t33}
+  mFixedRotationLaunchingApp=null
+
+  mHoldScreenWindow=null
+  mObscuringWindow=null
+  mLastWakeLockHoldingWindow=null
+  mLastWakeLockObscuringWindow=null
+
+  mIsHardwareRendererOutputDisabled=false
+  mAreClientRenderingLimitationsEnabled=false
+
+  displayId=0
+  mWallpaperTarget=null
+  mLastWallpaperZoomOut=0.0
+  token WallpaperWindowToken{8bf3ff9 showWhenLocked=true}:
+    mWallpaperX=0.0
+    mWallpaperY=0.5
+    mWallpaperXStep=0.33333334
+    mWallpaperYStep=1.0
+    mWallpaperDisplayOffsetX=NA
+    mWallpaperDisplayOffsetY=NA
+
+  mSystemGestureExclusion=SkRegion()
+
+  Display areas in top down Z order:
+    * Leaf:36:36
+    * OneHanded:34:35
+      * Leaf:34:35
+    * Leaf:33:33
+    * OneHanded:32:32
+      * Leaf:32:32
+    * WindowedMagnification:0:31 (organized)
+      * OneHanded:26:31
+        * Leaf:26:31
+      * Leaf:24:25
+      * OneHanded:0:23
+        * Leaf:23:23
+        * AppZoomOut:20:22 (organized)
+          * Leaf:20:22
+        * Leaf:17:19
+        * AppZoomOut:16:16 (organized)
+          * Leaf:16:16
+        * Leaf:15:15
+        * AppZoomOut:2:14 (organized)
+          * ImePlaceholder:13:14
+            * ImeContainer
+          * Leaf:3:12
+          * DefaultTaskDisplayArea (organized)
+        * Leaf:1:1
+        * AppZoomOut:0:0 (organized)
+          * Leaf:0:0
+
+  Task display areas in top down Z order:
+    TaskDisplayArea DefaultTaskDisplayArea
+      overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+      mPreferredTopFocusableRootTask=Task{571a2c7 #33 type=standard I=dev.hingeprobe.subject_app/.MainActivity}
+      mLastFocusedRootTask=Task{571a2c7 #33 type=standard I=dev.hingeprobe.subject_app/.MainActivity}
+      Application tokens in top down Z order:
+      * Task{571a2c7 #33 type=standard I=dev.hingeprobe.subject_app/.MainActivity U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+        bounds=[0,0][2152,2076]
+        * ActivityRecord{109612038 u0 dev.hingeprobe.subject_app/.MainActivity t33}
+      * Task{9dce2ff #1 type=home U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        bounds=[0,0][2152,2076]
+        * Task{892f18b #3 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity U=0 rootTaskId=1 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+          bounds=[0,0][2152,2076]
+          * ActivityRecord{212408956 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t3}
+          * TaskFragment{cb5f64d mode=multi-window organizerUid=10192 organizerProc=com.google.android.apps.nexuslauncher}
+            bounds=[0,0][2152,2076]
+      * Task{bc5d547 #12 name=SplitRoot type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+        bounds=[0,0][2152,2076]
+        * Task{f3b469d #14 name=side type=undefined U=0 rootTaskId=12 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+          bounds=[1048,0][2076,2152]
+        * Task{621a174 #13 name=main type=undefined U=0 rootTaskId=12 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+          bounds=[0,0][1024,2152]
+      * Task{e9bf886 #11 name=Bubbles type=undefined U=0 visible=false visibleRequested=false mode=multi-window translucent=true sz=1}
+        bounds=[0,0][2152,2076]
+        * Task{a45e17a #0 name=Bubbles-visibility-barrier type=undefined U=0 rootTaskId=11 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+          bounds=[0,0][2152,2076]
+
+  rootHomeTask=Task=1
+
+  PinnedTaskController
+    mIsImeShowing=false
+    mImeHeight=0
+    mMinAspectRatio=0.41841003
+    mMaxAspectRatio=2.39
+
+  DisplayFrames w=2152 h=2076 r=1
+
+  DisplayPolicy
+    mCarDockEnablesAccelerometer=true mDeskDockEnablesAccelerometer=true
+    mDockMode=EXTRA_DOCK_STATE_UNDOCKED mLidState=LID_OPEN
+    mAwake=true mScreenOnEarly=true mScreenOnFully=true
+    mKeyguardDrawComplete=true mWindowManagerDrawComplete=true
+    mHdmiPlugged=false
+    mLastAppearance=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS SEMI_TRANSPARENT_STATUS_BARS SEMI_TRANSPARENT_NAVIGATION_BARS FORCE_LIGHT_NAVIGATION_BARS
+    mLastBehavior=DEFAULT
+    mShowingDream=false mDreamingLockscreen=false
+    mStatusBar=Window{fe739c8 u0 StatusBar}
+    mExpandedPanel=Window{22687c3 u0 NotificationShade}
+    isKeyguardShowing=false
+    mNavigationBar=Window{efa8d94 u0 Taskbar}
+    mNavBarOpacityMode=2
+    mNavigationBarCanMove=false
+    mHasBottomNavigationBar=true
+    mLeftGestureHost=Window{efa8d94 u0 Taskbar}
+    mTopGestureHost=Window{fe739c8 u0 StatusBar}
+    mRightGestureHost=Window{efa8d94 u0 Taskbar}
+    mBottomGestureHost=Window{efa8d94 u0 Taskbar}
+    mFocusedWindow=Window{d70b325 u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}
+    mTopFullscreenOpaqueWindowState=Window{d70b325 u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}
+    mSystemUiControllingWindow=Window{d70b325 u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}
+    mSystemBarColorApps={ActivityRecord{109612038 u0 dev.hingeprobe.subject_app/.MainActivity t33}}
+    mNavBarColorWindowCandidate=Window{d70b325 u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}
+    mNavBarBackgroundWindowCandidate=Window{d70b325 u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}
+    mLastStatusBarAppearanceRegions=
+      AppearanceRegion{LIGHT_STATUS_BARS bounds=[298,0][1855,2076]}
+    mLastLetterboxDetails=
+      LetterboxDetails { letterboxInnerBounds = Rect(298, 0 - 1855, 2076), letterboxFullBounds = Rect(0, 0 - 2152, 2076), appAppearance = LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS FORCE_LIGHT_NAVIGATION_BARS }
+    mStatusBarBackgroundWindows=
+      Window{d70b325 u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}
+    mImeInsetsConsumed=false
+    mForceShowNavigationBarEnabled=false mAllowLockscreenWhenOn=false
+    mAllowsSystemBarRemoteInsetsController=false
+    mDecorInsetsInfo:
+      ROTATION_0={overrideNonDecorInsets=[0,136][0,78], overrideConfigInsets=[0,136][0,78], overrideNonDecorFrame=[0,136][2076,2074], overrideConfigFrame=[0,136][2076,2074]}
+      ROTATION_90={overrideNonDecorInsets=[0,136][0,78], overrideConfigInsets=[0,136][0,78], overrideNonDecorFrame=[0,136][2152,1998], overrideConfigFrame=[0,136][2152,1998]}
+      ROTATION_180={overrideNonDecorInsets=[0,0][0,0], overrideConfigInsets=[0,0][0,0], overrideNonDecorFrame=[0,0][0,0], overrideConfigFrame=[0,0][0,0]}
+      ROTATION_270={overrideNonDecorInsets=[0,0][0,136], overrideConfigInsets=[0,88][0,136], overrideNonDecorFrame=[0,0][2152,1940], overrideConfigFrame=[0,88][2152,1940]}
+    SystemGestures:
+      mDisplayCutoutTouchableRegionSize=29
+      mSwipeStartThreshold=Rect(59, 165 - 59, 59)
+      mSwipeDistanceThreshold=59
+
+  DisplayRotation
+    mCurrentAppOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+    mLastOrientation=-1
+    mRotation=1 mDeferredRotationPauseCount=0
+    mLandscapeRotation=ROTATION_90 mSeascapeRotation=ROTATION_270
+    mPortraitRotation=ROTATION_0 mUpsideDownRotation=ROTATION_180
+    mSupportAutoRotation=true
+    WindowOrientationListener
+      mEnabled=true
+      mCurrentRotation=ROTATION_90
+      mSensorType=null
+      mSensor={Sensor name="Goldfish 3-axis Accelerometer", vendor="The Android Open Source Project", version=1, type=1, maxRange=39.300102, resolution=2.480159E-4, power=3.0, minDelay=10000}
+      mRate=2
+      AccelSensorJudge
+        mProposedRotation=0
+        mPredictedRotation=0
+        mLastFilteredX=0.0
+        mLastFilteredY=9.776321
+        mLastFilteredZ=0.812345
+        mLastFilteredTimestampNanos=2171574818541 (10.17391ms ago)
+        mTiltHistory={last: 5.0}
+        mFlat=false
+        mSwinging=false
+        mAccelerating=false
+        mOverhead=false
+        mTouched=false
+        mTiltToleranceConfig=[[-25, 70], [-25, 65], [-25, 60], [-25, 65]]
+
+    mCarDockRotation=-1 mDeskDockRotation=-1
+    mUserRotationMode=USER_ROTATION_LOCKED mUserRotation=ROTATION_90 mCameraRotationMode=0 mAllowAllRotations=true
+    mDemoHdmiRotation=ROTATION_90 mDemoHdmiRotationLock=false mUndockedHdmiRotation=-1
+    mLidOpenRotation=-1
+    mFixedToUserRotation=false
+  FoldController
+    mPauseAutorotationDuringUnfolding=false
+    mShouldDisableRotationSensor=false
+    mShouldIgnoreSensorRotation=false
+    mLastDisplaySwitchTime=0
+    mLastHingeAngleEventTime=0
+    mDeviceState=OPEN
+
+    RotationHistory
+      12-02 04:43:31.344 ROTATION_90 to ROTATION_0
+        source=null SCREEN_ORIENTATION_UNSET
+        mode=USER_ROTATION_LOCKED user=ROTATION_0 sensor=ROTATION_0
+        ignoreRequest=true
+       halfFoldSavedRotation=0 mInHalfFoldTransition=true mFoldState=OPEN
+      DisplayRotationCompatPolicy{ isTreatmentEnabledForDisplay=true mLastReportedOrientation=SCREEN_ORIENTATION_UNSPECIFIED topActivity=com.android.settings/.Settings isTreatmentEnabledForActivity=falsemCameraStateMonitor= mCameraAppInfoSet={ mCameraAppInfoSet={} } }
+       reversionSlots= NOSENSOR false, CAMERA false HALF_FOLD true
+      12-02 04:45:06.759 ROTATION_0 to ROTATION_90
+        source=null SCREEN_ORIENTATION_UNSET
+        mode=USER_ROTATION_LOCKED user=ROTATION_90 sensor=ROTATION_0
+        ignoreRequest=true
+       halfFoldSavedRotation=0 mInHalfFoldTransition=true mFoldState=OPEN
+      DisplayRotationCompatPolicy{ isTreatmentEnabledForDisplay=true mLastReportedOrientation=SCREEN_ORIENTATION_UNSPECIFIED topActivity=dev.hingeprobe.subject_app/.MainActivity isTreatmentEnabledForActivity=falsemCameraStateMonitor= mCameraAppInfoSet={ mCameraAppInfoSet={} } }
+       reversionSlots= NOSENSOR false, CAMERA false HALF_FOLD true
+      12-02 04:45:14.446 ROTATION_90 to ROTATION_0
+        source=null SCREEN_ORIENTATION_UNSET
+        mode=USER_ROTATION_LOCKED user=ROTATION_0 sensor=ROTATION_0
+        ignoreRequest=true
+       halfFoldSavedRotation=0 mInHalfFoldTransition=true mFoldState=OPEN
+      DisplayRotationCompatPolicy{ isTreatmentEnabledForDisplay=true mLastReportedOrientation=SCREEN_ORIENTATION_UNSPECIFIED topActivity=dev.hingeprobe.subject_app/.MainActivity isTreatmentEnabledForActivity=falsemCameraStateMonitor= mCameraAppInfoSet={ mCameraAppInfoSet={} } }
+       reversionSlots= NOSENSOR false, CAMERA false HALF_FOLD true
+      12-02 04:46:13.587 ROTATION_0 to ROTATION_270
+        source=null SCREEN_ORIENTATION_UNSET
+        mode=USER_ROTATION_LOCKED user=ROTATION_270 sensor=ROTATION_0
+        ignoreRequest=true
+       halfFoldSavedRotation=0 mInHalfFoldTransition=true mFoldState=OPEN
+      DisplayRotationCompatPolicy{ isTreatmentEnabledForDisplay=true mLastReportedOrientation=SCREEN_ORIENTATION_UNSPECIFIED topActivity=dev.hingeprobe.subject_app/.MainActivity isTreatmentEnabledForActivity=falsemCameraStateMonitor= mCameraAppInfoSet={ mCameraAppInfoSet={} } }
+       reversionSlots= NOSENSOR false, CAMERA false HALF_FOLD true
+      12-02 04:46:22.083 ROTATION_270 to ROTATION_0
+        source=Window{22687c3 u0 NotificationShade} SCREEN_ORIENTATION_NOSENSOR
+        mode=USER_ROTATION_LOCKED user=ROTATION_270 sensor=-2
+       halfFoldSavedRotation=0 mInHalfFoldTransition=true mFoldState=FOLDED
+      DisplayRotationCompatPolicy{ isTreatmentEnabledForDisplay=false }
+       reversionSlots= NOSENSOR false, CAMERA false HALF_FOLD true
+      12-02 04:47:45.236 ROTATION_0 to ROTATION_90
+        source=null SCREEN_ORIENTATION_UNSET
+        mode=USER_ROTATION_LOCKED user=ROTATION_90 sensor=ROTATION_0
+        ignoreRequest=true
+       halfFoldSavedRotation=0 mInHalfFoldTransition=true mFoldState=OPEN
+      DisplayRotationCompatPolicy{ isTreatmentEnabledForDisplay=true mLastReportedOrientation=SCREEN_ORIENTATION_UNSPECIFIED topActivity=dev.hingeprobe.subject_app/.MainActivity isTreatmentEnabledForActivity=falsemCameraStateMonitor= mCameraAppInfoSet={ mCameraAppInfoSet={} } }
+       reversionSlots= NOSENSOR false, CAMERA false HALF_FOLD true
+      12-02 04:47:53.239 ROTATION_90 to ROTATION_0
+        source=null SCREEN_ORIENTATION_UNSET
+        mode=USER_ROTATION_LOCKED user=ROTATION_0 sensor=ROTATION_0
+        ignoreRequest=true
+       halfFoldSavedRotation=0 mInHalfFoldTransition=true mFoldState=OPEN
+      DisplayRotationCompatPolicy{ isTreatmentEnabledForDisplay=true mLastReportedOrientation=SCREEN_ORIENTATION_UNSPECIFIED topActivity=dev.hingeprobe.subject_app/.MainActivity isTreatmentEnabledForActivity=falsemCameraStateMonitor= mCameraAppInfoSet={ mCameraAppInfoSet={} } }
+       reversionSlots= NOSENSOR false, CAMERA false HALF_FOLD true
+      12-02 04:49:33.943 ROTATION_0 to ROTATION_90
+        source=null SCREEN_ORIENTATION_UNSET
+        mode=USER_ROTATION_LOCKED user=ROTATION_90 sensor=ROTATION_0
+        ignoreRequest=true
+       halfFoldSavedRotation=0 mInHalfFoldTransition=true mFoldState=OPEN
+      DisplayRotationCompatPolicy{ isTreatmentEnabledForDisplay=true mLastReportedOrientation=SCREEN_ORIENTATION_UNSPECIFIED topActivity=dev.hingeprobe.subject_app/.MainActivity isTreatmentEnabledForActivity=falsemCameraStateMonitor= mCameraAppInfoSet={ mCameraAppInfoSet={} } }
+       reversionSlots= NOSENSOR false, CAMERA false HALF_FOLD true
+
+        RotationLockHistory
+          12-02 04:47:58.289: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=UiAutomationConnection#restoreRotationStateLocked
+          12-02 04:48:06.369: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=UiAutomationConnection#restoreRotationStateLocked
+          12-02 04:48:09.808: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=WindowManagerShellCommand#lock
+          12-02 04:49:19.234: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=WindowManagerShellCommand#lock
+          12-02 04:49:26.932: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=UiAutomationConnection#restoreRotationStateLocked
+          12-02 04:49:30.601: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=UiAutomationConnection#restoreRotationStateLocked
+          12-02 04:49:32.682: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=UiAutomationConnection#restoreRotationStateLocked
+          12-02 04:49:33.929: mode=USER_ROTATION_LOCKED, rotation=ROTATION_90, caller=WindowManagerShellCommand#lock
+
+  InputConsumers:
+    name=recents_animation_input_consumer pid=1376 user=UserHandle{0}
+
+  WindowInsetsStateController
+    InsetsState
+      mDisplayFrame=Rect(0, 0 - 2152, 2076)
+      mDisplayCutout=DisplayCutout{insets=Rect(0, 136 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 136, 136), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=2076 displayHeight=2152 physicalDisplayWidth=2076 physicalDisplayHeight=2152 density={2.4375} cutoutSpec={m 2027,80 a 39.5,39.5 0 0 0 -79,0 39.5,39.5 0 0 0 79,0 z @left} rotation={1} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={ROTATION_0: top, ROTATION_90: top, ROTATION_180: bottom, ROTATION_270: bottom}}
+      mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=85, center=Point(85, 85)}, RoundedCorner{position=TopRight, radius=85, center=Point(2067, 85)}, RoundedCorner{position=BottomRight, radius=85, center=Point(2067, 1991)}, RoundedCorner{position=BottomLeft, radius=85, center=Point(85, 1991)}]}
+      mRoundedCornerFrame=Rect(0, 0 - 0, 0)
+      mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1889, 0 - 2089, 136) rotation=1}
+      mDisplayShape=DisplayShape{type=2, displayWidth=2076, displayHeight=2152, physicalPixelDisplaySizeRatio=1.0, rotation=1, offsetX=0, offsetY=0, scale=1.0}
+        InsetsSource id=f5830000 type=statusBars frame=[0,0][2152,136] visible=true flags= sideHint=TOP
+        InsetsSource id=f5830005 type=mandatorySystemGestures frame=[0,0][2152,165] visible=true flags= sideHint=TOP
+        InsetsSource id=f5830006 type=tappableElement frame=[0,0][2152,136] visible=true flags= sideHint=TOP
+        InsetsSource id=fbd90001 type=navigationBars frame=[0,1998][2152,2076] visible=true flags=SUPPRESS_SCRIM|ANIMATE_RESIZING sideHint=BOTTOM
+        InsetsSource id=fbd90004 type=systemGestures frame=[0,0][73,2076] visible=true flags= sideHint=LEFT
+        InsetsSource id=fbd90005 type=mandatorySystemGestures frame=[0,1998][2152,2076] visible=true flags= sideHint=BOTTOM
+        InsetsSource id=fbd90006 type=tappableElement frame=[0,0][0,0] visible=true flags= sideHint=NONE
+        InsetsSource id=fbd90024 type=systemGestures frame=[2079,0][2152,2076] visible=true flags= sideHint=RIGHT
+        InsetsSource id=3 type=ime frame=[0,0][0,0] visibleFrame=[0,1939][2152,2076] visible=false flags=INVALID sideHint=NONE
+        InsetsSource id=27 type=displayCutout frame=[0,0][2152,136] visible=true flags= sideHint=TOP
+    Control map:
+      Window{d70b325 u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}:
+        InsetsSourceControl: {3 mType=ime mSurfacePosition=Point(0, 136) mInsetsHint=Insets{left=0, top=0, right=0, bottom=800} mLeash=null}
+        InsetsSourceControl: {f5830000 mType=statusBars initiallyVisible mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=136, right=0, bottom=0} mLeash=Surface(name=Surface(name=fe739c8 StatusBar#253)/@0x3051986 - animation-leash of insets_animation#1446)/@0x97158aa}
+        InsetsSourceControl: {fbd90001 mType=navigationBars initiallyVisible mSurfacePosition=Point(0, 1663) mInsetsHint=Insets{left=0, top=0, right=0, bottom=78} mLeash=Surface(name=Surface(name=efa8d94 Taskbar#237)/@0xf66f183 - animation-leash of insets_animation#1445)/@0xbc2bc9b}
+    InsetsSourceProviders:
+      ImeInsetsSourceProvider
+        mSource=InsetsSource id=3 type=ime frame=[0,0][0,0] visibleFrame=[0,1939][2152,2076] visible=false flags=INVALID sideHint=NONE
+        mSourceFrame=Rect(0, 1939 - 2152, 2076)
+        mControl=InsetsSourceControl mId=3 mType=ime mLeash=Surface(name=Surface(name=7b94de9 InputMethod#124)/@0x2b5e5d - animation-leash of insets_animation#1452)/@0xe55877c mInitiallyVisible=false mSurfacePosition=Point(0, 136) mInsetsHint=Insets{left=0, top=0, right=0, bottom=800} mSkipAnimationOnce=false mImeStatsToken=null
+        mInsetsHint=Insets{left=0, top=0, right=0, bottom=800} stale
+        mIsLeashInitialized=true mHasPendingPosition=false
+        mWin=Window{7b94de9 u0 InputMethod}
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=7b94de9 InputMethod#124)/@0x2b5e5d - animation-leash of insets_animation#1452)/@0xe55877c
+        mControlTarget=Window{d70b325 u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}
+        mImeShowing=false mLastDrawn=false
+      InsetsSourceProvider
+        mSource=InsetsSource id=fbd90024 type=systemGestures frame=[2079,0][2152,2076] visible=true flags= sideHint=RIGHT
+        mSourceFrame=Rect(2079, 0 - 2152, 2076)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{efa8d94 u0 Taskbar}
+      InsetsSourceProvider
+        mSource=InsetsSource id=fbd90006 type=tappableElement frame=[0,0][0,0] visible=true flags= sideHint=NONE
+        mSourceFrame=Rect(0, 0 - 0, 0)
+        mOverrideFrames={2031=Rect(0, 0 - 0, 0)}
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{efa8d94 u0 Taskbar}
+      InsetsSourceProvider
+        mSource=InsetsSource id=fbd90005 type=mandatorySystemGestures frame=[0,1998][2152,2076] visible=true flags= sideHint=BOTTOM
+        mSourceFrame=Rect(0, 1998 - 2152, 2076)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{efa8d94 u0 Taskbar}
+      InsetsSourceProvider
+        mSource=InsetsSource id=fbd90004 type=systemGestures frame=[0,0][73,2076] visible=true flags= sideHint=LEFT
+        mSourceFrame=Rect(0, 0 - 73, 2076)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{efa8d94 u0 Taskbar}
+      InsetsSourceProvider
+        mSource=InsetsSource id=fbd90001 type=navigationBars frame=[0,1998][2152,2076] visible=true flags=SUPPRESS_SCRIM|ANIMATE_RESIZING sideHint=BOTTOM
+        mSourceFrame=Rect(0, 1998 - 2152, 2076)
+        mControl=InsetsSourceControl mId=fbd90001 mType=navigationBars mLeash=Surface(name=Surface(name=efa8d94 Taskbar#237)/@0xf66f183 - animation-leash of insets_animation#1445)/@0xbc2bc9b mInitiallyVisible=true mSurfacePosition=Point(0, 1663) mInsetsHint=Insets{left=0, top=0, right=0, bottom=78} mSkipAnimationOnce=false mImeStatsToken=null
+        mInsetsHint=Insets{left=0, top=0, right=0, bottom=78}
+        mIsLeashInitialized=true mHasPendingPosition=false
+        mWin=Window{efa8d94 u0 Taskbar}
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=efa8d94 Taskbar#237)/@0xf66f183 - animation-leash of insets_animation#1445)/@0xbc2bc9b
+        mControlTarget=Window{d70b325 u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}
+      InsetsSourceProvider
+        mSource=InsetsSource id=f5830006 type=tappableElement frame=[0,0][2152,136] visible=true flags= sideHint=TOP
+        mSourceFrame=Rect(0, 0 - 2152, 136)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{fe739c8 u0 StatusBar}
+      InsetsSourceProvider
+        mSource=InsetsSource id=f5830005 type=mandatorySystemGestures frame=[0,0][2152,165] visible=true flags= sideHint=TOP
+        mSourceFrame=Rect(0, 0 - 2152, 165)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{fe739c8 u0 StatusBar}
+      InsetsSourceProvider
+        mSource=InsetsSource id=f5830000 type=statusBars frame=[0,0][2152,136] visible=true flags= sideHint=TOP
+        mSourceFrame=Rect(0, 0 - 2152, 136)
+        mControl=InsetsSourceControl mId=f5830000 mType=statusBars mLeash=Surface(name=Surface(name=fe739c8 StatusBar#253)/@0x3051986 - animation-leash of insets_animation#1446)/@0x97158aa mInitiallyVisible=true mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=136, right=0, bottom=0} mSkipAnimationOnce=false mImeStatsToken=null
+        mInsetsHint=Insets{left=0, top=136, right=0, bottom=0}
+        mIsLeashInitialized=true mHasPendingPosition=false
+        mWin=Window{fe739c8 u0 StatusBar}
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=fe739c8 StatusBar#253)/@0x3051986 - animation-leash of insets_animation#1446)/@0x97158aa
+        mControlTarget=Window{d70b325 u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}
+  InsetsPolicy
+    status: WINDOW_STATE_SHOWING
+    nav: WINDOW_STATE_SHOWING
+
+  DisplayWindowSettingsProvider
+    SettingsEntry{mWindowingMode=0, mUserRotationMode=null, mUserRotation=null, mForcedWidth=0, mForcedHeight=0, mForcedDensity=0, mForcedDensityRatio=0.0, mForcedScalingMode=null, mRemoveContentMode=0, mShouldShowWithInsecureKeyguard=null, mShouldShowSystemDecors=null, mIsHomeSupported=null, mShouldShowIme=null, mFixedToUserRotation=null, mIgnoreOrientationRequest=true, mIgnoreDisplayCutout=null, mDontMoveToTop=null, mForceAppsUniversalResizable=null, mCanStealTopFocus=null}
+
+  KeyguardController:
+    mKeyguardShowing=false
+    mAodShowing=false
+    mKeyguardGoingAway=false
+   KeyguardShowing=false AodShowing=false KeyguardGoingAway=false DismissalRequested=false  Occluded=false DismissingKeyguardActivity=null TurnScreenOnActivity=null at display=0
+    mDismissalRequested=false
+
+  LockTaskController:
+    mLockTaskModeState=NONE
+    mLockTaskModeTasks=
+    mLockTaskPackages (userId:packages)=
+
+  mCurTaskIdForUser={0=33}
+  mUserRootTaskInFront={}
+  mVisibilityTransactionDepth=0
+  isHomeRecentsComponent=true
+  mNoHistoryActivities=[]
+
+  TaskOrganizerController:
+      android.window.ITaskOrganizer$Stub$Proxy@82f0431 uid=10195 (active):
+        (fullscreen) Task{9dce2ff #1 type=home}
+        (multi-window) Task{e9bf886 #11 name=Bubbles type=undefined}
+        (fullscreen) Task{bc5d547 #12 name=SplitRoot type=undefined}
+        (multi-window) Task{621a174 #13 name=main type=undefined}
+        (multi-window) Task{f3b469d #14 name=side type=undefined}
+        (multi-window) Task{a45e17a #0 name=Bubbles-visibility-barrier type=undefined}
+        (fullscreen) Task{571a2c7 #33 type=standard I=dev.hingeprobe.subject_app/.MainActivity}
+
+  VisibleActivityProcess:[ ProcessRecord{bad5860 26708:dev.hingeprobe.subject_app/u0a229}]
+  NumNonAppVisibleWindowUidMap:[ 10195:3 10192:1]

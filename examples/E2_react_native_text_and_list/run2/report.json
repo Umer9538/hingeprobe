@@ -1,0 +1,7934 @@
+{
+ "schema_version": "1",
+ "tool": {
+  "name": "hingeprobe",
+  "version": "0.1.0"
+ },
+ "started_at": "2026-12-02T01:51:51Z",
+ "finished_at": "2026-12-02T01:56:04Z",
+ "duration_seconds": 253.0,
+ "options": {
+  "settle_seconds": 1.5,
+  "strict": false,
+  "skip": [],
+  "allow_physical": false,
+  "compat_overrides": []
+ },
+ "host": {
+  "os": "Darwin 27.3.0 arm64",
+  "python": "3.14.7",
+  "adb_version": "37.0.0-14910828",
+  "emulator_version": "36.5.10.0",
+  "aapt2": "37.0.0"
+ },
+ "device": {
+  "serial": "emulator-5554",
+  "is_emulator": true,
+  "model": "sdk_gphone16k_arm64",
+  "android_release": "17",
+  "sdk": "37",
+  "fingerprint": "google/sdk_gphone16k_arm64/emu64a16k:17/CP21.260330.005/15181570:user/dev-keys",
+  "avd_name": "adaptcheck_fold",
+  "avd_device_profile": "pixel_9_pro_fold",
+  "system_image": "system-images/android-37.0/google_apis_playstore_ps16k/arm64-v8a",
+  "device_states": {
+   "0": "CLOSED",
+   "1": "HALF_OPENED",
+   "2": "OPENED",
+   "3": "REAR_DISPLAY_MODE"
+  }
+ },
+ "app": {
+  "package": "com.rnsubject",
+  "activity": "com.rnsubject/.MainActivity",
+  "apk": {
+   "file": "subject_e2_rn.apk",
+   "sha256": "7f36068d3a0ad48696fedec0f7540017d4cf318392d02a91a2f0851ea1ad36ea",
+   "bytes": 19022090
+  },
+  "version_name": "1.0",
+  "manifest": {
+   "source": "aapt2",
+   "package": "com.rnsubject",
+   "min_sdk": 24,
+   "target_sdk": 36,
+   "application": {
+    "resizeableActivity": null,
+    "maxAspectRatio": null,
+    "minAspectRatio": null
+   },
+   "activities": [
+    {
+     "name": "com.rnsubject.MainActivity",
+     "launcher": true,
+     "screenOrientation": null,
+     "resizeableActivity": null,
+     "maxAspectRatio": null,
+     "minAspectRatio": null,
+     "configChanges": [
+      "keyboard",
+      "keyboardHidden",
+      "orientation",
+      "screenLayout",
+      "uiMode",
+      "screenSize",
+      "smallestScreenSize"
+     ],
+     "configChanges_raw": "0xfb0"
+    }
+   ],
+   "properties": {}
+  }
+ },
+ "policy": {
+  "source": "Android Developers Blog, 18 Nov 2026, \"Google Play adaptive quality standards\"",
+  "url": "https://developer.android.com/blog/posts/google-play-adaptive-quality-standards",
+  "quote": "Starting April 2027, apps on Google Play will need to meet at least Tier 3 of the Android adaptive app quality guidelines for foldables. Apps that do not meet this quality bar will no longer be able to publish or update on Google Play, and may have reduced visibility on the store.",
+  "tier3_url": "https://developer.android.com/docs/quality-guidelines/adaptive-app-quality/tier-3",
+  "caveat": "Google has not published how it will judge Tier 3. This report is evidence from running Google's published test steps on an emulator. It is not a verdict and cannot tell you whether Google Play will accept the app."
+ },
+ "summary": {
+  "oracle_results": {
+   "pass": 101,
+   "fail": 2,
+   "cannot_judge": 2
+  },
+  "steps_total": 22,
+  "steps_exercised": 22,
+  "steps_blocked_by_app": 0,
+  "steps_not_exercised": 0,
+  "tests_failed": [
+   "X-Density_Change"
+  ],
+  "exit_code": 1
+ },
+ "tests": {
+  "T-Config_Orientation": {
+   "title": "Fills the display or window in every orientation and fold state (no letterbox)",
+   "status": "pass",
+   "pass": 14,
+   "fail": 0,
+   "cannot_judge": 0,
+   "by_oracle": {
+    "letterbox": {
+     "status": "pass",
+     "pass": 7,
+     "fail": 0,
+     "cannot_judge": 0
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "pass": 7,
+     "fail": 0,
+     "cannot_judge": 0
+    }
+   },
+   "steps": [
+    "00-launch",
+    "01-rotate-to-landscape-unfolded",
+    "02-rotate-back-to-portrait-unfolded",
+    "03-fold",
+    "04-rotate-to-landscape-folded",
+    "05-rotate-back-to-portrait-folded",
+    "06-unfold"
+   ],
+   "steps_not_exercised": [],
+   "failures": []
+  },
+  "T-Config_State": {
+   "title": "Keeps state (typed text, scroll position) and the process across rotate / fold / unfold",
+   "status": "pass",
+   "pass": 16,
+   "fail": 0,
+   "cannot_judge": 0,
+   "by_oracle": {
+    "state_continuity": {
+     "status": "pass",
+     "pass": 8,
+     "fail": 0,
+     "cannot_judge": 0
+    },
+    "process": {
+     "status": "pass",
+     "pass": 8,
+     "fail": 0,
+     "cannot_judge": 0
+    }
+   },
+   "steps": [
+    "01-rotate-to-landscape-unfolded",
+    "02-rotate-back-to-portrait-unfolded",
+    "03-fold",
+    "04-rotate-to-landscape-folded",
+    "05-rotate-back-to-portrait-folded",
+    "06-unfold",
+    "07-half-open-tabletop-posture",
+    "08-fully-open-again"
+   ],
+   "steps_not_exercised": [],
+   "failures": []
+  },
+  "T-Config_Combinations": {
+   "title": "Same checks across combinations (rotate then fold, resize then rotate)",
+   "status": "pass",
+   "pass": 24,
+   "fail": 0,
+   "cannot_judge": 0,
+   "by_oracle": {
+    "letterbox": {
+     "status": "pass",
+     "pass": 6,
+     "fail": 0,
+     "cannot_judge": 0
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "pass": 6,
+     "fail": 0,
+     "cannot_judge": 0
+    },
+    "state_continuity": {
+     "status": "pass",
+     "pass": 6,
+     "fail": 0,
+     "cannot_judge": 0
+    },
+    "process": {
+     "status": "pass",
+     "pass": 6,
+     "fail": 0,
+     "cannot_judge": 0
+    }
+   },
+   "steps": [
+    "09-combination-rotate-then-fold",
+    "10-combination-fold-while-rotated",
+    "11-combination-unfold-while-rotated",
+    "12-combination-rotate-after-unfolding",
+    "19-combination-resize-then-rotate",
+    "20-combination-rotate-back-freeform"
+   ],
+   "steps_not_exercised": [],
+   "failures": []
+  },
+  "T-Multi-Window_Functionality": {
+   "title": "Works in split-screen and freeform windows at several sizes",
+   "status": "pass",
+   "pass": 26,
+   "fail": 0,
+   "cannot_judge": 0,
+   "by_oracle": {
+    "letterbox": {
+     "status": "pass",
+     "pass": 7,
+     "fail": 0,
+     "cannot_judge": 0
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "pass": 7,
+     "fail": 0,
+     "cannot_judge": 0
+    },
+    "state_continuity": {
+     "status": "pass",
+     "pass": 6,
+     "fail": 0,
+     "cannot_judge": 0
+    },
+    "process": {
+     "status": "pass",
+     "pass": 6,
+     "fail": 0,
+     "cannot_judge": 0
+    }
+   },
+   "steps": [
+    "15-enter-split-screen-app-gets-one-half",
+    "16-relaunch-in-a-freeform-window",
+    "17-freeform-resize-to-a-narrow-window",
+    "18-freeform-resize-to-a-wide-window",
+    "19-combination-resize-then-rotate",
+    "20-combination-rotate-back-freeform",
+    "21-freeform-second-app-takes-focus"
+   ],
+   "steps_not_exercised": [],
+   "failures": []
+  },
+  "X-Density_Change": {
+   "title": "hingeprobe extra, not a Google test ID: display density change",
+   "status": "fail",
+   "pass": 6,
+   "fail": 2,
+   "cannot_judge": 0,
+   "by_oracle": {
+    "letterbox": {
+     "status": "pass",
+     "pass": 2,
+     "fail": 0,
+     "cannot_judge": 0
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "pass": 2,
+     "fail": 0,
+     "cannot_judge": 0
+    },
+    "state_continuity": {
+     "status": "fail",
+     "pass": 0,
+     "fail": 2,
+     "cannot_judge": 0
+    },
+    "process": {
+     "status": "pass",
+     "pass": 2,
+     "fail": 0,
+     "cannot_judge": 0
+    }
+   },
+   "steps": [
+    "13-extra-display-density-change",
+    "14-extra-display-density-reset"
+   ],
+   "steps_not_exercised": [],
+   "failures": [
+    {
+     "step": "13-extra-display-density-change",
+     "oracle": "state_continuity",
+     "summary": "state lost: typed text and scroll position"
+    },
+    {
+     "step": "14-extra-display-density-reset",
+     "oracle": "state_continuity",
+     "summary": "state lost: typed text and scroll position"
+    }
+   ]
+  }
+ },
+ "observations": [
+  "the Activity was recreated in steps 13, 14 (allowed by Android; check state continuity there)",
+  "the device slept or locked in steps 3, 10 and was woken before observing, so the app also went through stop/start there"
+ ],
+ "static_cross_check": {
+  "status": "pass",
+  "summary": "manifest declares no orientation, resizability or aspect-ratio restriction",
+  "evidence": {
+   "source": "aapt2",
+   "target_sdk": 36,
+   "restrictions": [],
+   "notes": [
+    "MainActivity does not handle configChanges density, so the system recreates it when those change"
+   ],
+   "launcher_activity": {
+    "name": "com.rnsubject.MainActivity",
+    "launcher": true,
+    "screenOrientation": null,
+    "resizeableActivity": null,
+    "maxAspectRatio": null,
+    "minAspectRatio": null,
+    "configChanges": [
+     "keyboard",
+     "keyboardHidden",
+     "orientation",
+     "screenLayout",
+     "uiMode",
+     "screenSize",
+     "smallestScreenSize"
+    ],
+    "configChanges_raw": "0xfb0"
+   }
+  }
+ },
+ "multi_window_focus_observation": {
+  "partner": "com.android.settings/.Settings",
+  "top_resumed": "com.android.settings/.Settings",
+  "app_state_when_unfocused": "RESUMED",
+  "app_visible": true,
+  "windowing_mode": "freeform"
+ },
+ "cannot_judge": [
+  {
+   "test_ids": [
+    "T-Camera_Preview"
+   ],
+   "what": "Camera preview orientation and proportions",
+   "why": "needs a real camera feed and a person (or a vision model) looking at the picture"
+  },
+  {
+   "test_ids": [
+    "T-Media_Projection"
+   ],
+   "what": "Media projection / screen sharing",
+   "why": "not driven by this tool"
+  },
+  {
+   "test_ids": [
+    "T-Keyboard_Input",
+    "T-Mouse_Trackpad_Basic"
+   ],
+   "what": "External keyboard, mouse and trackpad",
+   "why": "adb key events do not behave like attached input hardware"
+  },
+  {
+   "test_ids": [
+    "T-Stylus_Basic",
+    "T-Stylus_Text_Input"
+   ],
+   "what": "Stylus input",
+   "why": "no stylus events are sent"
+  },
+  {
+   "test_ids": [
+    "T-Multi-Window_Focus",
+    "T-Multi-Window_Resources"
+   ],
+   "what": "Whether the app keeps updating when not focused, and releases / regains camera and microphone",
+   "why": "the tool records the lifecycle state while another app has focus, but cannot see app content updating"
+  },
+  {
+   "test_ids": [],
+   "what": "Real hinge hardware and manufacturer behaviour",
+   "why": "an emulator has no hinge sensor noise, no Samsung / OEM window policies, one density per image"
+  },
+  {
+   "test_ids": [
+    "T-Config_State"
+   ],
+   "what": "Media playback position and soft-keyboard state",
+   "why": "only typed text and list scroll position are checked"
+  },
+  {
+   "test_ids": [
+    "T-Config_Orientation"
+   ],
+   "what": "Layout overflow, clipped or overlapping content",
+   "why": "needs visual review; the screenshots are saved for that"
+  },
+  {
+   "test_ids": [],
+   "what": "Screens other than the launch screen",
+   "why": "the tool does not navigate; it tests the screen the app opens on"
+  }
+ ],
+ "steps": [
+  {
+   "index": 0,
+   "id": "00-launch",
+   "title": "Launch (baseline)",
+   "kind": "launch",
+   "test_ids": [
+    "T-Config_Orientation"
+   ],
+   "expected_transition": "app is running in the foreground",
+   "commands": [
+    "adb -s emulator-5554 shell am force-stop com.rnsubject",
+    "adb -s emulator-5554 shell am start -W -n com.rnsubject/.MainActivity --windowingMode 1"
+   ],
+   "verified": true,
+   "verification": "activity state is RESUMED, pid 2407",
+   "status": "exercised",
+   "reason": null,
+   "observed_before": null,
+   "observed_after": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2076,
+      2152
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 852,
+     "w_dp": 852,
+     "h_dp": 883,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "window_frame": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 23,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/00-launch/after_screenshot.png",
+     "source_size": [
+      2076,
+      2152
+     ],
+     "scale": "1/4",
+     "command": "adb exec-out screencap -d 4619827259835644672",
+     "bars": {
+      "blank": false,
+      "left": 0.0193,
+      "right": 0.0173,
+      "top": 0.0892,
+      "bottom": 0.79,
+      "left_colour": [
+       255,
+       255,
+       255
+      ],
+      "right_colour": [
+       255,
+       255,
+       255
+      ],
+      "top_colour": [
+       255,
+       255,
+       255
+      ],
+      "bottom_colour": [
+       255,
+       255,
+       255
+      ],
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/00-launch/after_ui.xml",
+     "screenshot": "steps/00-launch/after_screenshot.png",
+     "state": "steps/00-launch/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 2076x2152 fill the display",
+     "evidence": {
+      "activity_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "container_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "window_frame": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "display": [
+       2076,
+       2152
+      ],
+      "windowing_mode": "fullscreen",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.0193,
+       "right": 0.0173,
+       "top": 0.0892,
+       "bottom": 0.79,
+       "left_colour": [
+        255,
+        255,
+        255
+       ],
+       "right_colour": [
+        255,
+        255,
+        255
+       ],
+       "top_colour": [
+        255,
+        255,
+        255
+       ],
+       "bottom_colour": [
+        255,
+        255,
+        255
+       ],
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 0,
+      "display_rotation_after": 0,
+      "display": [
+       2076,
+       2152
+      ],
+      "display_sw_dp": 851.7,
+      "activity_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "config_orientation": "port",
+      "rotation_commanded": false,
+      "rotation_happened": true,
+      "lock_set_in_code": false,
+      "letterbox_reason": null
+     }
+    }
+   },
+   "notes": [],
+   "evidence": {
+    "ui": "steps/00-launch/after_ui.xml",
+    "screenshot": "steps/00-launch/after_screenshot.png",
+    "state": "steps/00-launch/after_state.txt"
+   },
+   "seed": {
+    "token": "hp48213",
+    "text_ok": true,
+    "text_reason": null,
+    "scroll_ok": true,
+    "scroll_reason": null,
+    "anchors": [
+     "Row 15",
+     "Row 16",
+     "Row 17",
+     "Row 18",
+     "Row 19",
+     "Row 20",
+     "Row 21",
+     "Row 22"
+    ]
+   }
+  },
+  {
+   "index": 1,
+   "id": "01-rotate-to-landscape-unfolded",
+   "title": "Rotate to landscape (unfolded)",
+   "kind": "rotate",
+   "test_ids": [
+    "T-Config_Orientation",
+    "T-Config_State"
+   ],
+   "expected_transition": "display rotation 90",
+   "commands": [
+    "adb -s emulator-5554 shell wm user-rotation lock 1"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2076,
+      2152
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 852,
+     "w_dp": 852,
+     "h_dp": 883,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "window_frame": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     2152,
+     2076
+    ],
+    "display_rotation": 1,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2152,
+      2076
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 852,
+     "w_dp": 883,
+     "h_dp": 852,
+     "density": 390,
+     "config_orientation": "land",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2152,
+     2076
+    ],
+    "window_frame": [
+     0,
+     0,
+     2152,
+     2076
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 23,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/01-rotate-to-landscape-unfolded/after_screenshot.png",
+     "source_size": [
+      2152,
+      2076
+     ],
+     "scale": "1/4",
+     "command": "adb exec-out screencap -d 4619827259835644672",
+     "bars": {
+      "blank": false,
+      "left": 0.0186,
+      "right": 0.0167,
+      "top": 0.0925,
+      "bottom": 0.0983,
+      "left_colour": [
+       255,
+       255,
+       255
+      ],
+      "right_colour": [
+       255,
+       255,
+       255
+      ],
+      "top_colour": [
+       255,
+       255,
+       255
+      ],
+      "bottom_colour": [
+       255,
+       255,
+       255
+      ],
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/01-rotate-to-landscape-unfolded/after_ui.xml",
+     "screenshot": "steps/01-rotate-to-landscape-unfolded/after_screenshot.png",
+     "state": "steps/01-rotate-to-landscape-unfolded/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 2152x2076 fill the display",
+     "evidence": {
+      "activity_bounds": [
+       0,
+       0,
+       2152,
+       2076
+      ],
+      "container_bounds": [
+       0,
+       0,
+       2152,
+       2076
+      ],
+      "window_frame": [
+       0,
+       0,
+       2152,
+       2076
+      ],
+      "display": [
+       2152,
+       2076
+      ],
+      "windowing_mode": "fullscreen",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.0186,
+       "right": 0.0167,
+       "top": 0.0925,
+       "bottom": 0.0983,
+       "left_colour": [
+        255,
+        255,
+        255
+       ],
+       "right_colour": [
+        255,
+        255,
+        255
+       ],
+       "top_colour": [
+        255,
+        255,
+        255
+       ],
+       "bottom_colour": [
+        255,
+        255,
+        255
+       ],
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 0,
+      "display_rotation_after": 1,
+      "display": [
+       2152,
+       2076
+      ],
+      "display_sw_dp": 851.7,
+      "activity_bounds": [
+       0,
+       0,
+       2152,
+       2076
+      ],
+      "config_orientation": "land",
+      "rotation_commanded": true,
+      "rotation_happened": true,
+      "lock_set_in_code": false,
+      "letterbox_reason": null
+     }
+    },
+    "process": {
+     "status": "pass",
+     "summary": "same process (pid 2407), no crash or ANR logged",
+     "evidence": {
+      "pid_before": 2407,
+      "pid_after": 2407,
+      "crashes": [],
+      "anrs": [],
+      "proc_deaths": [],
+      "proc_starts": [],
+      "kills": []
+     }
+    },
+    "recreation": {
+     "status": "pass",
+     "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
+     "evidence": {
+      "record_before": "213553874",
+      "record_after": "213553874",
+      "events": [],
+      "recreated": false
+     }
+    },
+    "state_continuity": {
+     "status": "pass",
+     "summary": "kept: typed text and scroll position",
+     "evidence": {
+      "token": "hp48213",
+      "text": "typed text is still on screen",
+      "scroll": "items seen before the step are still visible",
+      "anchors_before": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "visible_after": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "text_status": "pass",
+      "scroll_status": "pass"
+     }
+    }
+   },
+   "notes": [],
+   "evidence": {
+    "ui": "steps/01-rotate-to-landscape-unfolded/after_ui.xml",
+    "screenshot": "steps/01-rotate-to-landscape-unfolded/after_screenshot.png",
+    "state": "steps/01-rotate-to-landscape-unfolded/after_state.txt",
+    "logcat": "steps/01-rotate-to-landscape-unfolded/logcat_filtered.txt"
+   },
+   "verification": "display rotation 0 -> 1, wanted 1",
+   "log_summary": {
+    "config_changes": 1,
+    "lifecycle_events": []
+   }
+  },
+  {
+   "index": 2,
+   "id": "02-rotate-back-to-portrait-unfolded",
+   "title": "Rotate back to portrait (unfolded)",
+   "kind": "rotate",
+   "test_ids": [
+    "T-Config_Orientation",
+    "T-Config_State"
+   ],
+   "expected_transition": "display rotation 0",
+   "commands": [
+    "adb -s emulator-5554 shell wm user-rotation lock 0"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     2152,
+     2076
+    ],
+    "display_rotation": 1,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2152,
+      2076
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 852,
+     "w_dp": 883,
+     "h_dp": 852,
+     "density": 390,
+     "config_orientation": "land",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2152,
+     2076
+    ],
+    "window_frame": [
+     0,
+     0,
+     2152,
+     2076
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2076,
+      2152
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 852,
+     "w_dp": 852,
+     "h_dp": 883,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "window_frame": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 24,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/02-rotate-back-to-portrait-unfolded/after_screenshot.png",
+     "source_size": [
+      2076,
+      2152
+     ],
+     "scale": "1/4",
+     "command": "adb exec-out screencap -d 4619827259835644672",
+     "bars": {
+      "blank": false,
+      "left": 0.0193,
+      "right": 0.0173,
+      "top": 0.0892,
+      "bottom": 0.1301,
+      "left_colour": [
+       255,
+       255,
+       255
+      ],
+      "right_colour": [
+       255,
+       255,
+       255
+      ],
+      "top_colour": [
+       255,
+       255,
+       255
+      ],
+      "bottom_colour": [
+       255,
+       255,
+       255
+      ],
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/02-rotate-back-to-portrait-unfolded/after_ui.xml",
+     "screenshot": "steps/02-rotate-back-to-portrait-unfolded/after_screenshot.png",
+     "state": "steps/02-rotate-back-to-portrait-unfolded/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 2076x2152 fill the display",
+     "evidence": {
+      "activity_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "container_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "window_frame": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "display": [
+       2076,
+       2152
+      ],
+      "windowing_mode": "fullscreen",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.0193,
+       "right": 0.0173,
+       "top": 0.0892,
+       "bottom": 0.1301,
+       "left_colour": [
+        255,
+        255,
+        255
+       ],
+       "right_colour": [
+        255,
+        255,
+        255
+       ],
+       "top_colour": [
+        255,
+        255,
+        255
+       ],
+       "bottom_colour": [
+        255,
+        255,
+        255
+       ],
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 1,
+      "display_rotation_after": 0,
+      "display": [
+       2076,
+       2152
+      ],
+      "display_sw_dp": 851.7,
+      "activity_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "config_orientation": "port",
+      "rotation_commanded": true,
+      "rotation_happened": true,
+      "lock_set_in_code": false,
+      "letterbox_reason": null
+     }
+    },
+    "process": {
+     "status": "pass",
+     "summary": "same process (pid 2407), no crash or ANR logged",
+     "evidence": {
+      "pid_before": 2407,
+      "pid_after": 2407,
+      "crashes": [],
+      "anrs": [],
+      "proc_deaths": [],
+      "proc_starts": [],
+      "kills": []
+     }
+    },
+    "recreation": {
+     "status": "pass",
+     "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
+     "evidence": {
+      "record_before": "213553874",
+      "record_after": "213553874",
+      "events": [],
+      "recreated": false
+     }
+    },
+    "state_continuity": {
+     "status": "pass",
+     "summary": "kept: typed text and scroll position",
+     "evidence": {
+      "token": "hp48213",
+      "text": "typed text is still on screen",
+      "scroll": "items seen before the step are still visible",
+      "anchors_before": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "visible_after": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "text_status": "pass",
+      "scroll_status": "pass"
+     }
+    }
+   },
+   "notes": [],
+   "evidence": {
+    "ui": "steps/02-rotate-back-to-portrait-unfolded/after_ui.xml",
+    "screenshot": "steps/02-rotate-back-to-portrait-unfolded/after_screenshot.png",
+    "state": "steps/02-rotate-back-to-portrait-unfolded/after_state.txt",
+    "logcat": "steps/02-rotate-back-to-portrait-unfolded/logcat_filtered.txt"
+   },
+   "verification": "display rotation 1 -> 0, wanted 0",
+   "log_summary": {
+    "config_changes": 1,
+    "lifecycle_events": []
+   }
+  },
+  {
+   "index": 3,
+   "id": "03-fold",
+   "title": "Fold",
+   "kind": "fold",
+   "test_ids": [
+    "T-Config_Orientation",
+    "T-Config_State"
+   ],
+   "expected_transition": "device state CLOSED, outer display",
+   "commands": [
+    "adb -s emulator-5554 emu fold"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2076,
+      2152
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 852,
+     "w_dp": 852,
+     "h_dp": 883,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "window_frame": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     1080,
+     2424
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     1080,
+     2424
+    ],
+    "display_sw_dp": 443.1,
+    "device_state": {
+     "id": 0,
+     "name": "CLOSED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      1080,
+      2424
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 443,
+     "w_dp": 443,
+     "h_dp": 994,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     1080,
+     2424
+    ],
+    "window_frame": [
+     0,
+     0,
+     1080,
+     2424
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 25,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/03-fold/after_screenshot.png",
+     "source_size": [
+      1080,
+      2424
+     ],
+     "scale": "1/5",
+     "command": "adb exec-out screencap -d 4619827551948147201",
+     "bars": {
+      "blank": false,
+      "left": 0.037,
+      "right": 0.0324,
+      "top": 0.0866,
+      "bottom": 0.101,
+      "left_colour": [
+       255,
+       255,
+       255
+      ],
+      "right_colour": [
+       255,
+       255,
+       255
+      ],
+      "top_colour": [
+       255,
+       255,
+       255
+      ],
+      "bottom_colour": [
+       255,
+       255,
+       255
+      ],
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/03-fold/after_ui.xml",
+     "screenshot": "steps/03-fold/after_screenshot.png",
+     "state": "steps/03-fold/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 1080x2424 fill the display",
+     "evidence": {
+      "activity_bounds": [
+       0,
+       0,
+       1080,
+       2424
+      ],
+      "container_bounds": [
+       0,
+       0,
+       1080,
+       2424
+      ],
+      "window_frame": [
+       0,
+       0,
+       1080,
+       2424
+      ],
+      "display": [
+       1080,
+       2424
+      ],
+      "windowing_mode": "fullscreen",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.037,
+       "right": 0.0324,
+       "top": 0.0866,
+       "bottom": 0.101,
+       "left_colour": [
+        255,
+        255,
+        255
+       ],
+       "right_colour": [
+        255,
+        255,
+        255
+       ],
+       "top_colour": [
+        255,
+        255,
+        255
+       ],
+       "bottom_colour": [
+        255,
+        255,
+        255
+       ],
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 0,
+      "display_rotation_after": 0,
+      "display": [
+       1080,
+       2424
+      ],
+      "display_sw_dp": 443.1,
+      "activity_bounds": [
+       0,
+       0,
+       1080,
+       2424
+      ],
+      "config_orientation": "port",
+      "rotation_commanded": false,
+      "rotation_happened": true,
+      "lock_set_in_code": false,
+      "letterbox_reason": null
+     }
+    },
+    "process": {
+     "status": "pass",
+     "summary": "same process (pid 2407), no crash or ANR logged",
+     "evidence": {
+      "pid_before": 2407,
+      "pid_after": 2407,
+      "crashes": [],
+      "anrs": [],
+      "proc_deaths": [],
+      "proc_starts": [],
+      "kills": []
+     }
+    },
+    "recreation": {
+     "status": "pass",
+     "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
+     "evidence": {
+      "record_before": "213553874",
+      "record_after": "213553874",
+      "events": [],
+      "recreated": false
+     }
+    },
+    "state_continuity": {
+     "status": "pass",
+     "summary": "kept: typed text and scroll position",
+     "evidence": {
+      "token": "hp48213",
+      "text": "typed text is still on screen",
+      "scroll": "items seen before the step are still visible",
+      "anchors_before": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "visible_after": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "text_status": "pass",
+      "scroll_status": "pass"
+     }
+    }
+   },
+   "notes": [
+    "device was awake with the lock screen showing after the transition; sent KEYCODE_WAKEUP and `wm dismiss-keyguard` before observing the app"
+   ],
+   "evidence": {
+    "ui": "steps/03-fold/after_ui.xml",
+    "screenshot": "steps/03-fold/after_screenshot.png",
+    "state": "steps/03-fold/after_state.txt",
+    "logcat": "steps/03-fold/logcat_filtered.txt"
+   },
+   "verification": "device state is CLOSED, wanted CLOSED; display natural size (2076, 2152) -> (1080, 2424)",
+   "log_summary": {
+    "config_changes": 1,
+    "lifecycle_events": [
+     "wm_on_top_resumed_lost_called",
+     "wm_on_paused_called",
+     "wm_on_stop_called",
+     "wm_on_restart_called",
+     "wm_on_resume_called",
+     "wm_on_top_resumed_gained_called"
+    ]
+   }
+  },
+  {
+   "index": 4,
+   "id": "04-rotate-to-landscape-folded",
+   "title": "Rotate to landscape (folded)",
+   "kind": "rotate",
+   "test_ids": [
+    "T-Config_Orientation",
+    "T-Config_State"
+   ],
+   "expected_transition": "display rotation 90",
+   "commands": [
+    "adb -s emulator-5554 shell wm user-rotation lock 1"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     1080,
+     2424
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     1080,
+     2424
+    ],
+    "display_sw_dp": 443.1,
+    "device_state": {
+     "id": 0,
+     "name": "CLOSED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      1080,
+      2424
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 443,
+     "w_dp": 443,
+     "h_dp": 994,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     1080,
+     2424
+    ],
+    "window_frame": [
+     0,
+     0,
+     1080,
+     2424
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     2424,
+     1080
+    ],
+    "display_rotation": 1,
+    "display_density": 390,
+    "display_natural_size": [
+     1080,
+     2424
+    ],
+    "display_sw_dp": 443.1,
+    "device_state": {
+     "id": 0,
+     "name": "CLOSED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2424,
+      1080
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 443,
+     "w_dp": 994,
+     "h_dp": 443,
+     "density": 390,
+     "config_orientation": "land",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2424,
+     1080
+    ],
+    "window_frame": [
+     0,
+     0,
+     2424,
+     1080
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 16,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/04-rotate-to-landscape-folded/after_screenshot.png",
+     "source_size": [
+      2424,
+      1080
+     ],
+     "scale": "1/5",
+     "command": "adb exec-out screencap -d 4619827551948147201",
+     "bars": {
+      "blank": false,
+      "left": 0.0804,
+      "right": 0.7938,
+      "top": 0.1713,
+      "bottom": 0.088,
+      "left_colour": [
+       255,
+       255,
+       255
+      ],
+      "right_colour": [
+       255,
+       255,
+       255
+      ],
+      "top_colour": [
+       255,
+       255,
+       255
+      ],
+      "bottom_colour": [
+       255,
+       255,
+       255
+      ],
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/04-rotate-to-landscape-folded/after_ui.xml",
+     "screenshot": "steps/04-rotate-to-landscape-folded/after_screenshot.png",
+     "state": "steps/04-rotate-to-landscape-folded/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 2424x1080 fill the display",
+     "evidence": {
+      "activity_bounds": [
+       0,
+       0,
+       2424,
+       1080
+      ],
+      "container_bounds": [
+       0,
+       0,
+       2424,
+       1080
+      ],
+      "window_frame": [
+       0,
+       0,
+       2424,
+       1080
+      ],
+      "display": [
+       2424,
+       1080
+      ],
+      "windowing_mode": "fullscreen",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.0804,
+       "right": 0.7938,
+       "top": 0.1713,
+       "bottom": 0.088,
+       "left_colour": [
+        255,
+        255,
+        255
+       ],
+       "right_colour": [
+        255,
+        255,
+        255
+       ],
+       "top_colour": [
+        255,
+        255,
+        255
+       ],
+       "bottom_colour": [
+        255,
+        255,
+        255
+       ],
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 0,
+      "display_rotation_after": 1,
+      "display": [
+       2424,
+       1080
+      ],
+      "display_sw_dp": 443.1,
+      "activity_bounds": [
+       0,
+       0,
+       2424,
+       1080
+      ],
+      "config_orientation": "land",
+      "rotation_commanded": true,
+      "rotation_happened": true,
+      "lock_set_in_code": false,
+      "letterbox_reason": null
+     }
+    },
+    "process": {
+     "status": "pass",
+     "summary": "same process (pid 2407), no crash or ANR logged",
+     "evidence": {
+      "pid_before": 2407,
+      "pid_after": 2407,
+      "crashes": [],
+      "anrs": [],
+      "proc_deaths": [],
+      "proc_starts": [],
+      "kills": []
+     }
+    },
+    "recreation": {
+     "status": "pass",
+     "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
+     "evidence": {
+      "record_before": "213553874",
+      "record_after": "213553874",
+      "events": [],
+      "recreated": false
+     }
+    },
+    "state_continuity": {
+     "status": "pass",
+     "summary": "kept: typed text and scroll position",
+     "evidence": {
+      "token": "hp48213",
+      "text": "typed text is still on screen",
+      "scroll": "items seen before the step are still visible",
+      "anchors_before": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "visible_after": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18"
+      ],
+      "text_status": "pass",
+      "scroll_status": "pass"
+     }
+    }
+   },
+   "notes": [],
+   "evidence": {
+    "ui": "steps/04-rotate-to-landscape-folded/after_ui.xml",
+    "screenshot": "steps/04-rotate-to-landscape-folded/after_screenshot.png",
+    "state": "steps/04-rotate-to-landscape-folded/after_state.txt",
+    "logcat": "steps/04-rotate-to-landscape-folded/logcat_filtered.txt"
+   },
+   "verification": "display rotation 0 -> 1, wanted 1",
+   "log_summary": {
+    "config_changes": 1,
+    "lifecycle_events": []
+   }
+  },
+  {
+   "index": 5,
+   "id": "05-rotate-back-to-portrait-folded",
+   "title": "Rotate back to portrait (folded)",
+   "kind": "rotate",
+   "test_ids": [
+    "T-Config_Orientation",
+    "T-Config_State"
+   ],
+   "expected_transition": "display rotation 0",
+   "commands": [
+    "adb -s emulator-5554 shell wm user-rotation lock 0"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     2424,
+     1080
+    ],
+    "display_rotation": 1,
+    "display_density": 390,
+    "display_natural_size": [
+     1080,
+     2424
+    ],
+    "display_sw_dp": 443.1,
+    "device_state": {
+     "id": 0,
+     "name": "CLOSED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2424,
+      1080
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 443,
+     "w_dp": 994,
+     "h_dp": 443,
+     "density": 390,
+     "config_orientation": "land",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2424,
+     1080
+    ],
+    "window_frame": [
+     0,
+     0,
+     2424,
+     1080
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     1080,
+     2424
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     1080,
+     2424
+    ],
+    "display_sw_dp": 443.1,
+    "device_state": {
+     "id": 0,
+     "name": "CLOSED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      1080,
+      2424
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 443,
+     "w_dp": 443,
+     "h_dp": 994,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     1080,
+     2424
+    ],
+    "window_frame": [
+     0,
+     0,
+     1080,
+     2424
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 25,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/05-rotate-back-to-portrait-folded/after_screenshot.png",
+     "source_size": [
+      1080,
+      2424
+     ],
+     "scale": "1/5",
+     "command": "adb exec-out screencap -d 4619827551948147201",
+     "bars": {
+      "blank": false,
+      "left": 0.037,
+      "right": 0.0324,
+      "top": 0.0866,
+      "bottom": 0.101,
+      "left_colour": [
+       255,
+       255,
+       255
+      ],
+      "right_colour": [
+       255,
+       255,
+       255
+      ],
+      "top_colour": [
+       255,
+       255,
+       255
+      ],
+      "bottom_colour": [
+       255,
+       255,
+       255
+      ],
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/05-rotate-back-to-portrait-folded/after_ui.xml",
+     "screenshot": "steps/05-rotate-back-to-portrait-folded/after_screenshot.png",
+     "state": "steps/05-rotate-back-to-portrait-folded/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 1080x2424 fill the display",
+     "evidence": {
+      "activity_bounds": [
+       0,
+       0,
+       1080,
+       2424
+      ],
+      "container_bounds": [
+       0,
+       0,
+       1080,
+       2424
+      ],
+      "window_frame": [
+       0,
+       0,
+       1080,
+       2424
+      ],
+      "display": [
+       1080,
+       2424
+      ],
+      "windowing_mode": "fullscreen",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.037,
+       "right": 0.0324,
+       "top": 0.0866,
+       "bottom": 0.101,
+       "left_colour": [
+        255,
+        255,
+        255
+       ],
+       "right_colour": [
+        255,
+        255,
+        255
+       ],
+       "top_colour": [
+        255,
+        255,
+        255
+       ],
+       "bottom_colour": [
+        255,
+        255,
+        255
+       ],
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 1,
+      "display_rotation_after": 0,
+      "display": [
+       1080,
+       2424
+      ],
+      "display_sw_dp": 443.1,
+      "activity_bounds": [
+       0,
+       0,
+       1080,
+       2424
+      ],
+      "config_orientation": "port",
+      "rotation_commanded": true,
+      "rotation_happened": true,
+      "lock_set_in_code": false,
+      "letterbox_reason": null
+     }
+    },
+    "process": {
+     "status": "pass",
+     "summary": "same process (pid 2407), no crash or ANR logged",
+     "evidence": {
+      "pid_before": 2407,
+      "pid_after": 2407,
+      "crashes": [],
+      "anrs": [],
+      "proc_deaths": [],
+      "proc_starts": [],
+      "kills": []
+     }
+    },
+    "recreation": {
+     "status": "pass",
+     "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
+     "evidence": {
+      "record_before": "213553874",
+      "record_after": "213553874",
+      "events": [],
+      "recreated": false
+     }
+    },
+    "state_continuity": {
+     "status": "pass",
+     "summary": "kept: typed text and scroll position",
+     "evidence": {
+      "token": "hp48213",
+      "text": "typed text is still on screen",
+      "scroll": "items seen before the step are still visible",
+      "anchors_before": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18"
+      ],
+      "visible_after": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "text_status": "pass",
+      "scroll_status": "pass"
+     }
+    }
+   },
+   "notes": [],
+   "evidence": {
+    "ui": "steps/05-rotate-back-to-portrait-folded/after_ui.xml",
+    "screenshot": "steps/05-rotate-back-to-portrait-folded/after_screenshot.png",
+    "state": "steps/05-rotate-back-to-portrait-folded/after_state.txt",
+    "logcat": "steps/05-rotate-back-to-portrait-folded/logcat_filtered.txt"
+   },
+   "verification": "display rotation 1 -> 0, wanted 0",
+   "log_summary": {
+    "config_changes": 1,
+    "lifecycle_events": []
+   }
+  },
+  {
+   "index": 6,
+   "id": "06-unfold",
+   "title": "Unfold",
+   "kind": "fold",
+   "test_ids": [
+    "T-Config_Orientation",
+    "T-Config_State"
+   ],
+   "expected_transition": "device state OPENED, inner display",
+   "commands": [
+    "adb -s emulator-5554 emu unfold"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     1080,
+     2424
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     1080,
+     2424
+    ],
+    "display_sw_dp": 443.1,
+    "device_state": {
+     "id": 0,
+     "name": "CLOSED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      1080,
+      2424
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 443,
+     "w_dp": 443,
+     "h_dp": 994,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     1080,
+     2424
+    ],
+    "window_frame": [
+     0,
+     0,
+     1080,
+     2424
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2076,
+      2152
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 852,
+     "w_dp": 852,
+     "h_dp": 883,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "window_frame": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 24,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/06-unfold/after_screenshot.png",
+     "source_size": [
+      2076,
+      2152
+     ],
+     "scale": "1/4",
+     "command": "adb exec-out screencap -d 4619827259835644672",
+     "bars": {
+      "blank": false,
+      "left": 0.0193,
+      "right": 0.0173,
+      "top": 0.0892,
+      "bottom": 0.1301,
+      "left_colour": [
+       255,
+       255,
+       255
+      ],
+      "right_colour": [
+       255,
+       255,
+       255
+      ],
+      "top_colour": [
+       255,
+       255,
+       255
+      ],
+      "bottom_colour": [
+       255,
+       255,
+       255
+      ],
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/06-unfold/after_ui.xml",
+     "screenshot": "steps/06-unfold/after_screenshot.png",
+     "state": "steps/06-unfold/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 2076x2152 fill the display",
+     "evidence": {
+      "activity_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "container_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "window_frame": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "display": [
+       2076,
+       2152
+      ],
+      "windowing_mode": "fullscreen",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.0193,
+       "right": 0.0173,
+       "top": 0.0892,
+       "bottom": 0.1301,
+       "left_colour": [
+        255,
+        255,
+        255
+       ],
+       "right_colour": [
+        255,
+        255,
+        255
+       ],
+       "top_colour": [
+        255,
+        255,
+        255
+       ],
+       "bottom_colour": [
+        255,
+        255,
+        255
+       ],
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 0,
+      "display_rotation_after": 0,
+      "display": [
+       2076,
+       2152
+      ],
+      "display_sw_dp": 851.7,
+      "activity_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "config_orientation": "port",
+      "rotation_commanded": false,
+      "rotation_happened": true,
+      "lock_set_in_code": false,
+      "letterbox_reason": null
+     }
+    },
+    "process": {
+     "status": "pass",
+     "summary": "same process (pid 2407), no crash or ANR logged",
+     "evidence": {
+      "pid_before": 2407,
+      "pid_after": 2407,
+      "crashes": [],
+      "anrs": [],
+      "proc_deaths": [],
+      "proc_starts": [],
+      "kills": []
+     }
+    },
+    "recreation": {
+     "status": "pass",
+     "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
+     "evidence": {
+      "record_before": "213553874",
+      "record_after": "213553874",
+      "events": [],
+      "recreated": false
+     }
+    },
+    "state_continuity": {
+     "status": "pass",
+     "summary": "kept: typed text and scroll position",
+     "evidence": {
+      "token": "hp48213",
+      "text": "typed text is still on screen",
+      "scroll": "items seen before the step are still visible",
+      "anchors_before": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "visible_after": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "text_status": "pass",
+      "scroll_status": "pass"
+     }
+    }
+   },
+   "notes": [],
+   "evidence": {
+    "ui": "steps/06-unfold/after_ui.xml",
+    "screenshot": "steps/06-unfold/after_screenshot.png",
+    "state": "steps/06-unfold/after_state.txt",
+    "logcat": "steps/06-unfold/logcat_filtered.txt"
+   },
+   "verification": "device state is OPENED, wanted OPENED; display natural size (1080, 2424) -> (2076, 2152)",
+   "log_summary": {
+    "config_changes": 1,
+    "lifecycle_events": []
+   }
+  },
+  {
+   "index": 7,
+   "id": "07-half-open-tabletop-posture",
+   "title": "Half-open (tabletop posture)",
+   "kind": "posture",
+   "test_ids": [
+    "T-Config_State"
+   ],
+   "expected_transition": "device state HALF_OPENED",
+   "commands": [
+    "adb -s emulator-5554 emu posture 2"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2076,
+      2152
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 852,
+     "w_dp": 852,
+     "h_dp": 883,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "window_frame": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 1,
+     "name": "HALF_OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2076,
+      2152
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 852,
+     "w_dp": 852,
+     "h_dp": 883,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "window_frame": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 24,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/07-half-open-tabletop-posture/after_screenshot.png",
+     "source_size": [
+      2076,
+      2152
+     ],
+     "scale": "1/4",
+     "command": "adb exec-out screencap -d 4619827259835644672",
+     "bars": {
+      "blank": false,
+      "left": 0.0193,
+      "right": 0.0173,
+      "top": 0.0892,
+      "bottom": 0.1301,
+      "left_colour": [
+       255,
+       255,
+       255
+      ],
+      "right_colour": [
+       255,
+       255,
+       255
+      ],
+      "top_colour": [
+       255,
+       255,
+       255
+      ],
+      "bottom_colour": [
+       255,
+       255,
+       255
+      ],
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/07-half-open-tabletop-posture/after_ui.xml",
+     "screenshot": "steps/07-half-open-tabletop-posture/after_screenshot.png",
+     "state": "steps/07-half-open-tabletop-posture/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 2076x2152 fill the display",
+     "evidence": {
+      "activity_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "container_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "window_frame": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "display": [
+       2076,
+       2152
+      ],
+      "windowing_mode": "fullscreen",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.0193,
+       "right": 0.0173,
+       "top": 0.0892,
+       "bottom": 0.1301,
+       "left_colour": [
+        255,
+        255,
+        255
+       ],
+       "right_colour": [
+        255,
+        255,
+        255
+       ],
+       "top_colour": [
+        255,
+        255,
+        255
+       ],
+       "bottom_colour": [
+        255,
+        255,
+        255
+       ],
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 0,
+      "display_rotation_after": 0,
+      "display": [
+       2076,
+       2152
+      ],
+      "display_sw_dp": 851.7,
+      "activity_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "config_orientation": "port",
+      "rotation_commanded": false,
+      "rotation_happened": true,
+      "lock_set_in_code": false,
+      "letterbox_reason": null
+     }
+    },
+    "process": {
+     "status": "pass",
+     "summary": "same process (pid 2407), no crash or ANR logged",
+     "evidence": {
+      "pid_before": 2407,
+      "pid_after": 2407,
+      "crashes": [],
+      "anrs": [],
+      "proc_deaths": [],
+      "proc_starts": [],
+      "kills": []
+     }
+    },
+    "recreation": {
+     "status": "pass",
+     "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
+     "evidence": {
+      "record_before": "213553874",
+      "record_after": "213553874",
+      "events": [],
+      "recreated": false
+     }
+    },
+    "state_continuity": {
+     "status": "pass",
+     "summary": "kept: typed text and scroll position",
+     "evidence": {
+      "token": "hp48213",
+      "text": "typed text is still on screen",
+      "scroll": "items seen before the step are still visible",
+      "anchors_before": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "visible_after": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "text_status": "pass",
+      "scroll_status": "pass"
+     }
+    }
+   },
+   "notes": [],
+   "evidence": {
+    "ui": "steps/07-half-open-tabletop-posture/after_ui.xml",
+    "screenshot": "steps/07-half-open-tabletop-posture/after_screenshot.png",
+    "state": "steps/07-half-open-tabletop-posture/after_state.txt",
+    "logcat": "steps/07-half-open-tabletop-posture/logcat_filtered.txt"
+   },
+   "verification": "device state is HALF_OPENED, wanted HALF_OPENED; display natural size (2076, 2152) -> (2076, 2152)",
+   "log_summary": {
+    "config_changes": 0,
+    "lifecycle_events": []
+   }
+  },
+  {
+   "index": 8,
+   "id": "08-fully-open-again",
+   "title": "Fully open again",
+   "kind": "posture",
+   "test_ids": [
+    "T-Config_State"
+   ],
+   "expected_transition": "device state OPENED",
+   "commands": [
+    "adb -s emulator-5554 emu unfold"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 1,
+     "name": "HALF_OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2076,
+      2152
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 852,
+     "w_dp": 852,
+     "h_dp": 883,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "window_frame": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2076,
+      2152
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 852,
+     "w_dp": 852,
+     "h_dp": 883,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "window_frame": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 24,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/08-fully-open-again/after_screenshot.png",
+     "source_size": [
+      2076,
+      2152
+     ],
+     "scale": "1/4",
+     "command": "adb exec-out screencap -d 4619827259835644672",
+     "bars": {
+      "blank": false,
+      "left": 0.0193,
+      "right": 0.0173,
+      "top": 0.0892,
+      "bottom": 0.1301,
+      "left_colour": [
+       255,
+       255,
+       255
+      ],
+      "right_colour": [
+       255,
+       255,
+       255
+      ],
+      "top_colour": [
+       255,
+       255,
+       255
+      ],
+      "bottom_colour": [
+       255,
+       255,
+       255
+      ],
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/08-fully-open-again/after_ui.xml",
+     "screenshot": "steps/08-fully-open-again/after_screenshot.png",
+     "state": "steps/08-fully-open-again/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 2076x2152 fill the display",
+     "evidence": {
+      "activity_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "container_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "window_frame": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "display": [
+       2076,
+       2152
+      ],
+      "windowing_mode": "fullscreen",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.0193,
+       "right": 0.0173,
+       "top": 0.0892,
+       "bottom": 0.1301,
+       "left_colour": [
+        255,
+        255,
+        255
+       ],
+       "right_colour": [
+        255,
+        255,
+        255
+       ],
+       "top_colour": [
+        255,
+        255,
+        255
+       ],
+       "bottom_colour": [
+        255,
+        255,
+        255
+       ],
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 0,
+      "display_rotation_after": 0,
+      "display": [
+       2076,
+       2152
+      ],
+      "display_sw_dp": 851.7,
+      "activity_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "config_orientation": "port",
+      "rotation_commanded": false,
+      "rotation_happened": true,
+      "lock_set_in_code": false,
+      "letterbox_reason": null
+     }
+    },
+    "process": {
+     "status": "pass",
+     "summary": "same process (pid 2407), no crash or ANR logged",
+     "evidence": {
+      "pid_before": 2407,
+      "pid_after": 2407,
+      "crashes": [],
+      "anrs": [],
+      "proc_deaths": [],
+      "proc_starts": [],
+      "kills": []
+     }
+    },
+    "recreation": {
+     "status": "pass",
+     "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
+     "evidence": {
+      "record_before": "213553874",
+      "record_after": "213553874",
+      "events": [],
+      "recreated": false
+     }
+    },
+    "state_continuity": {
+     "status": "pass",
+     "summary": "kept: typed text and scroll position",
+     "evidence": {
+      "token": "hp48213",
+      "text": "typed text is still on screen",
+      "scroll": "items seen before the step are still visible",
+      "anchors_before": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "visible_after": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "text_status": "pass",
+      "scroll_status": "pass"
+     }
+    }
+   },
+   "notes": [],
+   "evidence": {
+    "ui": "steps/08-fully-open-again/after_ui.xml",
+    "screenshot": "steps/08-fully-open-again/after_screenshot.png",
+    "state": "steps/08-fully-open-again/after_state.txt",
+    "logcat": "steps/08-fully-open-again/logcat_filtered.txt"
+   },
+   "verification": "device state is OPENED, wanted OPENED; display natural size (2076, 2152) -> (2076, 2152)",
+   "log_summary": {
+    "config_changes": 0,
+    "lifecycle_events": []
+   }
+  },
+  {
+   "index": 9,
+   "id": "09-combination-rotate-then-fold",
+   "title": "Combination: rotate, then fold",
+   "kind": "rotate",
+   "test_ids": [
+    "T-Config_Combinations"
+   ],
+   "expected_transition": "display rotation 270",
+   "commands": [
+    "adb -s emulator-5554 shell wm user-rotation lock 3"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2076,
+      2152
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 852,
+     "w_dp": 852,
+     "h_dp": 883,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "window_frame": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     2152,
+     2076
+    ],
+    "display_rotation": 3,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2152,
+      2076
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 852,
+     "w_dp": 883,
+     "h_dp": 852,
+     "density": 390,
+     "config_orientation": "land",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2152,
+     2076
+    ],
+    "window_frame": [
+     0,
+     0,
+     2152,
+     2076
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 23,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/09-combination-rotate-then-fold/after_screenshot.png",
+     "source_size": [
+      2152,
+      2076
+     ],
+     "scale": "1/4",
+     "command": "adb exec-out screencap -d 4619827259835644672",
+     "bars": {
+      "blank": false,
+      "left": 0.0186,
+      "right": 0.0167,
+      "top": 0.0,
+      "bottom": 0.1214,
+      "left_colour": [
+       255,
+       255,
+       255
+      ],
+      "right_colour": [
+       255,
+       255,
+       255
+      ],
+      "top_colour": null,
+      "bottom_colour": [
+       255,
+       255,
+       255
+      ],
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/09-combination-rotate-then-fold/after_ui.xml",
+     "screenshot": "steps/09-combination-rotate-then-fold/after_screenshot.png",
+     "state": "steps/09-combination-rotate-then-fold/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 2152x2076 fill the display",
+     "evidence": {
+      "activity_bounds": [
+       0,
+       0,
+       2152,
+       2076
+      ],
+      "container_bounds": [
+       0,
+       0,
+       2152,
+       2076
+      ],
+      "window_frame": [
+       0,
+       0,
+       2152,
+       2076
+      ],
+      "display": [
+       2152,
+       2076
+      ],
+      "windowing_mode": "fullscreen",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.0186,
+       "right": 0.0167,
+       "top": 0.0,
+       "bottom": 0.1214,
+       "left_colour": [
+        255,
+        255,
+        255
+       ],
+       "right_colour": [
+        255,
+        255,
+        255
+       ],
+       "top_colour": null,
+       "bottom_colour": [
+        255,
+        255,
+        255
+       ],
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 0,
+      "display_rotation_after": 3,
+      "display": [
+       2152,
+       2076
+      ],
+      "display_sw_dp": 851.7,
+      "activity_bounds": [
+       0,
+       0,
+       2152,
+       2076
+      ],
+      "config_orientation": "land",
+      "rotation_commanded": true,
+      "rotation_happened": true,
+      "lock_set_in_code": false,
+      "letterbox_reason": null
+     }
+    },
+    "process": {
+     "status": "pass",
+     "summary": "same process (pid 2407), no crash or ANR logged",
+     "evidence": {
+      "pid_before": 2407,
+      "pid_after": 2407,
+      "crashes": [],
+      "anrs": [],
+      "proc_deaths": [],
+      "proc_starts": [],
+      "kills": []
+     }
+    },
+    "recreation": {
+     "status": "pass",
+     "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
+     "evidence": {
+      "record_before": "213553874",
+      "record_after": "213553874",
+      "events": [],
+      "recreated": false
+     }
+    },
+    "state_continuity": {
+     "status": "pass",
+     "summary": "kept: typed text and scroll position",
+     "evidence": {
+      "token": "hp48213",
+      "text": "typed text is still on screen",
+      "scroll": "items seen before the step are still visible",
+      "anchors_before": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "visible_after": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "text_status": "pass",
+      "scroll_status": "pass"
+     }
+    }
+   },
+   "notes": [],
+   "evidence": {
+    "ui": "steps/09-combination-rotate-then-fold/after_ui.xml",
+    "screenshot": "steps/09-combination-rotate-then-fold/after_screenshot.png",
+    "state": "steps/09-combination-rotate-then-fold/after_state.txt",
+    "logcat": "steps/09-combination-rotate-then-fold/logcat_filtered.txt"
+   },
+   "verification": "display rotation 0 -> 3, wanted 3",
+   "log_summary": {
+    "config_changes": 1,
+    "lifecycle_events": []
+   }
+  },
+  {
+   "index": 10,
+   "id": "10-combination-fold-while-rotated",
+   "title": "Combination: fold while rotated",
+   "kind": "fold",
+   "test_ids": [
+    "T-Config_Combinations"
+   ],
+   "expected_transition": "device state CLOSED",
+   "commands": [
+    "adb -s emulator-5554 emu fold"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     2152,
+     2076
+    ],
+    "display_rotation": 3,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2152,
+      2076
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 852,
+     "w_dp": 883,
+     "h_dp": 852,
+     "density": 390,
+     "config_orientation": "land",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2152,
+     2076
+    ],
+    "window_frame": [
+     0,
+     0,
+     2152,
+     2076
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     1080,
+     2424
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     1080,
+     2424
+    ],
+    "display_sw_dp": 443.1,
+    "device_state": {
+     "id": 0,
+     "name": "CLOSED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      1080,
+      2424
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 443,
+     "w_dp": 443,
+     "h_dp": 994,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     1080,
+     2424
+    ],
+    "window_frame": [
+     0,
+     0,
+     1080,
+     2424
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 25,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/10-combination-fold-while-rotated/after_screenshot.png",
+     "source_size": [
+      1080,
+      2424
+     ],
+     "scale": "1/5",
+     "command": "adb exec-out screencap -d 4619827551948147201",
+     "bars": {
+      "blank": false,
+      "left": 0.037,
+      "right": 0.0324,
+      "top": 0.0866,
+      "bottom": 0.101,
+      "left_colour": [
+       255,
+       255,
+       255
+      ],
+      "right_colour": [
+       255,
+       255,
+       255
+      ],
+      "top_colour": [
+       255,
+       255,
+       255
+      ],
+      "bottom_colour": [
+       255,
+       255,
+       255
+      ],
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/10-combination-fold-while-rotated/after_ui.xml",
+     "screenshot": "steps/10-combination-fold-while-rotated/after_screenshot.png",
+     "state": "steps/10-combination-fold-while-rotated/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 1080x2424 fill the display",
+     "evidence": {
+      "activity_bounds": [
+       0,
+       0,
+       1080,
+       2424
+      ],
+      "container_bounds": [
+       0,
+       0,
+       1080,
+       2424
+      ],
+      "window_frame": [
+       0,
+       0,
+       1080,
+       2424
+      ],
+      "display": [
+       1080,
+       2424
+      ],
+      "windowing_mode": "fullscreen",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.037,
+       "right": 0.0324,
+       "top": 0.0866,
+       "bottom": 0.101,
+       "left_colour": [
+        255,
+        255,
+        255
+       ],
+       "right_colour": [
+        255,
+        255,
+        255
+       ],
+       "top_colour": [
+        255,
+        255,
+        255
+       ],
+       "bottom_colour": [
+        255,
+        255,
+        255
+       ],
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 3,
+      "display_rotation_after": 0,
+      "display": [
+       1080,
+       2424
+      ],
+      "display_sw_dp": 443.1,
+      "activity_bounds": [
+       0,
+       0,
+       1080,
+       2424
+      ],
+      "config_orientation": "port",
+      "rotation_commanded": false,
+      "rotation_happened": true,
+      "lock_set_in_code": false,
+      "letterbox_reason": null
+     }
+    },
+    "process": {
+     "status": "pass",
+     "summary": "same process (pid 2407), no crash or ANR logged",
+     "evidence": {
+      "pid_before": 2407,
+      "pid_after": 2407,
+      "crashes": [],
+      "anrs": [],
+      "proc_deaths": [],
+      "proc_starts": [],
+      "kills": []
+     }
+    },
+    "recreation": {
+     "status": "pass",
+     "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
+     "evidence": {
+      "record_before": "213553874",
+      "record_after": "213553874",
+      "events": [],
+      "recreated": false
+     }
+    },
+    "state_continuity": {
+     "status": "pass",
+     "summary": "kept: typed text and scroll position",
+     "evidence": {
+      "token": "hp48213",
+      "text": "typed text is still on screen",
+      "scroll": "items seen before the step are still visible",
+      "anchors_before": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "visible_after": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "text_status": "pass",
+      "scroll_status": "pass"
+     }
+    }
+   },
+   "notes": [
+    "device was awake with the lock screen showing after the transition; sent KEYCODE_WAKEUP and `wm dismiss-keyguard` before observing the app"
+   ],
+   "evidence": {
+    "ui": "steps/10-combination-fold-while-rotated/after_ui.xml",
+    "screenshot": "steps/10-combination-fold-while-rotated/after_screenshot.png",
+    "state": "steps/10-combination-fold-while-rotated/after_state.txt",
+    "logcat": "steps/10-combination-fold-while-rotated/logcat_filtered.txt"
+   },
+   "verification": "device state is CLOSED, wanted CLOSED; display natural size (2076, 2152) -> (1080, 2424)",
+   "log_summary": {
+    "config_changes": 2,
+    "lifecycle_events": [
+     "wm_on_top_resumed_lost_called",
+     "wm_on_paused_called",
+     "wm_on_stop_called",
+     "wm_on_restart_called",
+     "wm_on_resume_called",
+     "wm_on_top_resumed_gained_called"
+    ]
+   }
+  },
+  {
+   "index": 11,
+   "id": "11-combination-unfold-while-rotated",
+   "title": "Combination: unfold while rotated",
+   "kind": "fold",
+   "test_ids": [
+    "T-Config_Combinations"
+   ],
+   "expected_transition": "device state OPENED",
+   "commands": [
+    "adb -s emulator-5554 emu unfold"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     1080,
+     2424
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     1080,
+     2424
+    ],
+    "display_sw_dp": 443.1,
+    "device_state": {
+     "id": 0,
+     "name": "CLOSED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      1080,
+      2424
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 443,
+     "w_dp": 443,
+     "h_dp": 994,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     1080,
+     2424
+    ],
+    "window_frame": [
+     0,
+     0,
+     1080,
+     2424
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2076,
+      2152
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 852,
+     "w_dp": 852,
+     "h_dp": 883,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "window_frame": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 24,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/11-combination-unfold-while-rotated/after_screenshot.png",
+     "source_size": [
+      2076,
+      2152
+     ],
+     "scale": "1/4",
+     "command": "adb exec-out screencap -d 4619827259835644672",
+     "bars": {
+      "blank": false,
+      "left": 0.0193,
+      "right": 0.0173,
+      "top": 0.0892,
+      "bottom": 0.1301,
+      "left_colour": [
+       255,
+       255,
+       255
+      ],
+      "right_colour": [
+       255,
+       255,
+       255
+      ],
+      "top_colour": [
+       255,
+       255,
+       255
+      ],
+      "bottom_colour": [
+       255,
+       255,
+       255
+      ],
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/11-combination-unfold-while-rotated/after_ui.xml",
+     "screenshot": "steps/11-combination-unfold-while-rotated/after_screenshot.png",
+     "state": "steps/11-combination-unfold-while-rotated/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 2076x2152 fill the display",
+     "evidence": {
+      "activity_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "container_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "window_frame": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "display": [
+       2076,
+       2152
+      ],
+      "windowing_mode": "fullscreen",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.0193,
+       "right": 0.0173,
+       "top": 0.0892,
+       "bottom": 0.1301,
+       "left_colour": [
+        255,
+        255,
+        255
+       ],
+       "right_colour": [
+        255,
+        255,
+        255
+       ],
+       "top_colour": [
+        255,
+        255,
+        255
+       ],
+       "bottom_colour": [
+        255,
+        255,
+        255
+       ],
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 0,
+      "display_rotation_after": 0,
+      "display": [
+       2076,
+       2152
+      ],
+      "display_sw_dp": 851.7,
+      "activity_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "config_orientation": "port",
+      "rotation_commanded": false,
+      "rotation_happened": true,
+      "lock_set_in_code": false,
+      "letterbox_reason": null
+     }
+    },
+    "process": {
+     "status": "pass",
+     "summary": "same process (pid 2407), no crash or ANR logged",
+     "evidence": {
+      "pid_before": 2407,
+      "pid_after": 2407,
+      "crashes": [],
+      "anrs": [],
+      "proc_deaths": [],
+      "proc_starts": [],
+      "kills": []
+     }
+    },
+    "recreation": {
+     "status": "pass",
+     "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
+     "evidence": {
+      "record_before": "213553874",
+      "record_after": "213553874",
+      "events": [],
+      "recreated": false
+     }
+    },
+    "state_continuity": {
+     "status": "pass",
+     "summary": "kept: typed text and scroll position",
+     "evidence": {
+      "token": "hp48213",
+      "text": "typed text is still on screen",
+      "scroll": "items seen before the step are still visible",
+      "anchors_before": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "visible_after": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "text_status": "pass",
+      "scroll_status": "pass"
+     }
+    }
+   },
+   "notes": [],
+   "evidence": {
+    "ui": "steps/11-combination-unfold-while-rotated/after_ui.xml",
+    "screenshot": "steps/11-combination-unfold-while-rotated/after_screenshot.png",
+    "state": "steps/11-combination-unfold-while-rotated/after_state.txt",
+    "logcat": "steps/11-combination-unfold-while-rotated/logcat_filtered.txt"
+   },
+   "verification": "device state is OPENED, wanted OPENED; display natural size (1080, 2424) -> (2076, 2152)",
+   "log_summary": {
+    "config_changes": 1,
+    "lifecycle_events": []
+   }
+  },
+  {
+   "index": 12,
+   "id": "12-combination-rotate-after-unfolding",
+   "title": "Combination: rotate after unfolding",
+   "kind": "rotate",
+   "test_ids": [
+    "T-Config_Combinations"
+   ],
+   "expected_transition": "display rotates (to 90 if it is upright, otherwise back to 0)",
+   "commands": [
+    "adb -s emulator-5554 shell wm user-rotation lock 1"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2076,
+      2152
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 852,
+     "w_dp": 852,
+     "h_dp": 883,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "window_frame": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     2152,
+     2076
+    ],
+    "display_rotation": 1,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2152,
+      2076
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 852,
+     "w_dp": 883,
+     "h_dp": 852,
+     "density": 390,
+     "config_orientation": "land",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2152,
+     2076
+    ],
+    "window_frame": [
+     0,
+     0,
+     2152,
+     2076
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 23,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/12-combination-rotate-after-unfolding/after_screenshot.png",
+     "source_size": [
+      2152,
+      2076
+     ],
+     "scale": "1/4",
+     "command": "adb exec-out screencap -d 4619827259835644672",
+     "bars": {
+      "blank": false,
+      "left": 0.0186,
+      "right": 0.0167,
+      "top": 0.0925,
+      "bottom": 0.0983,
+      "left_colour": [
+       255,
+       255,
+       255
+      ],
+      "right_colour": [
+       255,
+       255,
+       255
+      ],
+      "top_colour": [
+       255,
+       255,
+       255
+      ],
+      "bottom_colour": [
+       255,
+       255,
+       255
+      ],
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/12-combination-rotate-after-unfolding/after_ui.xml",
+     "screenshot": "steps/12-combination-rotate-after-unfolding/after_screenshot.png",
+     "state": "steps/12-combination-rotate-after-unfolding/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 2152x2076 fill the display",
+     "evidence": {
+      "activity_bounds": [
+       0,
+       0,
+       2152,
+       2076
+      ],
+      "container_bounds": [
+       0,
+       0,
+       2152,
+       2076
+      ],
+      "window_frame": [
+       0,
+       0,
+       2152,
+       2076
+      ],
+      "display": [
+       2152,
+       2076
+      ],
+      "windowing_mode": "fullscreen",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.0186,
+       "right": 0.0167,
+       "top": 0.0925,
+       "bottom": 0.0983,
+       "left_colour": [
+        255,
+        255,
+        255
+       ],
+       "right_colour": [
+        255,
+        255,
+        255
+       ],
+       "top_colour": [
+        255,
+        255,
+        255
+       ],
+       "bottom_colour": [
+        255,
+        255,
+        255
+       ],
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 0,
+      "display_rotation_after": 1,
+      "display": [
+       2152,
+       2076
+      ],
+      "display_sw_dp": 851.7,
+      "activity_bounds": [
+       0,
+       0,
+       2152,
+       2076
+      ],
+      "config_orientation": "land",
+      "rotation_commanded": true,
+      "rotation_happened": true,
+      "lock_set_in_code": false,
+      "letterbox_reason": null
+     }
+    },
+    "process": {
+     "status": "pass",
+     "summary": "same process (pid 2407), no crash or ANR logged",
+     "evidence": {
+      "pid_before": 2407,
+      "pid_after": 2407,
+      "crashes": [],
+      "anrs": [],
+      "proc_deaths": [],
+      "proc_starts": [],
+      "kills": []
+     }
+    },
+    "recreation": {
+     "status": "pass",
+     "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
+     "evidence": {
+      "record_before": "213553874",
+      "record_after": "213553874",
+      "events": [],
+      "recreated": false
+     }
+    },
+    "state_continuity": {
+     "status": "pass",
+     "summary": "kept: typed text and scroll position",
+     "evidence": {
+      "token": "hp48213",
+      "text": "typed text is still on screen",
+      "scroll": "items seen before the step are still visible",
+      "anchors_before": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "visible_after": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "text_status": "pass",
+      "scroll_status": "pass"
+     }
+    }
+   },
+   "notes": [],
+   "evidence": {
+    "ui": "steps/12-combination-rotate-after-unfolding/after_ui.xml",
+    "screenshot": "steps/12-combination-rotate-after-unfolding/after_screenshot.png",
+    "state": "steps/12-combination-rotate-after-unfolding/after_state.txt",
+    "logcat": "steps/12-combination-rotate-after-unfolding/logcat_filtered.txt"
+   },
+   "verification": "display rotation 0 -> 1, wanted 1",
+   "log_summary": {
+    "config_changes": 1,
+    "lifecycle_events": []
+   }
+  },
+  {
+   "index": 13,
+   "id": "13-extra-display-density-change",
+   "title": "Extra: display density change",
+   "kind": "density",
+   "test_ids": [
+    "X-Density_Change"
+   ],
+   "expected_transition": "display density +15%",
+   "commands": [
+    "adb -s emulator-5554 shell wm density 448"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2076,
+      2152
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 852,
+     "w_dp": 852,
+     "h_dp": 883,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "window_frame": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 448,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 741.4,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2076,
+      2152
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 741,
+     "w_dp": 741,
+     "h_dp": 769,
+     "density": 448,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "window_frame": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 21,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/13-extra-display-density-change/after_screenshot.png",
+     "source_size": [
+      2076,
+      2152
+     ],
+     "scale": "1/4",
+     "command": "adb exec-out screencap -d 4619827259835644672",
+     "bars": {
+      "blank": false,
+      "left": 0.0212,
+      "right": 0.0193,
+      "top": 0.0985,
+      "bottom": 0.0,
+      "left_colour": [
+       255,
+       255,
+       255
+      ],
+      "right_colour": [
+       255,
+       255,
+       255
+      ],
+      "top_colour": [
+       255,
+       255,
+       255
+      ],
+      "bottom_colour": null,
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/13-extra-display-density-change/after_ui.xml",
+     "screenshot": "steps/13-extra-display-density-change/after_screenshot.png",
+     "state": "steps/13-extra-display-density-change/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 2076x2152 fill the display",
+     "evidence": {
+      "activity_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "container_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "window_frame": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "display": [
+       2076,
+       2152
+      ],
+      "windowing_mode": "fullscreen",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.0212,
+       "right": 0.0193,
+       "top": 0.0985,
+       "bottom": 0.0,
+       "left_colour": [
+        255,
+        255,
+        255
+       ],
+       "right_colour": [
+        255,
+        255,
+        255
+       ],
+       "top_colour": [
+        255,
+        255,
+        255
+       ],
+       "bottom_colour": null,
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 0,
+      "display_rotation_after": 0,
+      "display": [
+       2076,
+       2152
+      ],
+      "display_sw_dp": 741.4,
+      "activity_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "config_orientation": "port",
+      "rotation_commanded": false,
+      "rotation_happened": true,
+      "lock_set_in_code": false,
+      "letterbox_reason": null
+     }
+    },
+    "process": {
+     "status": "pass",
+     "summary": "same process (pid 2407), no crash or ANR logged",
+     "evidence": {
+      "pid_before": 2407,
+      "pid_after": 2407,
+      "crashes": [],
+      "anrs": [],
+      "proc_deaths": [],
+      "proc_starts": [],
+      "kills": []
+     }
+    },
+    "recreation": {
+     "status": "cannot-judge",
+     "summary": "Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity",
+     "evidence": {
+      "record_before": "213553874",
+      "record_after": "213553874",
+      "events": [
+       {
+        "time": "12-02 06:53:42.173",
+        "tag": "wm_relaunch_resume_activity",
+        "message": "[0,213553874,121,com.rnsubject/.MainActivity,1000]"
+       },
+       {
+        "time": "12-02 06:53:42.203",
+        "tag": "wm_on_destroy_called",
+        "message": "[213553874,com.rnsubject.MainActivity,performDestroy,1]"
+       },
+       {
+        "time": "12-02 06:53:42.227",
+        "tag": "wm_on_create_called",
+        "message": "[213553874,com.rnsubject.MainActivity,performCreate,6]"
+       }
+      ],
+      "recreated": true
+     }
+    },
+    "state_continuity": {
+     "status": "fail",
+     "summary": "state lost: typed text and scroll position",
+     "evidence": {
+      "token": "hp48213",
+      "text": "typed text is gone; the field now reads 'Note'",
+      "scroll": "list is back at the top",
+      "anchors_before": [
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22"
+      ],
+      "visible_after": [
+       "Row 0",
+       "Row 1",
+       "Row 2",
+       "Row 3",
+       "Row 4",
+       "Row 5",
+       "Row 6",
+       "Row 7"
+      ],
+      "text_status": "fail",
+      "scroll_status": "fail"
+     }
+    }
+   },
+   "notes": [
+    "typed the token again for the next step",
+    "scrolled the list again for the next step"
+   ],
+   "evidence": {
+    "ui": "steps/13-extra-display-density-change/after_ui.xml",
+    "screenshot": "steps/13-extra-display-density-change/after_screenshot.png",
+    "state": "steps/13-extra-display-density-change/after_state.txt",
+    "logcat": "steps/13-extra-display-density-change/logcat_filtered.txt"
+   },
+   "verification": "display density is 448, wanted 448",
+   "log_summary": {
+    "config_changes": 1,
+    "lifecycle_events": [
+     "wm_relaunch_resume_activity",
+     "wm_on_top_resumed_lost_called",
+     "wm_on_paused_called",
+     "wm_on_stop_called",
+     "wm_on_destroy_called",
+     "wm_on_create_called",
+     "wm_on_resume_called",
+     "wm_on_top_resumed_gained_called"
+    ]
+   }
+  },
+  {
+   "index": 14,
+   "id": "14-extra-display-density-reset",
+   "title": "Extra: display density reset",
+   "kind": "density",
+   "test_ids": [
+    "X-Density_Change"
+   ],
+   "expected_transition": "display density back to default",
+   "commands": [
+    "adb -s emulator-5554 shell wm density reset"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 448,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 741.4,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2076,
+      2152
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 741,
+     "w_dp": 741,
+     "h_dp": 769,
+     "density": 448,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "window_frame": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2076,
+      2152
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 852,
+     "w_dp": 852,
+     "h_dp": 883,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "window_frame": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 23,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/14-extra-display-density-reset/after_screenshot.png",
+     "source_size": [
+      2076,
+      2152
+     ],
+     "scale": "1/4",
+     "command": "adb exec-out screencap -d 4619827259835644672",
+     "bars": {
+      "blank": false,
+      "left": 0.0193,
+      "right": 0.0173,
+      "top": 0.0892,
+      "bottom": 0.79,
+      "left_colour": [
+       255,
+       255,
+       255
+      ],
+      "right_colour": [
+       255,
+       255,
+       255
+      ],
+      "top_colour": [
+       255,
+       255,
+       255
+      ],
+      "bottom_colour": [
+       255,
+       255,
+       255
+      ],
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/14-extra-display-density-reset/after_ui.xml",
+     "screenshot": "steps/14-extra-display-density-reset/after_screenshot.png",
+     "state": "steps/14-extra-display-density-reset/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 2076x2152 fill the display",
+     "evidence": {
+      "activity_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "container_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "window_frame": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "display": [
+       2076,
+       2152
+      ],
+      "windowing_mode": "fullscreen",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.0193,
+       "right": 0.0173,
+       "top": 0.0892,
+       "bottom": 0.79,
+       "left_colour": [
+        255,
+        255,
+        255
+       ],
+       "right_colour": [
+        255,
+        255,
+        255
+       ],
+       "top_colour": [
+        255,
+        255,
+        255
+       ],
+       "bottom_colour": [
+        255,
+        255,
+        255
+       ],
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 0,
+      "display_rotation_after": 0,
+      "display": [
+       2076,
+       2152
+      ],
+      "display_sw_dp": 851.7,
+      "activity_bounds": [
+       0,
+       0,
+       2076,
+       2152
+      ],
+      "config_orientation": "port",
+      "rotation_commanded": false,
+      "rotation_happened": true,
+      "lock_set_in_code": false,
+      "letterbox_reason": null
+     }
+    },
+    "process": {
+     "status": "pass",
+     "summary": "same process (pid 2407), no crash or ANR logged",
+     "evidence": {
+      "pid_before": 2407,
+      "pid_after": 2407,
+      "crashes": [],
+      "anrs": [],
+      "proc_deaths": [],
+      "proc_starts": [],
+      "kills": []
+     }
+    },
+    "recreation": {
+     "status": "cannot-judge",
+     "summary": "Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity",
+     "evidence": {
+      "record_before": "213553874",
+      "record_after": "213553874",
+      "events": [
+       {
+        "time": "12-02 06:54:07.052",
+        "tag": "wm_relaunch_resume_activity",
+        "message": "[0,213553874,121,com.rnsubject/.MainActivity,1000]"
+       },
+       {
+        "time": "12-02 06:54:07.055",
+        "tag": "wm_on_destroy_called",
+        "message": "[213553874,com.rnsubject.MainActivity,performDestroy,0]"
+       },
+       {
+        "time": "12-02 06:54:07.098",
+        "tag": "wm_on_create_called",
+        "message": "[213553874,com.rnsubject.MainActivity,performCreate,2]"
+       }
+      ],
+      "recreated": true
+     }
+    },
+    "state_continuity": {
+     "status": "fail",
+     "summary": "state lost: typed text and scroll position",
+     "evidence": {
+      "token": "hp48213",
+      "text": "typed text is gone; the field now reads 'Note'",
+      "scroll": "list is back at the top",
+      "anchors_before": [
+       "Row 11",
+       "Row 12",
+       "Row 13",
+       "Row 14",
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18"
+      ],
+      "visible_after": [
+       "Row 0",
+       "Row 1",
+       "Row 2",
+       "Row 3",
+       "Row 4",
+       "Row 5",
+       "Row 6",
+       "Row 7"
+      ],
+      "text_status": "fail",
+      "scroll_status": "fail"
+     }
+    }
+   },
+   "notes": [
+    "typed the token again for the next step",
+    "scrolled the list again for the next step"
+   ],
+   "evidence": {
+    "ui": "steps/14-extra-display-density-reset/after_ui.xml",
+    "screenshot": "steps/14-extra-display-density-reset/after_screenshot.png",
+    "state": "steps/14-extra-display-density-reset/after_state.txt",
+    "logcat": "steps/14-extra-display-density-reset/logcat_filtered.txt"
+   },
+   "verification": "display density is 390, wanted 390",
+   "log_summary": {
+    "config_changes": 1,
+    "lifecycle_events": [
+     "wm_relaunch_resume_activity",
+     "wm_on_top_resumed_lost_called",
+     "wm_on_paused_called",
+     "wm_on_stop_called",
+     "wm_on_destroy_called",
+     "wm_on_create_called",
+     "wm_on_resume_called",
+     "wm_on_top_resumed_gained_called"
+    ]
+   }
+  },
+  {
+   "index": 15,
+   "id": "15-enter-split-screen-app-gets-one-half",
+   "title": "Enter split-screen (app gets one half)",
+   "kind": "split",
+   "test_ids": [
+    "T-Multi-Window_Functionality"
+   ],
+   "expected_transition": "app in a multi-window task smaller than the display",
+   "commands": [
+    "adb -s emulator-5554 shell dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage 121 1"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      0,
+      0,
+      2076,
+      2152
+     ],
+     "windowing_mode": "fullscreen",
+     "sw_dp": 852,
+     "w_dp": 852,
+     "h_dp": 883,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "window_frame": [
+     0,
+     0,
+     2076,
+     2152
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      1048,
+      0,
+      2076,
+      2152
+     ],
+     "windowing_mode": "multi-window",
+     "sw_dp": 421,
+     "w_dp": 422,
+     "h_dp": 883,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     1048,
+     0,
+     2076,
+     2152
+    ],
+    "window_frame": [
+     1048,
+     0,
+     2076,
+     2152
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 24,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/15-enter-split-screen-app-gets-one-half/after_screenshot.png",
+     "source_size": [
+      2076,
+      2152
+     ],
+     "scale": "1/4",
+     "command": "adb exec-out screencap -d 4619827259835644672",
+     "bars": {
+      "blank": false,
+      "left": 0.5048,
+      "right": 0.0173,
+      "top": 0.0,
+      "bottom": 0.0,
+      "left_colour": [
+       0,
+       0,
+       0
+      ],
+      "right_colour": [
+       255,
+       255,
+       255
+      ],
+      "top_colour": null,
+      "bottom_colour": null,
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/15-enter-split-screen-app-gets-one-half/after_ui.xml",
+     "screenshot": "steps/15-enter-split-screen-app-gets-one-half/after_screenshot.png",
+     "state": "steps/15-enter-split-screen-app-gets-one-half/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 1028x2152 fill the window",
+     "evidence": {
+      "activity_bounds": [
+       1048,
+       0,
+       2076,
+       2152
+      ],
+      "container_bounds": [
+       1048,
+       0,
+       2076,
+       2152
+      ],
+      "window_frame": [
+       1048,
+       0,
+       2076,
+       2152
+      ],
+      "display": [
+       2076,
+       2152
+      ],
+      "windowing_mode": "multi-window",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.5048,
+       "right": 0.0173,
+       "top": 0.0,
+       "bottom": 0.0,
+       "left_colour": [
+        0,
+        0,
+        0
+       ],
+       "right_colour": [
+        255,
+        255,
+        255
+       ],
+       "top_colour": null,
+       "bottom_colour": null,
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 0,
+      "display_rotation_after": 0,
+      "display": [
+       2076,
+       2152
+      ],
+      "display_sw_dp": 851.7,
+      "activity_bounds": [
+       1048,
+       0,
+       2076,
+       2152
+      ],
+      "config_orientation": "port",
+      "rotation_commanded": false,
+      "rotation_happened": true,
+      "lock_set_in_code": false
+     }
+    },
+    "process": {
+     "status": "pass",
+     "summary": "same process (pid 2407), no crash or ANR logged",
+     "evidence": {
+      "pid_before": 2407,
+      "pid_after": 2407,
+      "crashes": [],
+      "anrs": [],
+      "proc_deaths": [],
+      "proc_starts": [],
+      "kills": []
+     }
+    },
+    "recreation": {
+     "status": "pass",
+     "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
+     "evidence": {
+      "record_before": "213553874",
+      "record_after": "213553874",
+      "events": [],
+      "recreated": false
+     }
+    },
+    "state_continuity": {
+     "status": "pass",
+     "summary": "kept: typed text and scroll position",
+     "evidence": {
+      "token": "hp48213",
+      "text": "typed text is still on screen",
+      "scroll": "items seen before the step are still visible",
+      "anchors_before": [
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22",
+       "Row 23",
+       "Row 24"
+      ],
+      "visible_after": [
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22",
+       "Row 23",
+       "Row 24"
+      ],
+      "text_status": "pass",
+      "scroll_status": "pass"
+     }
+    }
+   },
+   "notes": [],
+   "evidence": {
+    "ui": "steps/15-enter-split-screen-app-gets-one-half/after_ui.xml",
+    "screenshot": "steps/15-enter-split-screen-app-gets-one-half/after_screenshot.png",
+    "state": "steps/15-enter-split-screen-app-gets-one-half/after_state.txt",
+    "logcat": "steps/15-enter-split-screen-app-gets-one-half/logcat_filtered.txt"
+   },
+   "verification": "windowing mode is multi-window, bounds (1048, 0, 2076, 2152)",
+   "log_summary": {
+    "config_changes": 0,
+    "lifecycle_events": []
+   }
+  },
+  {
+   "index": 16,
+   "id": "16-relaunch-in-a-freeform-window",
+   "title": "Relaunch in a freeform window",
+   "kind": "freeform-launch",
+   "test_ids": [
+    "T-Multi-Window_Functionality"
+   ],
+   "expected_transition": "app in a freeform window",
+   "commands": [
+    "adb -s emulator-5554 shell settings put global enable_freeform_support 1",
+    "adb -s emulator-5554 shell am force-stop com.rnsubject",
+    "adb -s emulator-5554 shell am start -W -n com.rnsubject/.MainActivity --windowingMode 5"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 2407,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "213553874",
+     "task_id": 121,
+     "state": "RESUMED",
+     "bounds": [
+      1048,
+      0,
+      2076,
+      2152
+     ],
+     "windowing_mode": "multi-window",
+     "sw_dp": 421,
+     "w_dp": 422,
+     "h_dp": 883,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     1048,
+     0,
+     2076,
+     2152
+    ],
+    "window_frame": [
+     1048,
+     0,
+     2076,
+     2152
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 6902,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "232899441",
+     "task_id": 122,
+     "state": "RESUMED",
+     "bounds": [
+      536,
+      213,
+      1540,
+      1997
+     ],
+     "windowing_mode": "freeform",
+     "sw_dp": 412,
+     "w_dp": 412,
+     "h_dp": 732,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     536,
+     213,
+     1540,
+     1997
+    ],
+    "window_frame": [
+     536,
+     213,
+     1540,
+     1997
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 22,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/16-relaunch-in-a-freeform-window/after_screenshot.png",
+     "source_size": [
+      2076,
+      2152
+     ],
+     "scale": "1/4",
+     "command": "adb exec-out screencap -d 4619827259835644672",
+     "bars": {
+      "blank": false,
+      "left": 0.0,
+      "right": 0.0,
+      "top": 0.0,
+      "bottom": 0.0,
+      "left_colour": null,
+      "right_colour": null,
+      "top_colour": null,
+      "bottom_colour": null,
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/16-relaunch-in-a-freeform-window/after_ui.xml",
+     "screenshot": "steps/16-relaunch-in-a-freeform-window/after_screenshot.png",
+     "state": "steps/16-relaunch-in-a-freeform-window/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 1004x1784 fill the window",
+     "evidence": {
+      "activity_bounds": [
+       536,
+       213,
+       1540,
+       1997
+      ],
+      "container_bounds": [
+       536,
+       213,
+       1540,
+       1997
+      ],
+      "window_frame": [
+       536,
+       213,
+       1540,
+       1997
+      ],
+      "display": [
+       2076,
+       2152
+      ],
+      "windowing_mode": "freeform",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.0,
+       "right": 0.0,
+       "top": 0.0,
+       "bottom": 0.0,
+       "left_colour": null,
+       "right_colour": null,
+       "top_colour": null,
+       "bottom_colour": null,
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 0,
+      "display_rotation_after": 0,
+      "display": [
+       2076,
+       2152
+      ],
+      "display_sw_dp": 851.7,
+      "activity_bounds": [
+       536,
+       213,
+       1540,
+       1997
+      ],
+      "config_orientation": "port",
+      "rotation_commanded": false,
+      "rotation_happened": true,
+      "lock_set_in_code": false
+     }
+    }
+   },
+   "notes": [
+    "the app was restarted for this step, so process, recreation and state continuity are not judged here"
+   ],
+   "evidence": {
+    "ui": "steps/16-relaunch-in-a-freeform-window/after_ui.xml",
+    "screenshot": "steps/16-relaunch-in-a-freeform-window/after_screenshot.png",
+    "state": "steps/16-relaunch-in-a-freeform-window/after_state.txt",
+    "logcat": "steps/16-relaunch-in-a-freeform-window/logcat_filtered.txt"
+   },
+   "verification": "windowing mode is freeform, bounds (536, 213, 1540, 1997)",
+   "log_summary": {
+    "config_changes": 0,
+    "lifecycle_events": [
+     "wm_finish_activity",
+     "wm_create_activity",
+     "wm_restart_activity",
+     "wm_on_create_called",
+     "wm_on_resume_called",
+     "wm_on_top_resumed_gained_called"
+    ]
+   }
+  },
+  {
+   "index": 17,
+   "id": "17-freeform-resize-to-a-narrow-window",
+   "title": "Freeform: resize to a narrow window",
+   "kind": "resize",
+   "test_ids": [
+    "T-Multi-Window_Functionality"
+   ],
+   "expected_transition": "task bounds 40% x 70% of the display",
+   "commands": [
+    "adb -s emulator-5554 shell am task resize 122 103 215 934 1721"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 6902,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "232899441",
+     "task_id": 122,
+     "state": "RESUMED",
+     "bounds": [
+      536,
+      213,
+      1540,
+      1997
+     ],
+     "windowing_mode": "freeform",
+     "sw_dp": 412,
+     "w_dp": 412,
+     "h_dp": 732,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     536,
+     213,
+     1540,
+     1997
+    ],
+    "window_frame": [
+     536,
+     213,
+     1540,
+     1997
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 6902,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "232899441",
+     "task_id": 122,
+     "state": "RESUMED",
+     "bounds": [
+      103,
+      215,
+      934,
+      1721
+     ],
+     "windowing_mode": "freeform",
+     "sw_dp": 341,
+     "w_dp": 341,
+     "h_dp": 618,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     103,
+     215,
+     934,
+     1721
+    ],
+    "window_frame": [
+     103,
+     215,
+     934,
+     1721
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 21,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/17-freeform-resize-to-a-narrow-window/after_screenshot.png",
+     "source_size": [
+      2076,
+      2152
+     ],
+     "scale": "1/4",
+     "command": "adb exec-out screencap -d 4619827259835644672",
+     "bars": {
+      "blank": false,
+      "left": 0.0,
+      "right": 0.0,
+      "top": 0.0,
+      "bottom": 0.0,
+      "left_colour": null,
+      "right_colour": null,
+      "top_colour": null,
+      "bottom_colour": null,
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/17-freeform-resize-to-a-narrow-window/after_ui.xml",
+     "screenshot": "steps/17-freeform-resize-to-a-narrow-window/after_screenshot.png",
+     "state": "steps/17-freeform-resize-to-a-narrow-window/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 831x1506 fill the window",
+     "evidence": {
+      "activity_bounds": [
+       103,
+       215,
+       934,
+       1721
+      ],
+      "container_bounds": [
+       103,
+       215,
+       934,
+       1721
+      ],
+      "window_frame": [
+       103,
+       215,
+       934,
+       1721
+      ],
+      "display": [
+       2076,
+       2152
+      ],
+      "windowing_mode": "freeform",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.0,
+       "right": 0.0,
+       "top": 0.0,
+       "bottom": 0.0,
+       "left_colour": null,
+       "right_colour": null,
+       "top_colour": null,
+       "bottom_colour": null,
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 0,
+      "display_rotation_after": 0,
+      "display": [
+       2076,
+       2152
+      ],
+      "display_sw_dp": 851.7,
+      "activity_bounds": [
+       103,
+       215,
+       934,
+       1721
+      ],
+      "config_orientation": "port",
+      "rotation_commanded": false,
+      "rotation_happened": true,
+      "lock_set_in_code": false
+     }
+    },
+    "process": {
+     "status": "pass",
+     "summary": "same process (pid 6902), no crash or ANR logged",
+     "evidence": {
+      "pid_before": 6902,
+      "pid_after": 6902,
+      "crashes": [],
+      "anrs": [],
+      "proc_deaths": [],
+      "proc_starts": [],
+      "kills": []
+     }
+    },
+    "recreation": {
+     "status": "pass",
+     "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
+     "evidence": {
+      "record_before": "232899441",
+      "record_after": "232899441",
+      "events": [],
+      "recreated": false
+     }
+    },
+    "state_continuity": {
+     "status": "pass",
+     "summary": "kept: typed text and scroll position",
+     "evidence": {
+      "token": "hp48213",
+      "text": "typed text is still on screen",
+      "scroll": "items seen before the step are still visible",
+      "anchors_before": [
+       "Row 12",
+       "Row 13",
+       "Row 14",
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19"
+      ],
+      "visible_after": [
+       "Row 12",
+       "Row 13",
+       "Row 14",
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19"
+      ],
+      "text_status": "pass",
+      "scroll_status": "pass"
+     }
+    }
+   },
+   "notes": [],
+   "evidence": {
+    "ui": "steps/17-freeform-resize-to-a-narrow-window/after_ui.xml",
+    "screenshot": "steps/17-freeform-resize-to-a-narrow-window/after_screenshot.png",
+    "state": "steps/17-freeform-resize-to-a-narrow-window/after_state.txt",
+    "logcat": "steps/17-freeform-resize-to-a-narrow-window/logcat_filtered.txt"
+   },
+   "verification": "task bounds are (103, 215, 934, 1721), wanted (103, 215, 934, 1721)",
+   "log_summary": {
+    "config_changes": 0,
+    "lifecycle_events": []
+   }
+  },
+  {
+   "index": 18,
+   "id": "18-freeform-resize-to-a-wide-window",
+   "title": "Freeform: resize to a wide window",
+   "kind": "resize",
+   "test_ids": [
+    "T-Multi-Window_Functionality"
+   ],
+   "expected_transition": "task bounds 90% x 45% of the display",
+   "commands": [
+    "adb -s emulator-5554 shell am task resize 122 103 215 1972 1183"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 6902,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "232899441",
+     "task_id": 122,
+     "state": "RESUMED",
+     "bounds": [
+      103,
+      215,
+      934,
+      1721
+     ],
+     "windowing_mode": "freeform",
+     "sw_dp": 341,
+     "w_dp": 341,
+     "h_dp": 618,
+     "density": 390,
+     "config_orientation": "port",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     103,
+     215,
+     934,
+     1721
+    ],
+    "window_frame": [
+     103,
+     215,
+     934,
+     1721
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 6902,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "232899441",
+     "task_id": 122,
+     "state": "RESUMED",
+     "bounds": [
+      103,
+      215,
+      1972,
+      1183
+     ],
+     "windowing_mode": "freeform",
+     "sw_dp": 397,
+     "w_dp": 767,
+     "h_dp": 397,
+     "density": 390,
+     "config_orientation": "land",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     103,
+     215,
+     1972,
+     1183
+    ],
+    "window_frame": [
+     103,
+     215,
+     1972,
+     1183
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 17,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/18-freeform-resize-to-a-wide-window/after_screenshot.png",
+     "source_size": [
+      2076,
+      2152
+     ],
+     "scale": "1/4",
+     "command": "adb exec-out screencap -d 4619827259835644672",
+     "bars": {
+      "blank": false,
+      "left": 0.0,
+      "right": 0.0,
+      "top": 0.0,
+      "bottom": 0.0,
+      "left_colour": null,
+      "right_colour": null,
+      "top_colour": null,
+      "bottom_colour": null,
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/18-freeform-resize-to-a-wide-window/after_ui.xml",
+     "screenshot": "steps/18-freeform-resize-to-a-wide-window/after_screenshot.png",
+     "state": "steps/18-freeform-resize-to-a-wide-window/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 1869x968 fill the window",
+     "evidence": {
+      "activity_bounds": [
+       103,
+       215,
+       1972,
+       1183
+      ],
+      "container_bounds": [
+       103,
+       215,
+       1972,
+       1183
+      ],
+      "window_frame": [
+       103,
+       215,
+       1972,
+       1183
+      ],
+      "display": [
+       2076,
+       2152
+      ],
+      "windowing_mode": "freeform",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.0,
+       "right": 0.0,
+       "top": 0.0,
+       "bottom": 0.0,
+       "left_colour": null,
+       "right_colour": null,
+       "top_colour": null,
+       "bottom_colour": null,
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 0,
+      "display_rotation_after": 0,
+      "display": [
+       2076,
+       2152
+      ],
+      "display_sw_dp": 851.7,
+      "activity_bounds": [
+       103,
+       215,
+       1972,
+       1183
+      ],
+      "config_orientation": "land",
+      "rotation_commanded": false,
+      "rotation_happened": true,
+      "lock_set_in_code": false
+     }
+    },
+    "process": {
+     "status": "pass",
+     "summary": "same process (pid 6902), no crash or ANR logged",
+     "evidence": {
+      "pid_before": 6902,
+      "pid_after": 6902,
+      "crashes": [],
+      "anrs": [],
+      "proc_deaths": [],
+      "proc_starts": [],
+      "kills": []
+     }
+    },
+    "recreation": {
+     "status": "pass",
+     "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
+     "evidence": {
+      "record_before": "232899441",
+      "record_after": "232899441",
+      "events": [],
+      "recreated": false
+     }
+    },
+    "state_continuity": {
+     "status": "pass",
+     "summary": "kept: typed text and scroll position",
+     "evidence": {
+      "token": "hp48213",
+      "text": "typed text is still on screen",
+      "scroll": "items seen before the step are still visible",
+      "anchors_before": [
+       "Row 12",
+       "Row 13",
+       "Row 14",
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19"
+      ],
+      "visible_after": [
+       "Row 12",
+       "Row 13",
+       "Row 14",
+       "Row 15",
+       "Row 16"
+      ],
+      "text_status": "pass",
+      "scroll_status": "pass"
+     }
+    }
+   },
+   "notes": [],
+   "evidence": {
+    "ui": "steps/18-freeform-resize-to-a-wide-window/after_ui.xml",
+    "screenshot": "steps/18-freeform-resize-to-a-wide-window/after_screenshot.png",
+    "state": "steps/18-freeform-resize-to-a-wide-window/after_state.txt",
+    "logcat": "steps/18-freeform-resize-to-a-wide-window/logcat_filtered.txt"
+   },
+   "verification": "task bounds are (103, 215, 1972, 1183), wanted (103, 215, 1972, 1183)",
+   "log_summary": {
+    "config_changes": 0,
+    "lifecycle_events": []
+   }
+  },
+  {
+   "index": 19,
+   "id": "19-combination-resize-then-rotate",
+   "title": "Combination: resize, then rotate",
+   "kind": "rotate",
+   "test_ids": [
+    "T-Multi-Window_Functionality",
+    "T-Config_Combinations"
+   ],
+   "expected_transition": "display rotation 90",
+   "commands": [
+    "adb -s emulator-5554 shell wm user-rotation lock 1"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 6902,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "232899441",
+     "task_id": 122,
+     "state": "RESUMED",
+     "bounds": [
+      103,
+      215,
+      1972,
+      1183
+     ],
+     "windowing_mode": "freeform",
+     "sw_dp": 397,
+     "w_dp": 767,
+     "h_dp": 397,
+     "density": 390,
+     "config_orientation": "land",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     103,
+     215,
+     1972,
+     1183
+    ],
+    "window_frame": [
+     103,
+     215,
+     1972,
+     1183
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     2152,
+     2076
+    ],
+    "display_rotation": 1,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 6902,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "232899441",
+     "task_id": 122,
+     "state": "RESUMED",
+     "bounds": [
+      103,
+      215,
+      1972,
+      1183
+     ],
+     "windowing_mode": "freeform",
+     "sw_dp": 397,
+     "w_dp": 767,
+     "h_dp": 397,
+     "density": 390,
+     "config_orientation": "land",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     103,
+     215,
+     1972,
+     1183
+    ],
+    "window_frame": [
+     103,
+     215,
+     1972,
+     1183
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 17,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/19-combination-resize-then-rotate/after_screenshot.png",
+     "source_size": [
+      2152,
+      2076
+     ],
+     "scale": "1/4",
+     "command": "adb exec-out screencap -d 4619827259835644672",
+     "bars": {
+      "blank": false,
+      "left": 0.0,
+      "right": 0.0,
+      "top": 0.0,
+      "bottom": 0.0,
+      "left_colour": null,
+      "right_colour": null,
+      "top_colour": null,
+      "bottom_colour": null,
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/19-combination-resize-then-rotate/after_ui.xml",
+     "screenshot": "steps/19-combination-resize-then-rotate/after_screenshot.png",
+     "state": "steps/19-combination-resize-then-rotate/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 1869x968 fill the window",
+     "evidence": {
+      "activity_bounds": [
+       103,
+       215,
+       1972,
+       1183
+      ],
+      "container_bounds": [
+       103,
+       215,
+       1972,
+       1183
+      ],
+      "window_frame": [
+       103,
+       215,
+       1972,
+       1183
+      ],
+      "display": [
+       2152,
+       2076
+      ],
+      "windowing_mode": "freeform",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.0,
+       "right": 0.0,
+       "top": 0.0,
+       "bottom": 0.0,
+       "left_colour": null,
+       "right_colour": null,
+       "top_colour": null,
+       "bottom_colour": null,
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 0,
+      "display_rotation_after": 1,
+      "display": [
+       2152,
+       2076
+      ],
+      "display_sw_dp": 851.7,
+      "activity_bounds": [
+       103,
+       215,
+       1972,
+       1183
+      ],
+      "config_orientation": "land",
+      "rotation_commanded": true,
+      "rotation_happened": true,
+      "lock_set_in_code": false
+     }
+    },
+    "process": {
+     "status": "pass",
+     "summary": "same process (pid 6902), no crash or ANR logged",
+     "evidence": {
+      "pid_before": 6902,
+      "pid_after": 6902,
+      "crashes": [],
+      "anrs": [],
+      "proc_deaths": [],
+      "proc_starts": [],
+      "kills": []
+     }
+    },
+    "recreation": {
+     "status": "pass",
+     "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
+     "evidence": {
+      "record_before": "232899441",
+      "record_after": "232899441",
+      "events": [],
+      "recreated": false
+     }
+    },
+    "state_continuity": {
+     "status": "pass",
+     "summary": "kept: typed text and scroll position",
+     "evidence": {
+      "token": "hp48213",
+      "text": "typed text is still on screen",
+      "scroll": "items seen before the step are still visible",
+      "anchors_before": [
+       "Row 12",
+       "Row 13",
+       "Row 14",
+       "Row 15",
+       "Row 16"
+      ],
+      "visible_after": [
+       "Row 12",
+       "Row 13",
+       "Row 14",
+       "Row 15",
+       "Row 16"
+      ],
+      "text_status": "pass",
+      "scroll_status": "pass"
+     }
+    }
+   },
+   "notes": [],
+   "evidence": {
+    "ui": "steps/19-combination-resize-then-rotate/after_ui.xml",
+    "screenshot": "steps/19-combination-resize-then-rotate/after_screenshot.png",
+    "state": "steps/19-combination-resize-then-rotate/after_state.txt",
+    "logcat": "steps/19-combination-resize-then-rotate/logcat_filtered.txt"
+   },
+   "verification": "display rotation 0 -> 1, wanted 1",
+   "log_summary": {
+    "config_changes": 1,
+    "lifecycle_events": []
+   }
+  },
+  {
+   "index": 20,
+   "id": "20-combination-rotate-back-freeform",
+   "title": "Combination: rotate back (freeform)",
+   "kind": "rotate",
+   "test_ids": [
+    "T-Multi-Window_Functionality",
+    "T-Config_Combinations"
+   ],
+   "expected_transition": "display rotation 0",
+   "commands": [
+    "adb -s emulator-5554 shell wm user-rotation lock 0"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     2152,
+     2076
+    ],
+    "display_rotation": 1,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 6902,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "232899441",
+     "task_id": 122,
+     "state": "RESUMED",
+     "bounds": [
+      103,
+      215,
+      1972,
+      1183
+     ],
+     "windowing_mode": "freeform",
+     "sw_dp": 397,
+     "w_dp": 767,
+     "h_dp": 397,
+     "density": 390,
+     "config_orientation": "land",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     103,
+     215,
+     1972,
+     1183
+    ],
+    "window_frame": [
+     103,
+     215,
+     1972,
+     1183
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 6902,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "232899441",
+     "task_id": 122,
+     "state": "RESUMED",
+     "bounds": [
+      103,
+      215,
+      1972,
+      1183
+     ],
+     "windowing_mode": "freeform",
+     "sw_dp": 397,
+     "w_dp": 767,
+     "h_dp": 397,
+     "density": 390,
+     "config_orientation": "land",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     103,
+     215,
+     1972,
+     1183
+    ],
+    "window_frame": [
+     103,
+     215,
+     1972,
+     1183
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": {
+     "nodes": 17,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/20-combination-rotate-back-freeform/after_screenshot.png",
+     "source_size": [
+      2076,
+      2152
+     ],
+     "scale": "1/4",
+     "command": "adb exec-out screencap -d 4619827259835644672",
+     "bars": {
+      "blank": false,
+      "left": 0.0,
+      "right": 0.0,
+      "top": 0.0,
+      "bottom": 0.0,
+      "left_colour": null,
+      "right_colour": null,
+      "top_colour": null,
+      "bottom_colour": null,
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/20-combination-rotate-back-freeform/after_ui.xml",
+     "screenshot": "steps/20-combination-rotate-back-freeform/after_screenshot.png",
+     "state": "steps/20-combination-rotate-back-freeform/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 1869x968 fill the window",
+     "evidence": {
+      "activity_bounds": [
+       103,
+       215,
+       1972,
+       1183
+      ],
+      "container_bounds": [
+       103,
+       215,
+       1972,
+       1183
+      ],
+      "window_frame": [
+       103,
+       215,
+       1972,
+       1183
+      ],
+      "display": [
+       2076,
+       2152
+      ],
+      "windowing_mode": "freeform",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.0,
+       "right": 0.0,
+       "top": 0.0,
+       "bottom": 0.0,
+       "left_colour": null,
+       "right_colour": null,
+       "top_colour": null,
+       "bottom_colour": null,
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 1,
+      "display_rotation_after": 0,
+      "display": [
+       2076,
+       2152
+      ],
+      "display_sw_dp": 851.7,
+      "activity_bounds": [
+       103,
+       215,
+       1972,
+       1183
+      ],
+      "config_orientation": "land",
+      "rotation_commanded": true,
+      "rotation_happened": true,
+      "lock_set_in_code": false
+     }
+    },
+    "process": {
+     "status": "pass",
+     "summary": "same process (pid 6902), no crash or ANR logged",
+     "evidence": {
+      "pid_before": 6902,
+      "pid_after": 6902,
+      "crashes": [],
+      "anrs": [],
+      "proc_deaths": [],
+      "proc_starts": [],
+      "kills": []
+     }
+    },
+    "recreation": {
+     "status": "pass",
+     "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
+     "evidence": {
+      "record_before": "232899441",
+      "record_after": "232899441",
+      "events": [],
+      "recreated": false
+     }
+    },
+    "state_continuity": {
+     "status": "pass",
+     "summary": "kept: typed text and scroll position",
+     "evidence": {
+      "token": "hp48213",
+      "text": "typed text is still on screen",
+      "scroll": "items seen before the step are still visible",
+      "anchors_before": [
+       "Row 12",
+       "Row 13",
+       "Row 14",
+       "Row 15",
+       "Row 16"
+      ],
+      "visible_after": [
+       "Row 12",
+       "Row 13",
+       "Row 14",
+       "Row 15",
+       "Row 16"
+      ],
+      "text_status": "pass",
+      "scroll_status": "pass"
+     }
+    }
+   },
+   "notes": [],
+   "evidence": {
+    "ui": "steps/20-combination-rotate-back-freeform/after_ui.xml",
+    "screenshot": "steps/20-combination-rotate-back-freeform/after_screenshot.png",
+    "state": "steps/20-combination-rotate-back-freeform/after_state.txt",
+    "logcat": "steps/20-combination-rotate-back-freeform/logcat_filtered.txt"
+   },
+   "verification": "display rotation 1 -> 0, wanted 0",
+   "log_summary": {
+    "config_changes": 1,
+    "lifecycle_events": []
+   }
+  },
+  {
+   "index": 21,
+   "id": "21-freeform-second-app-takes-focus",
+   "title": "Freeform: second app takes focus",
+   "kind": "second-app",
+   "test_ids": [
+    "T-Multi-Window_Functionality",
+    "T-Multi-Window_Focus"
+   ],
+   "expected_transition": "another app is focused in its own window; this app stays visible",
+   "commands": [
+    "adb -s emulator-5554 shell am start -n com.android.settings/.Settings --windowingMode 5"
+   ],
+   "verified": true,
+   "status": "exercised",
+   "reason": null,
+   "observed_before": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 6902,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "232899441",
+     "task_id": 122,
+     "state": "RESUMED",
+     "bounds": [
+      103,
+      215,
+      1972,
+      1183
+     ],
+     "windowing_mode": "freeform",
+     "sw_dp": 397,
+     "w_dp": 767,
+     "h_dp": 397,
+     "density": 390,
+     "config_orientation": "land",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     103,
+     215,
+     1972,
+     1183
+    ],
+    "window_frame": [
+     103,
+     215,
+     1972,
+     1183
+    ],
+    "top_resumed": "com.rnsubject/.MainActivity",
+    "ui": null,
+    "screenshot": null,
+    "files": null
+   },
+   "observed_after": {
+    "display_size": [
+     2076,
+     2152
+    ],
+    "display_rotation": 0,
+    "display_density": 390,
+    "display_natural_size": [
+     2076,
+     2152
+    ],
+    "display_sw_dp": 851.7,
+    "device_state": {
+     "id": 2,
+     "name": "OPENED"
+    },
+    "pid": 6902,
+    "activity": {
+     "component": "com.rnsubject/.MainActivity",
+     "record_id": "232899441",
+     "task_id": 122,
+     "state": "RESUMED",
+     "bounds": [
+      103,
+      215,
+      1972,
+      1183
+     ],
+     "windowing_mode": "freeform",
+     "sw_dp": 397,
+     "w_dp": 767,
+     "h_dp": 397,
+     "density": 390,
+     "config_orientation": "land",
+     "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+     "resize_mode": "RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+     "bounds_letterboxed": false,
+     "letterbox_running": false,
+     "size_compat": null,
+     "reported_drawn": true
+    },
+    "task_bounds": [
+     103,
+     215,
+     1972,
+     1183
+    ],
+    "window_frame": [
+     103,
+     215,
+     1972,
+     1183
+    ],
+    "top_resumed": "com.android.settings/.Settings",
+    "ui": {
+     "nodes": 17,
+     "editable_fields": 1,
+     "scrollables": 1
+    },
+    "screenshot": {
+     "file": "steps/21-freeform-second-app-takes-focus/after_screenshot.png",
+     "source_size": [
+      2076,
+      2152
+     ],
+     "scale": "1/4",
+     "command": "adb exec-out screencap -d 4619827259835644672",
+     "bars": {
+      "blank": false,
+      "left": 0.0,
+      "right": 0.0,
+      "top": 0.0,
+      "bottom": 0.0,
+      "left_colour": null,
+      "right_colour": null,
+      "top_colour": null,
+      "bottom_colour": null,
+      "nearly_blank": false,
+      "pillarbox_suspected": false,
+      "letterbox_suspected": false
+     }
+    },
+    "files": {
+     "ui": "steps/21-freeform-second-app-takes-focus/after_ui.xml",
+     "screenshot": "steps/21-freeform-second-app-takes-focus/after_screenshot.png",
+     "state": "steps/21-freeform-second-app-takes-focus/after_state.txt"
+    }
+   },
+   "oracles": {
+    "letterbox": {
+     "status": "pass",
+     "summary": "app bounds 1869x968 fill the window",
+     "evidence": {
+      "activity_bounds": [
+       103,
+       215,
+       1972,
+       1183
+      ],
+      "container_bounds": [
+       103,
+       215,
+       1972,
+       1183
+      ],
+      "window_frame": [
+       103,
+       215,
+       1972,
+       1183
+      ],
+      "display": [
+       2076,
+       2152
+      ],
+      "windowing_mode": "freeform",
+      "bounds_letterboxed_flag": false,
+      "letterbox_reason": null,
+      "size_compat_flag": null,
+      "screenshot_bars": {
+       "blank": false,
+       "left": 0.0,
+       "right": 0.0,
+       "top": 0.0,
+       "bottom": 0.0,
+       "left_colour": null,
+       "right_colour": null,
+       "top_colour": null,
+       "bottom_colour": null,
+       "nearly_blank": false,
+       "pillarbox_suspected": false,
+       "letterbox_suspected": false
+      },
+      "reported_drawn": true,
+      "fill_ratio": 1.0
+     }
+    },
+    "orientation_lock": {
+     "status": "pass",
+     "summary": "no orientation lock: app follows the display",
+     "evidence": {
+      "requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "override_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+      "manifest_screenOrientation": "unspecified",
+      "display_rotation_before": 0,
+      "display_rotation_after": 0,
+      "display": [
+       2076,
+       2152
+      ],
+      "display_sw_dp": 851.7,
+      "activity_bounds": [
+       103,
+       215,
+       1972,
+       1183
+      ],
+      "config_orientation": "land",
+      "rotation_commanded": false,
+      "rotation_happened": true,
+      "lock_set_in_code": false
+     }
+    },
+    "process": {
+     "status": "pass",
+     "summary": "same process (pid 6902), no crash or ANR logged",
+     "evidence": {
+      "pid_before": 6902,
+      "pid_after": 6902,
+      "crashes": [],
+      "anrs": [],
+      "proc_deaths": [],
+      "proc_starts": [],
+      "kills": []
+     }
+    },
+    "recreation": {
+     "status": "pass",
+     "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
+     "evidence": {
+      "record_before": "232899441",
+      "record_after": "232899441",
+      "events": [],
+      "recreated": false
+     }
+    },
+    "state_continuity": {
+     "status": "pass",
+     "summary": "kept: typed text and scroll position",
+     "evidence": {
+      "token": "hp48213",
+      "text": "typed text is still on screen",
+      "scroll": "items seen before the step are still visible",
+      "anchors_before": [
+       "Row 12",
+       "Row 13",
+       "Row 14",
+       "Row 15",
+       "Row 16"
+      ],
+      "visible_after": [
+       "Row 12",
+       "Row 13",
+       "Row 14",
+       "Row 15",
+       "Row 16"
+      ],
+      "text_status": "pass",
+      "scroll_status": "pass"
+     }
+    }
+   },
+   "notes": [],
+   "evidence": {
+    "ui": "steps/21-freeform-second-app-takes-focus/after_ui.xml",
+    "screenshot": "steps/21-freeform-second-app-takes-focus/after_screenshot.png",
+    "state": "steps/21-freeform-second-app-takes-focus/after_state.txt",
+    "logcat": "steps/21-freeform-second-app-takes-focus/logcat_filtered.txt"
+   },
+   "verification": "focused app is com.android.settings/.Settings; this app is RESUMED, visible=True, mode freeform",
+   "log_summary": {
+    "config_changes": 0,
+    "lifecycle_events": [
+     "wm_on_top_resumed_lost_called"
+    ]
+   }
+  }
+ ],
+ "command_log": [
+  {
+   "command": "adb -s emulator-5554 shell cmd device_state print-states",
+   "exit_code": 0,
+   "seconds": 0.024
+  },
+  {
+   "command": "adb -s emulator-5554 install -r -t subject_e2_rn.apk",
+   "exit_code": 0,
+   "seconds": 0.408
+  },
+  {
+   "command": "adb -s emulator-5554 shell pm path com.rnsubject",
+   "exit_code": 0,
+   "seconds": 0.155
+  },
+  {
+   "command": "adb -s emulator-5554 shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER com.rnsubject",
+   "exit_code": 0,
+   "seconds": 0.054
+  },
+  {
+   "command": "adb -s emulator-5554 shell dumpsys package com.rnsubject",
+   "exit_code": 0,
+   "seconds": 0.049
+  },
+  {
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_WAKEUP",
+   "exit_code": 0,
+   "seconds": 0.029
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm dismiss-keyguard",
+   "exit_code": 0,
+   "seconds": 0.028
+  },
+  {
+   "command": "adb -s emulator-5554 shell settings get system accelerometer_rotation",
+   "exit_code": 0,
+   "seconds": 0.028
+  },
+  {
+   "command": "adb -s emulator-5554 shell settings get system user_rotation",
+   "exit_code": 0,
+   "seconds": 0.029
+  },
+  {
+   "command": "adb -s emulator-5554 shell settings get global enable_freeform_support",
+   "exit_code": 0,
+   "seconds": 0.031
+  },
+  {
+   "command": "adb -s emulator-5554 shell svc power stayon true",
+   "exit_code": 0,
+   "seconds": 0.951
+  },
+  {
+   "command": "adb -s emulator-5554 shell logcat -c",
+   "exit_code": 0,
+   "seconds": 0.123
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
+   "exit_code": 0,
+   "seconds": 0.037
+  },
+  {
+   "command": "adb -s emulator-5554 shell am force-stop com.rnsubject",
+   "exit_code": 0,
+   "seconds": 0.054
+  },
+  {
+   "command": "adb -s emulator-5554 shell am start -W -n com.rnsubject/.MainActivity --windowingMode 1",
+   "exit_code": 0,
+   "seconds": 1.369
+  },
+  {
+   "command": "adb -s emulator-5554 shell input tap 1038 387",
+   "exit_code": 0,
+   "seconds": 0.041
+  },
+  {
+   "command": "adb -s emulator-5554 shell input text hp48213",
+   "exit_code": 0,
+   "seconds": 1.213
+  },
+  {
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
+   "exit_code": 0,
+   "seconds": 0.03
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1038 1756 1038 804 400",
+   "exit_code": 0,
+   "seconds": 0.496
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1038 1756 1038 804 400",
+   "exit_code": 0,
+   "seconds": 0.527
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 1",
+   "exit_code": 0,
+   "seconds": 0.027
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
+   "exit_code": 0,
+   "seconds": 0.028
+  },
+  {
+   "command": "adb -s emulator-5554 emu fold",
+   "exit_code": 0,
+   "seconds": 0.039
+  },
+  {
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_WAKEUP",
+   "exit_code": 0,
+   "seconds": 0.027
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm dismiss-keyguard",
+   "exit_code": 0,
+   "seconds": 0.027
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 1",
+   "exit_code": 0,
+   "seconds": 0.027
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
+   "exit_code": 0,
+   "seconds": 0.028
+  },
+  {
+   "command": "adb -s emulator-5554 emu unfold",
+   "exit_code": 0,
+   "seconds": 0.016
+  },
+  {
+   "command": "adb -s emulator-5554 emu posture 2",
+   "exit_code": 0,
+   "seconds": 0.016
+  },
+  {
+   "command": "adb -s emulator-5554 emu unfold",
+   "exit_code": 0,
+   "seconds": 0.018
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 3",
+   "exit_code": 0,
+   "seconds": 0.026
+  },
+  {
+   "command": "adb -s emulator-5554 emu fold",
+   "exit_code": 0,
+   "seconds": 0.016
+  },
+  {
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_WAKEUP",
+   "exit_code": 0,
+   "seconds": 0.026
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm dismiss-keyguard",
+   "exit_code": 0,
+   "seconds": 0.027
+  },
+  {
+   "command": "adb -s emulator-5554 emu unfold",
+   "exit_code": 0,
+   "seconds": 0.016
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 1",
+   "exit_code": 0,
+   "seconds": 0.026
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
+   "exit_code": 0,
+   "seconds": 0.028
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm density 448",
+   "exit_code": 0,
+   "seconds": 0.108
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm density",
+   "exit_code": 0,
+   "seconds": 0.026
+  },
+  {
+   "command": "adb -s emulator-5554 shell input tap 1038 434",
+   "exit_code": 0,
+   "seconds": 0.035
+  },
+  {
+   "command": "adb -s emulator-5554 shell input text hp48213",
+   "exit_code": 0,
+   "seconds": 0.76
+  },
+  {
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
+   "exit_code": 0,
+   "seconds": 0.069
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1038 1759 1038 851 400",
+   "exit_code": 0,
+   "seconds": 0.491
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1038 1759 1038 851 400",
+   "exit_code": 0,
+   "seconds": 0.485
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm density reset",
+   "exit_code": 0,
+   "seconds": 0.081
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm density",
+   "exit_code": 0,
+   "seconds": 0.028
+  },
+  {
+   "command": "adb -s emulator-5554 shell input tap 1038 387",
+   "exit_code": 0,
+   "seconds": 0.037
+  },
+  {
+   "command": "adb -s emulator-5554 shell input text hp48213",
+   "exit_code": 0,
+   "seconds": 1.055
+  },
+  {
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
+   "exit_code": 0,
+   "seconds": 0.035
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1038 1756 1038 804 400",
+   "exit_code": 0,
+   "seconds": 0.463
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1038 1756 1038 804 400",
+   "exit_code": 0,
+   "seconds": 0.49
+  },
+  {
+   "command": "adb -s emulator-5554 shell dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage 121 1",
+   "exit_code": 0,
+   "seconds": 0.141
+  },
+  {
+   "command": "adb -s emulator-5554 shell settings put global enable_freeform_support 1",
+   "exit_code": 0,
+   "seconds": 0.036
+  },
+  {
+   "command": "adb -s emulator-5554 shell am force-stop com.rnsubject",
+   "exit_code": 0,
+   "seconds": 0.045
+  },
+  {
+   "command": "adb -s emulator-5554 shell am start -W -n com.rnsubject/.MainActivity --windowingMode 5",
+   "exit_code": 0,
+   "seconds": 1.246
+  },
+  {
+   "command": "adb -s emulator-5554 shell input tap 1038 464",
+   "exit_code": 0,
+   "seconds": 0.043
+  },
+  {
+   "command": "adb -s emulator-5554 shell input text hp48213",
+   "exit_code": 0,
+   "seconds": 0.276
+  },
+  {
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
+   "exit_code": 0,
+   "seconds": 0.03
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1038 1710 1038 850 400",
+   "exit_code": 0,
+   "seconds": 0.557
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1038 1710 1038 850 400",
+   "exit_code": 0,
+   "seconds": 0.507
+  },
+  {
+   "command": "adb -s emulator-5554 shell am task resize 122 103 215 934 1721",
+   "exit_code": 0,
+   "seconds": 0.036
+  },
+  {
+   "command": "adb -s emulator-5554 shell am task resize 122 103 215 1972 1183",
+   "exit_code": 0,
+   "seconds": 0.035
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 1",
+   "exit_code": 0,
+   "seconds": 0.026
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
+   "exit_code": 0,
+   "seconds": 0.027
+  },
+  {
+   "command": "adb -s emulator-5554 shell am start -n com.android.settings/.Settings --windowingMode 5",
+   "exit_code": 0,
+   "seconds": 0.102
+  },
+  {
+   "command": "adb -s emulator-5554 shell am force-stop com.rnsubject",
+   "exit_code": 0,
+   "seconds": 0.094
+  },
+  {
+   "command": "adb -s emulator-5554 shell am force-stop com.android.settings",
+   "exit_code": 0,
+   "seconds": 0.145
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm density reset",
+   "exit_code": 0,
+   "seconds": 0.213
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
+   "exit_code": 0,
+   "seconds": 0.077
+  },
+  {
+   "command": "adb -s emulator-5554 emu unfold",
+   "exit_code": 0,
+   "seconds": 0.027
+  },
+  {
+   "command": "adb -s emulator-5554 shell svc power stayon false",
+   "exit_code": 0,
+   "seconds": 1.13
+  },
+  {
+   "command": "adb -s emulator-5554 shell settings delete global enable_freeform_support",
+   "exit_code": 0,
+   "seconds": 0.047
+  },
+  {
+   "command": "adb -s emulator-5554 shell settings put system user_rotation 0",
+   "exit_code": 0,
+   "seconds": 0.031
+  },
+  {
+   "command": "adb -s emulator-5554 shell settings put system accelerometer_rotation 0",
+   "exit_code": 0,
+   "seconds": 0.027
+  },
+  {
+   "command": "adb -s emulator-5554 shell rm -f /sdcard/hingeprobe_ui.xml",
+   "exit_code": 0,
+   "seconds": 0.033
+  }
+ ]
+}

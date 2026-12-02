@@ -1,0 +1,62 @@
+[
+ {
+  "dir": "A_flutter_default",
+  "subject": "A",
+  "what": "Default `flutter create` counter app (Flutter 3.47.6, release, targetSdk 36)",
+  "expected": "Resizes, no letterbox, no fail. No text field or list, so state continuity cannot be judged."
+ },
+ {
+  "dir": "B_flutter_runtime_portrait_lock",
+  "subject": "B",
+  "what": "A plus `SystemChrome.setPreferredOrientations([portraitUp])`",
+  "expected": "Runtime orientation lock found and reported as set in code, not in the manifest. On this Android 17 image the lock is honoured only on the outer display, so no fail is expected without `--strict`."
+ },
+ {
+  "dir": "B_compat_pre_api36_behaviour",
+  "subject": "B (compat)",
+  "what": "Same APK as B, run with `--compat-disable UNIVERSAL_RESIZABLE_BY_DEFAULT`",
+  "expected": "Letterbox and orientation-lock fail when the inner display is in landscape."
+ },
+ {
+  "dir": "C_flutter_state_kept",
+  "subject": "C",
+  "what": "Flutter TextField + ListView, state held in one State object",
+  "expected": "State continuity pass on every step, no fail."
+ },
+ {
+  "dir": "D_flutter_state_lost",
+  "subject": "D",
+  "what": "C with the page keyed on `MediaQuery.sizeOf` (state thrown away on every size change)",
+  "expected": "State continuity fail on every step that changes the window size, pass on steps that do not."
+ },
+ {
+  "dir": "E_react_native_default",
+  "subject": "E",
+  "what": "Default React Native 0.88.1 app (`@react-native-community/cli init`, release)",
+  "expected": "Open question from the notes: is the Activity recreated on a density change, since the template's configChanges lacks `density`?"
+ },
+ {
+  "dir": "E2_react_native_text_and_list",
+  "subject": "E2",
+  "what": "E with `App.tsx` replaced by a `TextInput` + `FlatList` held in React state (`testapps/react_native_variant/App.tsx`)",
+  "expected": "If the Activity is recreated on a density change, typed text and scroll position should be lost there and kept on rotate, fold and resize."
+ },
+ {
+  "dir": "F_headroom_example",
+  "subject": "F",
+  "what": "`headroom` example app, debug APK built 4 Oct 2026 for another project of the same author; not written for this tool",
+  "expected": "Unknown in advance."
+ },
+ {
+  "dir": "S_flutter_manifest_restrictions",
+  "subject": "S",
+  "what": "A with `screenOrientation=portrait`, `resizeableActivity=false`, `maxAspectRatio=1.8` in the manifest",
+  "expected": "Static cross-check lists all three restrictions. Dynamic effect on Android 17 unknown in advance."
+ },
+ {
+  "dir": "S_strict",
+  "subject": "S (strict)",
+  "what": "Same APK as S, run with `--strict`",
+  "expected": "The cover-display letterbox and the blocked rotation are counted as fails."
+ }
+]

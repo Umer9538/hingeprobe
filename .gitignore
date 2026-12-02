@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+hingeprobe-out/
+testapps/flutter_subjects/build/
+testapps/flutter_subjects/.dart_tool/
+testapps/flutter_subjects/.idea/
+testapps/flutter_subjects/android/.gradle/
+testapps/flutter_subjects/android/local.properties
+testapps/flutter_subjects/android/app/build/
+.DS_Store

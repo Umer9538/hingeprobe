@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hingeprobe"
+version = "0.1.0"
+description = "Black-box adaptive-readiness runner for Android apps: folds, rotates and resizes an emulator with adb and reports what the app did."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Umer", email = "muhammadumer9538@gmail.com" }]
+keywords = ["android", "foldable", "flutter", "react-native", "adb", "testing", "adaptive"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Software Development :: Testing",
+  "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.scripts]
+hingeprobe = "hingeprobe.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

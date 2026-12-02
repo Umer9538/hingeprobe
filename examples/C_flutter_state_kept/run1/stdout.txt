@@ -1,0 +1,10 @@
+hingeprobe 0.1.0: dev.hingeprobe.subject_app
+  T-Config_Orientation           pass          (letterbox pass, orientation lock pass)
+  T-Config_State                 pass          (state continuity pass, process pass)
+  T-Config_Combinations          pass          (letterbox pass, orientation lock pass, state continuity pass, process pass)
+  T-Multi-Window_Functionality   pass          (letterbox pass, orientation lock pass, state continuity pass, process pass)
+  X-Density_Change               pass          (letterbox pass, orientation lock pass, state continuity pass, process pass)
+  static cross-check               pass
+  total: 0 fail, 105 pass, 0 cannot-judge; steps 22 exercised, 0 blocked by app, 0 not exercised
+  note: the device slept or locked in steps 3, 10 and was woken before observing, so the app also went through stop/start there
+  This is evidence, not a verdict: Google has not published how it judges Tier 3.

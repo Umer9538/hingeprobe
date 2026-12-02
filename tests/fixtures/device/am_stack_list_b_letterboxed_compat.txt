@@ -1,0 +1,17 @@
+RootTask id=33 bounds=[0,0][2152,2076] displayId=0 userId=0
+ configuration={1.0 310mcc260mnc [en_US] ldltr sw852dp w883dp h852dp 390dpi lrg compactNeeded land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2152, 2076) mAppBounds=Rect(0, 0 - 2152, 2076) mMaxBounds=Rect(0, 0 - 2152, 2076) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_90} as.7 s.4154 fontWeightAdjustment=0}
+  taskId=33: dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity bounds=[0,0][2152,2076] userId=0 visible=true topActivity=ComponentInfo{dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}
+
+RootTask id=1 bounds=[0,0][2152,2076] displayId=0 userId=0
+ configuration={1.0 310mcc260mnc [en_US] ldltr sw852dp w883dp h852dp 390dpi lrg compactNeeded land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2152, 2076) mAppBounds=Rect(0, 0 - 2152, 2076) mMaxBounds=Rect(0, 0 - 2152, 2076) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_90} as.7 s.4154 fontWeightAdjustment=0}
+  taskId=3: com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity bounds=[0,0][2152,2076] userId=0 visible=false topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+
+RootTask id=12 bounds=[0,0][2152,2076] displayId=0 userId=0
+ configuration={1.0 310mcc260mnc [en_US] ldltr sw852dp w883dp h852dp 390dpi lrg compactNeeded land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2152, 2076) mAppBounds=Rect(0, 0 - 2152, 2076) mMaxBounds=Rect(0, 0 - 2152, 2076) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.7 s.4154 fontWeightAdjustment=0}
+  taskId=13: unknown bounds=[0,0][1024,2152] userId=0 visible=false
+  taskId=14: unknown bounds=[1048,0][2076,2152] userId=0 visible=false
+
+RootTask id=11 bounds=[0,0][2152,2076] displayId=0 userId=0
+ configuration={1.0 310mcc260mnc [en_US] ldltr sw852dp w883dp h852dp 390dpi lrg compactNeeded land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2152, 2076) mAppBounds=Rect(0, 0 - 2152, 2076) mMaxBounds=Rect(0, 0 - 2152, 2076) mDisplayRotation=ROTATION_90 mWindowingMode=multi-window mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.7 s.4154 fontWeightAdjustment=0}
+  taskId=0: unknown bounds=[0,0][2152,2076] userId=0 visible=false
+

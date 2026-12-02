@@ -1,0 +1,67 @@
+# hingeprobe evidence: extracts of what the device reported
+$ wm size / dumpsys window displays (display 0)
+cur=(2152, 2076) init=(2076, 2152) density=390 rotation=1 user_rotation=1 (USER_ROTATION_LOCKED)
+$ cmd device_state print-state
+2 (OPENED)
+$ pidof com.umer9538.headroom_example
+21359
+$ am stack list (task of the app)
+{'task_id': 94, 'label': 'com.umer9538.headroom_example/com.umer9538.headroom_example.MainActivity', 'bounds': (0, 0, 2152, 2076), 'visible': True}
+$ dumpsys window windows (main window of the app)
+{'title': 'com.umer9538.headroom_example/com.umer9538.headroom_example.MainActivity', 'type': 'BASE_APPLICATION', 'parent_frame': (0, 0, 2152, 2076), 'frame': (0, 0, 2152, 2076)}
+$ dumpsys activity activities (ActivityRecord of the app)
+    * Hist  #0: ActivityRecord{569765 u0 com.umer9538.headroom_example/.MainActivity t94}
+      packageName=com.umer9538.headroom_example processName=com.umer9538.headroom_example
+      launchedFromUid=2000 launchedFromPackage=com.android.shell launchedFromFeature=null userId=0
+      app=ProcessRecord{6f7c321 21359:com.umer9538.headroom_example/u0a228}
+      Intent { flg=0x10000000 xflg=0x5 cmp=com.umer9538.headroom_example/.MainActivity }
+      rootOfTask=true task=Task{472197a #94 type=standard I=com.umer9538.headroom_example/.MainActivity}
+      taskAffinity=null
+      mActivityComponent=com.umer9538.headroom_example/.MainActivity
+      baseDir=/data/app/~~9KpzouPvvuFotXnqQvTh4w==/com.umer9538.headroom_example-Nz7gINsH0uCrf2Jw_WOadA==/base.apk
+      dataDir=/data/user/0/com.umer9538.headroom_example
+      stateNotNeeded=false componentSpecified=true mActivityType=standard
+      compat={390dpi always-compat} theme=0x7f0c0000
+      mLastReportedConfigurations:
+        mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw852dp w883dp h852dp 390dpi lrg compactNeeded land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2152, 2076) mAppBounds=Rect(0, 0 - 2152, 2076) mMaxBounds=Rect(0, 0 - 2152, 2076) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.7 s.21532 fontWeightAdjustment=0}
+        mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw852dp w883dp h852dp 390dpi lrg compactNeeded land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2152, 2076) mAppBounds=Rect(0, 0 - 2152, 2076) mMaxBounds=Rect(0, 0 - 2152, 2076) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_90} as.7 s.3 fontWeightAdjustment=0}
+      mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 2152, 2076), taskFragmentBounds=Rect(0, 0 - 2152, 2076)}
+      CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw852dp w883dp h852dp 390dpi lrg compactNeeded land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2152, 2076) mAppBounds=Rect(0, 0 - 2152, 2076) mMaxBounds=Rect(0, 0 - 2152, 2076) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_90} as.7 s.3 fontWeightAdjustment=0}
+      RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+      taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ffe6e6e6
+        backgroundColor=ffffffff statusBarColor=ff000000 navigationBarColor=808080
+       backgroundColorFloating=ffffffff
+      launchFailed=false launchCount=1 lastLaunchTime=-53s949ms
+      mHaveState=false mIcicle=null
+      state=RESUMED finishing=false
+      keysPaused=false inHistory=true idle=true
+      occludesParent=true mNoDisplay=false immersive=false launchMode=1
+      mActivityType=standard
+      windows=[Window{495dc5c u0 com.umer9538.headroom_example/com.umer9538.headroom_example.MainActivity}, Window{e9a5a34 u0 Splash Screen com.umer9538.headroom_example}]
+      windowType=2
+      mOccludesParent=true
+      overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      requestedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=false reportedVisible=false
+      mNumInterestingWindows=1 mNumDrawnWindows=0 allDrawn=false)
+      startingData=SplashScreenStartingData{9805bf2 removeAfterTransaction= 0} firstWindowDrawn=false
+      startingWindow=Window{e9a5a34 u0 Splash Screen com.umer9538.headroom_example} startingSurface=com.android.server.wm.StartingSurfaceController$StartingSurface@6d71243 startingDisplayed=true startingMoved=false mVisibleSetFromTransferredStartingWindow=false
+      resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+      mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+      supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+      configChanges=0x40007fff
+      neverSandboxDisplayApis=false
+      alwaysSandboxDisplayApis=false
+      isTransparentPolicyRunning=false
+      areBoundsLetterboxed=false
+      isLetterboxRunning=false
+      mRecreateConfigMask=0
+      AppCompatCameraDisplayRotationPolicy:
+        isTreatmentEnabledForDisplay=true
+        mLastReportedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+       isTreatmentEnabledForActivity=false
+      AppCompatCameraSimReqOrientationPolicy:
+      CameraStateMonitor:
+        activeCameraConnections= mCameraAppInfoSet={ mCameraAppInfoSet={} }
+        mAvailableRotateAndCropModesForCamera={}
+

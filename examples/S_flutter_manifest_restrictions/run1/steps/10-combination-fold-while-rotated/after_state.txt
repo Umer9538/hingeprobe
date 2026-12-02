@@ -1,0 +1,85 @@
+# hingeprobe evidence: extracts of what the device reported
+$ wm size / dumpsys window displays (display 0)
+cur=(1080, 2424) init=(1080, 2424) density=390 rotation=0 user_rotation=0 (USER_ROTATION_LOCKED)
+$ cmd device_state print-state
+0 (CLOSED)
+$ pidof dev.hingeprobe.subject_app
+26569
+$ am stack list (task of the app)
+{'task_id': 97, 'label': 'dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity', 'bounds': (0, 0, 1080, 2424), 'visible': True}
+$ dumpsys window windows (main window of the app)
+{'title': 'dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity', 'type': 'BASE_APPLICATION', 'parent_frame': (0, 240, 1080, 2184), 'frame': (0, 240, 1080, 2184)}
+$ dumpsys activity activities (ActivityRecord of the app)
+    * Hist  #0: ActivityRecord{98754164 u0 dev.hingeprobe.subject_app/.MainActivity t97}
+      packageName=dev.hingeprobe.subject_app processName=dev.hingeprobe.subject_app
+      launchedFromUid=2000 launchedFromPackage=com.android.shell launchedFromFeature=null userId=0
+      app=ProcessRecord{5896de0 26569:dev.hingeprobe.subject_app/u0a229}
+      Intent { flg=0x10000000 xflg=0x5 cmp=dev.hingeprobe.subject_app/.MainActivity }
+      rootOfTask=true task=Task{3183f9d #97 type=standard I=dev.hingeprobe.subject_app/.MainActivity nonResizable}
+      taskAffinity=null
+      mActivityComponent=dev.hingeprobe.subject_app/.MainActivity
+      baseDir=/data/app/~~-H8AIZ8_1gTDuC2JlgqLIA==/dev.hingeprobe.subject_app-MPAyQpWKd0r2bOCPJSRqnA==/base.apk
+      dataDir=/data/user/0/dev.hingeprobe.subject_app
+      stateNotNeeded=false componentSpecified=true mActivityType=standard
+      compat={390dpi} theme=0x7f0c0000
+      mLastReportedConfigurations:
+        mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw443dp w443dp h798dp 390dpi nrml long compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 240 - 1080, 2184) mAppBounds=Rect(0, 240 - 1080, 2184) mMaxBounds=Rect(0, 240 - 1080, 2184) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.22904 fontWeightAdjustment=0}
+        mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw443dp w443dp h798dp 390dpi nrml long compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 240 - 1080, 2184) mAppBounds=Rect(0, 240 - 1080, 2184) mMaxBounds=Rect(0, 240 - 1080, 2184) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.15 fontWeightAdjustment=0}
+      mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1080, 2424), taskFragmentBounds=Rect(0, 0 - 1080, 2424)}
+      CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw443dp w443dp h798dp 390dpi nrml long compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 240 - 1080, 2184) mAppBounds=Rect(0, 240 - 1080, 2184) mMaxBounds=Rect(0, 240 - 1080, 2184) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.15 fontWeightAdjustment=0}
+      RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir sw443dp ?wdp ?hdp 390dpi ?lsize ?long ?round ?orien ?uimode ?night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=-1 mWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} ?fontWeightAdjustment}
+      ResolvedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp w443dp h798dp ?density nrml long ?round compactNeeded ?ldr ?wideColorGamut port ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 240 - 1080, 2184) mAppBounds=Rect(0, 240 - 1080, 2184) mMaxBounds=Rect(0, 240 - 1080, 2184) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined} s.15 ?fontWeightAdjustment}
+      bounds=Rect(0, 240 - 1080, 2184)
+      taskDescription: label="Flutter Demo" icon=null iconResource=dev.hingeprobe.subject_app/0 iconFilename=null primaryColor=ff68548e
+        backgroundColor=ffffffff statusBarColor=ff000000 navigationBarColor=808080
+       backgroundColorFloating=ffffffff
+      launchFailed=false launchCount=0 lastLaunchTime=-1m31s869ms
+      mHaveState=false mIcicle=null
+      state=RESUMED finishing=false
+      keysPaused=false inHistory=true idle=true
+      occludesParent=true mNoDisplay=false immersive=false launchMode=1
+      mActivityType=standard
+      windows=[Window{5aab207 u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}]
+      windowType=2
+      mOccludesParent=true
+      overrideOrientation=SCREEN_ORIENTATION_PORTRAIT
+      requestedOrientation=SCREEN_ORIENTATION_PORTRAIT
+      mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
+      mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true)
+      startingData=null firstWindowDrawn=true
+      nowVisible=true lastVisibleTime=-3s52ms
+      resizeMode=RESIZE_MODE_UNRESIZEABLE
+      mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+      maxAspectRatio=1.8
+      supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+      configChanges=0x40007fff
+      neverSandboxDisplayApis=false
+      alwaysSandboxDisplayApis=false
+      isTransparentPolicyRunning=false
+      areBoundsLetterboxed=true
+      isLetterboxRunning=true
+        letterboxReason=ASPECT_RATIO
+        isVerticalThinLetterboxed=false
+        isHorizontalThinLetterboxed=true
+        isHorizontalReachabilityEnabled=false
+        isVerticalReachabilityEnabled=true
+        letterboxHorizontalPositionMultiplier=0.5
+        letterboxVerticalPositionMultiplier=0.5
+        letterboxBackgroundColor=ff000000
+        letterboxBackgroundType=LETTERBOX_BACKGROUND_SOLID_COLOR
+        letterboxCornerRadius=115
+        letterboxPositionForHorizontalReachability=LETTERBOX_HORIZONTAL_REACHABILITY_POSITION_CENTER
+        letterboxPositionForVerticalReachability=LETTERBOX_VERTICAL_REACHABILITY_POSITION_CENTER
+        fixedOrientationLetterboxAspectRatio=1.333
+        defaultMinAspectRatioForUnresizableApps=0.0
+        isSplitScreenAspectRatioForUnresizableAppsEnabled=true
+        isDisplayAspectRatioEnabledForFixedOrientationLetterbox=false
+      shouldCreateAppCompatDisplayInsets=true
+      mRecreateConfigMask=0
+      AppCompatCameraDisplayRotationPolicy:
+        isTreatmentEnabledForDisplay=false
+      AppCompatCameraSimReqOrientationPolicy:
+      CameraStateMonitor:
+        activeCameraConnections= mCameraAppInfoSet={ mCameraAppInfoSet={} }
+        mAvailableRotateAndCropModesForCamera={}
+

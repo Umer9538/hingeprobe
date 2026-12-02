@@ -1,0 +1,14 @@
+hingeprobe 0.1.0: dev.hingeprobe.subject_app
+  T-Config_Orientation           fail          (letterbox fail, orientation lock fail); 1 step(s) not exercised
+  T-Config_State                 cannot-judge  (state continuity cannot-judge, process pass); 1 step(s) not exercised
+  T-Config_Combinations          fail          (letterbox fail, orientation lock fail, state continuity cannot-judge, process pass)
+  T-Multi-Window_Functionality   cannot-judge  (letterbox pass, orientation lock pass, state continuity cannot-judge, process pass)
+  X-Density_Change               cannot-judge  (letterbox pass, orientation lock pass, state continuity cannot-judge, process pass)
+  static cross-check               pass
+  total: 6 fail, 72 pass, 19 cannot-judge; steps 20 exercised, 1 blocked by app, 1 not exercised
+  note: ran with app-compat change UNIVERSAL_RESIZABLE_BY_DEFAULT disabled for this app; results describe that configuration
+  note: step 04-rotate-to-landscape-folded: the display did not rotate; the app requests SCREEN_ORIENTATION_PORTRAIT
+  note: orientation: app requests SCREEN_ORIENTATION_PORTRAIT set at runtime, not in the manifest; no visible effect in this state, the app fills its area (steps 0, 2, 3, 6, 7, 8, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21)
+  note: the device slept or locked in steps 3, 10 and was woken before observing, so the app also went through stop/start there
+  note: static: runtime orientation request SCREEN_ORIENTATION_PORTRAIT is not in the manifest (set in code); a manifest-only check would not see it
+  This is evidence, not a verdict: Google has not published how it judges Tier 3.

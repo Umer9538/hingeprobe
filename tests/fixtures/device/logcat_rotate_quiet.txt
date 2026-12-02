@@ -1,0 +1,780 @@
+--------- beginning of main
+12-02 04:39:01.637  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:wm user-rotation lock 0'
+--------- beginning of system
+12-02 04:39:01.647   645   665 I WindowManager: Display id=0 rotation changed to 0 from 1, lastOrientation=-1 userRotationMode=1 userRotation=0 lastSensorRotation=0
+12-02 04:39:01.648  7739  7756 V WindowManagerShell: Transition requested (#200): android.os.BinderProxy@17e4df1 TransitionRequestInfo { type = CHANGE, triggerTask = null, pipChange = null, remoteTransitionInfo = null, displayChanges = [DisplayChange { displayId = 0, startAbsBounds = null, endAbsBounds = null, endDisplayAreaInfo = null, startRotation = 1, endRotation = 0, physicalDisplayChanged = false, disconnectReparentDisplay = -1, endInsetsState = InsetsState: {mDisplayFrame=Rect(0, 0 - 2076, 2152), mDisplayCutout=DisplayCutout{insets=Rect(0, 136 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(1940, 0 - 2076, 136), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=2076 displayHeight=2152 physicalDisplayWidth=2076 physicalDisplayHeight=2152 density={2.4375} cutoutSpec={m 2027,80 a 39.5,39.5 0 0 0 -79,0 39.5,39.5 0 0 0 79,0 z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={ROTATION_0: top, ROTATION_90: top, ROTATION_180: bottom, ROTATION_270: bottom}}, mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=85, center=Point(85, 85)}, RoundedCorner{position=TopRight, radius=85, center=Point(1991, 85)}, RoundedCorner{position=BottomRight, radius=85, center=Point(1991, 2067)}, RoundedCorner{position=BottomLeft, radius=85, center=Point(85, 2067)}]}  mRoundedCornerFrame=Rect(0, 0 - 0, 0), mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1740, 0 - 1940, 136) rotation=0}, mDisplayShape=DisplayShape{type=2, displayWidth=2076, displayHeight=2152, physicalPixelDisplaySizeRatio=1.0, rotation=0, offsetX=0, offsetY=0, scale=1.0}, mSources= { InsetsSource: {f5830000 mType=statusBars mFrame=[0,0][2076,136] mAttachedInsets=null mVisible=true mFlags= mSideHint=TOP}, InsetsSource: {f5830005 mType=mandatorySystemGestures mFrame=[0,0][2076,165] mAttachedInsets=null mVisible=true mFlags= mSideHint=TOP}, InsetsSource: {f5830006 mType=tappableElement mFrame=[0,0][2076,136] mAttachedInsets=null mVisible=true mFlags= mSideHint=TOP}, InsetsSource: {fbd90001 mType=navigationBars mFrame=[0,2074][2076,2152] mAttachedInsets=null mVisible=true mFlags=SUPPRESS_SCRIM|ANIMATE_RESIZING mSideHint=BOTTOM}, InsetsSource: {fbd90004 mType=systemGestures mFrame=[0,0][73,2152] mAttachedInsets=null mVisible=true mFlags= mSideHint=LEFT}, InsetsSource: {fbd90005 mType=mandatorySystemGestures mFrame=[0,2074][2076,2152] mAttachedInsets=null mVisible=true mFlags= mSideHint=BOTTOM}, InsetsSource: {fbd90006 mType=tappableElement mFrame=[0,0][0,0] mAttachedInsets=null mVisible=true mFlags= mSideHint=NONE}, InsetsSource: {fbd90024 mType=systemGestures mFrame=[2003,0][2076,2152] mAttachedInsets=null mVisible=true mFlags= mSideHint=RIGHT}, InsetsSource: {27 mType=displayCutout mFrame=[0,0][2076,136] mAttachedInsets=null mVisible=true mFlags= mSideHint=TOP} } }], requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 200 }
+12-02 04:39:01.648  7739  7756 V ShellDesktopMode: DisconnectHandler: handleRequest: no reparent display; returning
+12-02 04:39:01.648  7739  7756 V ShellDesktopMode: DesktopTasksController: skipping handleRequest reason=triggerTask is null
+12-02 04:39:01.651   645   667 I DisplayTopology: Display with ID 0 updated, new logical width: 2076, new logicalHeight: 2152, new density: 390
+12-02 04:39:01.651   491   575 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb400725008021230) with descriptor: '(not cached)'
+--------- beginning of events
+12-02 04:39:01.651   645   667 I configuration_changed: 536872064
+12-02 04:39:01.651   645   695 D BrightnessThermalClamper: Thermal status observer already started
+12-02 04:39:01.651   645   667 I ActivityTaskManager: Config changes=20000480 {1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h883dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.2312 fontWeightAdjustment=0}
+12-02 04:39:01.655   645   667 I WindowManager: Override config changes=20000480 {1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h883dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.2312 fontWeightAdjustment=0} for displayId=0
+12-02 04:39:01.655   645   667 W TransitionChain: Combining dispOverCfg into #200(CHANGE|R|0x0) from updateRot
+12-02 04:39:01.830   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:01.830   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:01.830   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:01.830   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:01.845  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:dumpsys window displays'
+12-02 04:39:01.883   645   667 I Surface : Creating surface for consumer unnamed-645-31 with slotExpansion=1 for 64 slots
+12-02 04:39:01.883   645   667 I Surface : Creating surface for consumer ImageReader-2152x2076f1m1-645-23 with slotExpansion=1 for 64 slots
+12-02 04:39:01.883   645   667 W ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+12-02 04:39:01.883   645   745 I commit_sys_config_file: [settings-1-0,33]
+12-02 04:39:01.946   645   667 E ConsumerBase: [ImageReader-2152x2076f1m1-645-23] abandonLocked: ConsumerBase is abandoned!
+12-02 04:39:01.957   645   667 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:01.957   645   667 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:01.958   645   667 I sysui_multi_action: [757,1659,758,4,759,1,1660,0]
+12-02 04:39:01.959  7739  7756 V ShellDragAndDrop: Display changed: 0
+12-02 04:39:01.964  7739  7756 V ShellDesktopMode: DesktopDisplayEventHandler: displayAreaChanged in displayId=0
+12-02 04:39:01.968   645   667 I InputManager-JNI: Viewport [0] to add: local:4619827259835644672, isActive: true
+12-02 04:39:01.972   645   667 I InputManager-JNI: Viewport [1] to add: local:4619827551948147201, isActive: false
+12-02 04:39:01.978  6607  6607 I AppBase : AppBase.onConfigurationChanged():294 onConfigurationChanged() : NewConfig = {1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h883dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.2322 fontWeightAdjustment=0}
+12-02 04:39:01.980  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.onConfigurationChanged():1127 onConfigurationChanged() : NewConfig = {1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h883dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.2312 fontWeightAdjustment=0}
+12-02 04:39:01.980  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.onConfigurationChanged():1128 device real metrics: DisplayMetrics{density=2.4375, width=2076, height=2152, scaledDensity=2.4375, xdpi=390.0, ydpi=390.0}
+12-02 04:39:01.981  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.onConfigurationChanged():1136 Maybe update OEM display config because of configuration change
+12-02 04:39:01.981  6607  6607 I InputMethodEntryManager: InputMethodEntryManager.notifyCurrentInputMethodEntryOnContextChanged():560 notifyCurrentInputMethodEntryOnContextChanged()
+12-02 04:39:01.981  6607  6607 I InputMethodEntryManager: InputMethodEntryManager.notifyCurrentInputMethodEntryOnContextChanged():581 Notify current input method entry changed on context change
+12-02 04:39:01.981  6607  6607 I SystemSubtypesReportModule: SystemSubtypesReportModule$2.onCurrentInputMethodEntryChanged():153 entry: en-US, source: UNSPECIFIED
+12-02 04:39:01.983  6607  6607 I KeyboardContextProvider: KeyboardContextProvider$KeyboardContextCache.createKeyboardContext():173 createKeyboardContext(): en-US, lxt@92e7246(com.android.inputmethod.latin.LatinIME@c572809), {1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h883dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.539 fontWeightAdjustment=0}
+12-02 04:39:01.983  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.onCurrentInputMethodEntryChanged():2421 onCurrentInputMethodEntryChanged(): imeDefsChanged=false, entryLanguageVariantChanged=false, keyboardContextChanged=true
+12-02 04:39:01.985  6607  6607 I KeyboardContextProvider: KeyboardContextProvider.setBaseContextAndInvalidKeyboardContextCache():88 setBaseContextAndInvalidKeyboardContextCache(): com.android.inputmethod.latin.LatinIME@c572809
+12-02 04:39:01.985  6607  6607 I InputMethodEntryManager: InputMethodEntryManager.resetLanguages():2833 resetLanguages(): languages=null, conditionName=orientation
+12-02 04:39:01.985  6607  6607 I ImeDefCache: ImeDefCache.clearCacheForLanguages():430 clearCacheForLanguages: languagesToClear=null, conditionName=orientation
+12-02 04:39:01.985  6607  6607 I AdditionalImeDefCache: AdditionalImeDefCache.clearAdditionalImeDefsForCondition():421 clearAdditionalImeDefsForCondition() clear additional ImeDefs: []
+12-02 04:39:01.985  6607  6607 I InputMethodEntryManager: InputMethodEntryManager.resetLanguages():2844 Clear cache for languages: null, changed=false
+12-02 04:39:01.985  6607  6607 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():755 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-02 04:39:01.985  6607  6607 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():885 update loading task with resetImplicitlyEnabledEntries is false
+12-02 04:39:01.985  7739  7756 V ShellDesktopMode: DesktopDisplayEventHandler: reconnectOrCreateDefaultDesk displayId=0, keyguardLocked=false
+12-02 04:39:01.985  7739  7756 V ShellDesktopMode: DesktopDisplayEventHandler: handlePotentialReconnect: default display; aborting.
+12-02 04:39:01.985  6607  6607 I InputMethodEntryManager: InputMethodEntryManager$4.onSuccess():907 Success load entries: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}], resetImplicitlyEnabledEntries=false, initialized=true
+12-02 04:39:01.987  7739  7756 V ShellDesktopMode: DesktopDisplayEventHandler: createDefaultDesksIfNeeded displays=[0] userId=0
+12-02 04:39:01.988  7739  7756 D ShellSplitScreen: onTaskInfoChanged: taskId=14 taskAct=null stageId=SIDE displayId=0
+12-02 04:39:01.989  7739  7756 D ShellSplitScreen: onTaskInfoChanged: taskId=13 taskAct=null stageId=MAIN displayId=0
+12-02 04:39:01.989  7739  7756 V ShellDesktopMode: DesktopDisplayEventHandler: shouldCreateOrWarmUpDesk skipping displayId=0 reason: desktop ineligible
+12-02 04:39:02.000   645   757 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO
+12-02 04:39:02.000   645   757 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-02 04:39:02.000   645   757 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-02 04:39:02.000   645   757 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-02 04:39:02.000   645   757 I InputReader: Disabling virtio_input_multi_touch_7 (device 9) because the associated viewport is not active
+12-02 04:39:02.000   645   757 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-02 04:39:02.000   645   757 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-02 04:39:02.000   645   757 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-02 04:39:02.000   645   757 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-02 04:39:02.000   645   757 W InputReaderBase: Found 2 viewports with type INTERNAL, but expected 1 at most
+12-02 04:39:02.000   645   757 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-02 04:39:02.000   645   757 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-02 04:39:02.007  1376  1376 D PerDisplayTaskbarResource: onConfigurationChanged: {1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h883dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.2312 fontWeightAdjustment=0} displayId=0
+12-02 04:39:02.007  1376  1376 D PerDisplayTaskbarResource: onConfigurationChanged: | configDiff={} displayId=0
+12-02 04:39:02.007  1376  1376 D PerDisplayTaskbarResource: onConfigurationChanged: isTaskbarEnabled()=True displayId=0
+12-02 04:39:02.007  1376  1376 D PerDisplayTaskbarResource: onConfigurationChanged: call recreateTaskbars displayId=0
+12-02 04:39:02.007  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay displayId=0
+12-02 04:39:02.007  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: getting device profile displayId=0
+12-02 04:39:02.007  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: destroying taskbar displayId=0
+12-02 04:39:02.007  1376  1376 D PerDisplayTaskbarResource: destroyTaskbarForDisplay displayId=0
+12-02 04:39:02.008  1376  1376 D CueBarController: CuebarController destroy
+12-02 04:39:02.008  1376  1376 D TaskbarOverlayController: onDestroy: 	at com.android.launcher3.taskbar.PerDisplayTaskbarResource.destroyTaskbarForDisplay(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:407)
+12-02 04:39:02.008  1376  1376 D TaskbarOverlayController: 	at com.android.launcher3.taskbar.TaskbarManagerImpl.recreateTaskbarForDisplay(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:167)
+12-02 04:39:02.008  1376  1376 D TaskbarOverlayController: 	at com.android.launcher3.taskbar.TaskbarManagerImpl$$ExternalSyntheticLambda24.invoke(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:45)
+12-02 04:39:02.008  1376  1376 D TaskbarOverlayController: onDestroy: Was window already present? false
+12-02 04:39:02.008  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: isTaskbarEnabled=true [dp != null]=true mUserUnlocked=true dp.isTaskbarPresent=true isTaskbarEnabled=true displayExists=true displayId=0
+12-02 04:39:02.008  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: creating taskbar displayId=0
+12-02 04:39:02.019  7739  7739 I NoBackGesture: Config changed: newConfig={1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h883dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.2318 fontWeightAdjustment=0} lastReportedConfig={1.0 310mcc260mnc [en_US] ldltr sw852dp w883dp h852dp 390dpi lrg compactNeeded land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2152, 2076) mAppBounds=Rect(0, 0 - 2152, 2076) mMaxBounds=Rect(0, 0 - 2152, 2076) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.7 s.2255 fontWeightAdjustment=0}
+12-02 04:39:02.019  7739  7739 I NoBackGesture: NavbarController: newConfig={1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h883dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.2318 fontWeightAdjustment=0} mTaskbarDelegate initialized=true willApplyConfigToNavbars=false navBarCount=0
+12-02 04:39:02.025  7739  7739 D ShadeStateTraceLogger: New configuration change from Shade window. smallestScreenWidthDp: 852, densityDpi: 390
+12-02 04:39:02.028  7739  7756 D ShellSplitScreen: Updating status bar override leftRight=false currentSplit=1 splitVisible=false overridden=false
+12-02 04:39:02.028  7739  7756 D ShellSplitScreen: No change in status bar override state
+12-02 04:39:02.028  7739  7756 V ShellSplitScreen: Updating status bar for split, no change in state
+12-02 04:39:02.028  7739  7756 V ShellSplitScreen: Updating status bar for split, no change in state
+12-02 04:39:02.028  6607  6607 W NotificationCenter: NotificationCenter$NotificationQueue.notifyPendingNotificationsOnExecutor():877 Heavy notify work detected on UI thread: [ncr->msa, ncr->ilw, ncr->ncp] takes 43ms
+12-02 04:39:02.042  6607  6607 I InputMethodEntryManager: InputMethodEntryManager.changeCurrentInputMethodEntry():3056 Set current input method entry: source=UNSPECIFIED, entryChanged=false, enablePersist=true, ndc{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_android_software_xr_api_spatial=false_app_first_start_timestamp=1796166834081_cache_additional_ime_defs_for_condition_change=false_cache_ime_defs_for_condition_change=false_deprecate_long_press_space_for_ime_picker=false_device=foldable_device_size=default_enable_more_candidates_view_for_multilingual=false_enable_number_row=false_enable_number_row_in_password=true_enable_pk_simulator=false_enable_pk_simulator_setting=false_enable_preemptive_decode=true_enable_scrub_move=true_enable_secondary_digits=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_free_cursor=false_free_cursor_spacebar_popup=false_keyboard_font_size_setting=_keyboard_mode=split_language=en-US_layout_9key_split=false_orientation=portrait_physical_keyboard=nokeys_pk_simulator_vk_ready=false_pref_enable_flick_symbols=false_rtl_layout=false_show_comma_key=true_show_period_key=true_show_secondary_digits=true_show_suggestion_strip=true_show_suggestions=true_split_with_duplicate_keys=true_true=true_variant=qwerty_writing_helper_enable_by_word_revert=false, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-02 04:39:02.042   645   667 D DisplayManagerService: Sending topology graph to Input Manager: DisplayTopologyGraph{mPrimaryDisplayId=0}
+12-02 04:39:02.042   645   667 D DisplayManagerService:   DisplayNode{displayId=0, density=390, bounds=RectF(0.0, 0.0, 851.6923, 882.87177)}
+12-02 04:39:02.057  7739  7756 D Bubbles : BubblePositioner.update() insets=Insets{left=0, top=136, right=0, bottom=78} largeScreen=true smallTablet=true isBubbleBar=false bounds=Rect(0, 0 - 2076, 2152)
+12-02 04:39:02.060  1376  1376 W BubbleLog: Logger of type  class com.android.launcher3.util.BubbleProtoLog  already registered.
+12-02 04:39:02.063  6607  6607 I InputMethodEntryManager: InputMethodEntryManager.loadAdditionalImeDefsForCurrentEntry():3085 loadAdditionalImeDefsForCurrentEntry(): ndc{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_android_software_xr_api_spatial=false_app_first_start_timestamp=1796166834081_cache_additional_ime_defs_for_condition_change=false_cache_ime_defs_for_condition_change=false_deprecate_long_press_space_for_ime_picker=false_device=foldable_device_size=default_enable_more_candidates_view_for_multilingual=false_enable_number_row=false_enable_number_row_in_password=true_enable_pk_simulator=false_enable_pk_simulator_setting=false_enable_preemptive_decode=true_enable_scrub_move=true_enable_secondary_digits=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_free_cursor=false_free_cursor_spacebar_popup=false_keyboard_font_size_setting=_keyboard_mode=split_language=en-US_layout_9key_split=false_orientation=portrait_physical_keyboard=nokeys_pk_simulator_vk_ready=false_pref_enable_flick_symbols=false_rtl_layout=false_show_comma_key=true_show_period_key=true_show_secondary_digits=true_show_suggestion_strip=true_show_suggestions=true_split_with_duplicate_keys=true_true=true_variant=qwerty_writing_helper_enable_by_word_revert=false, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-02 04:39:02.063  6607  6607 I InputMethodEntryManager: InputMethodEntryManager$6.onSuccess():3106 Success load additional ImeDefs, entryChanged=false, additionalImeDefsChanged=false, [nxy{stringId=password, language=und-Latn-x-password, languageTag=und-Latn-x-password, processedConditions={writing_helper_enable_by_word_revert=false, variant=qwerty, true=true, language=en-US, enable_number_row=true, device=foldable, enable_number_row_in_password=true, enable_pk_simulator=false}, className=com.google.android.libraries.inputmethod.ime.password.PasswordIme, label=2132019337, keyEventInterpreter=null, inlineComposing=true, autoCapital=true, announceAutoSelectedCandidate=true, statusIcon=0, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=nxr{}, processors=nzr@3260601, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, keyboardGroupDef=nza@77406d3, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false}, nxy{stringId=number, language=und-Latn-x-number, languageTag=und-Latn-x-number, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132019274, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=0, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=nxr{}, processors=nzr@3260601, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, keyboardGroupDef=nza@cb326e7, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false}, nxy{stringId=number_password, language=und-Latn-x-number-password, languageTag=und-Latn-x-number-password, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132019275, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=0, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=nxr{}, processors=nzr@3260601, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, keyboardGroupDef=nza@bcc2294, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false}, nxy{stringId=phone_number, language=und-Latn-x-phone-number, languageTag=und-Latn-x-phone-number, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132019371, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=0, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=nxr{}, processors=nzr@3260601, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, keyboardGroupDef=nza@aec013d, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false}, nxy{stringId=date_time, language=und-Latn-x-date-time, languageTag=und-Latn-x-date-time, processedConditions={}, className=com.google.android.libraries.inputmethod.ime.DummyIme, label=2132017755, keyEventInterpreter=null, inlineComposing=true, autoCapital=false, announceAutoSelectedCandidate=false, statusIcon=0, indicatorIcon=0, indicatorLabel=null, displayAppCompletions=false, extraValues=nxr{}, processors=nzr@3260601, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=false, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, keyboardGroupDef=nza@10b4d32, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=false}]
+12-02 04:39:02.063  6607  6607 I InputMethodEntryManager: InputMethodEntryManager.onSuccessLoadingAdditionalImeDefs():3180 Additional ImeDefs have been loaded, maybe notify entry change: false
+12-02 04:39:02.064  6607  6607 I SystemSubtypesReportModule: SystemSubtypesReportModule$2.onCurrentInputMethodEntryChanged():153 entry: en-US, source: UNSPECIFIED
+12-02 04:39:02.064  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.onCurrentInputMethodEntryChanged():2421 onCurrentInputMethodEntryChanged(): imeDefsChanged=false, entryLanguageVariantChanged=false, keyboardContextChanged=false
+12-02 04:39:02.064  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.onCurrentInputMethodEntryChanged():2439 Skip the entry change as the input method entry is consider as not changed.
+12-02 04:39:02.064  6607  6607 W NotificationCenter: NotificationCenter$NotificationQueue.notifyPendingNotificationsOnExecutor():877 Heavy notify work detected on UI thread: [oxs->rcq] takes 79ms
+12-02 04:39:02.064  6607  6607 I DeviceModeModule: DeviceModeModule.calculateAndNotify():225 Device mode 'foldable' from display metrics 'DisplayMetrics{density=0.0, width=2152, height=2076, scaledDensity=0.0, xdpi=390.0, ydpi=390.0}' or smallestScreenWidthDp: 852
+12-02 04:39:02.064  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.onConfigurationChanged():1158 changedMask : 20000480
+12-02 04:39:02.064  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.clearInputMethodServiceData():1113 clearInputMethodServiceData for configurationChange
+12-02 04:39:02.064  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.discardAllKeyboardViewAndInputView():1349 discardAllKeyboardViewAndInputView()
+12-02 04:39:02.064  6607  6607 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():536 Destroy existing keyboard group manager in hul
+12-02 04:39:02.064  6607  6607 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():556 KeyboardGroupManager destroyed in hul.
+12-02 04:39:02.064  6607  6607 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():121 Create keyboard group manager listenable future in hul
+12-02 04:39:02.064  6607  6607 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():536 Destroy existing keyboard group manager in fhi
+12-02 04:39:02.064  6607  6607 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():556 KeyboardGroupManager destroyed in fhi.
+12-02 04:39:02.064  6607  6607 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():121 Create keyboard group manager listenable future in fhi
+12-02 04:39:02.064  6607  6607 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():536 Destroy existing keyboard group manager in hxm
+12-02 04:39:02.064  6607  6607 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():556 KeyboardGroupManager destroyed in hxm.
+12-02 04:39:02.064  6607  6607 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():121 Create keyboard group manager listenable future in hxm
+12-02 04:39:02.064  6607  6607 I WindowMetricsHelper: WindowMetricsHelper.predictAndNotify():121 Window metrics predicted by cache.
+12-02 04:39:02.065  6607  6607 I KeyboardModeManager: KeyboardModeManager.setKeyboardMode():1102 setKeyboardMode() newKeyboardMode=4, updatePreferences=false
+12-02 04:39:02.065  6607  6607 I GoogleInputMethodService: GoogleInputMethodService$8.onWindowMetricsChanged():824 windowMetrics: bounds() = Rect(0, 136 - 2076, 2152), insets() = Rect(0, 0 - 0, 137)
+12-02 04:39:02.065  6607  6607 W AndroidIME: LatinIMEBase.updateInputViewCoverNavigation():317 Null input view, cannot update padding!
+12-02 04:39:02.065  6607  6607 I DeviceModeModule: DeviceModeModule.calculateAndNotify():225 Device mode 'foldable' from display metrics 'DisplayMetrics{density=0.0, width=2076, height=2152, scaledDensity=0.0, xdpi=390.0, ydpi=390.0}' or smallestScreenWidthDp: 852
+12-02 04:39:02.065  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.initializeInputMethodServiceData():879 initializeInputMethodServiceData for ndc{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_android_software_xr_api_spatial=false_app_first_start_timestamp=1796166834081_cache_additional_ime_defs_for_condition_change=false_cache_ime_defs_for_condition_change=false_deprecate_long_press_space_for_ime_picker=false_device=foldable_device_size=default_enable_more_candidates_view_for_multilingual=false_enable_number_row=false_enable_number_row_in_password=true_enable_pk_simulator=false_enable_pk_simulator_setting=false_enable_preemptive_decode=true_enable_scrub_move=true_enable_secondary_digits=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_free_cursor=false_free_cursor_spacebar_popup=false_keyboard_font_size_setting=_keyboard_mode=split_language=en-US_layout_9key_split=false_orientation=portrait_physical_keyboard=nokeys_pk_simulator_vk_ready=false_pref_enable_flick_symbols=false_rtl_layout=false_show_comma_key=true_show_period_key=true_show_secondary_digits=true_show_suggestion_strip=true_show_suggestions=true_split_with_duplicate_keys=true_true=true_variant=qwerty_writing_helper_enable_by_word_revert=false, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-02 04:39:02.065  6607  6607 I Gm3ColorTokenStyleSheetProvider: Gm3ColorTokenStyleSheetProvider.isHigherContrastMode():326 Detected higher contrast mode: 72.432045
+12-02 04:39:02.066  6607  6650 W ModuleManager: ModuleManager.loadModule():634 Module pte is not available
+12-02 04:39:02.066  6607  6650 W LatinCommonMetricsProcessor: LatinCommonMetricsProcessor.processInputMethodEntryChanged():2558 The new entry is equal to the old entry
+12-02 04:39:02.078  6607  6607 I KeyboardThemeProvider: KeyboardThemeProvider.applyKeyboardTheme():27 Apply keyboard theme: theme,!gsf,!pgsans,!pgsf,!use_system_font,BORDER,DEVICE_MODE=foldable,DYNAMIC_DARK_BRIGHT_KEY,FLAVOR_DPI=XXHDPI,IS_LIGHT,KEYBOARD_MODE=4,KEYBOARD_WIDTH_CATEGORY=SPLIT_FOLDABLE_MEDIUM,KEY_BORDER_SHAPE=1,LIGHT_THEME=true,PHYSICAL_DIAGONAL=7.4199796,POPUP,SCREEN_SHORTEST_WIDTH=852,SCREEN_SHORTEST_WIDTH_NO_SCALE=852,SPLIT_FOLDABLE_KEYBOARD_WIDTH_MEDIUM,SW400DP,SW600DP,SW768DP,XXHDPI,bright_key_on_dynamic_color_dark_theme=true,enable_popup_on_keypress=true,keyboard_redesign_google_sans=true,non_linear_scale,noshadow,overlay_builtin_dynamic_color_light_base.binarypb:gm3-light-fffaf8fe-ff4e5e8b-a3a054459862584d7a76f2e39a2d4cf6,silkpopup
+12-02 04:39:02.079  6607  6607 I KeyboardInterfacePrivate: IKeyboard.createKeyboard():67 Keyboard created from HiltKeyboardFactory: com.google.android.apps.inputmethod.latin.keyboard.LatinPrimeKeyboard
+12-02 04:39:02.080  6607  6607 I AndroidIME: InputBundleManager.loadActiveInputBundleId():531 loadActiveInputBundleId: en-US, ime_english_united_states
+12-02 04:39:02.105  6607  8832 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():86 parseKeyboardGroupDef() 2132213994 -> 0_resource_name_obfuscated : WaitTime = 40 ms : RunTime = 1 ms
+12-02 04:39:02.105  6607  8833 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():86 parseKeyboardGroupDef() 2132213997 -> 0_resource_name_obfuscated : WaitTime = 41 ms : RunTime = 0 ms
+12-02 04:39:02.106  6607  8833 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():86 parseKeyboardGroupDef() 2132213998 -> 0_resource_name_obfuscated : WaitTime = 41 ms : RunTime = 0 ms
+12-02 04:39:02.108  6607  6654 I SP      : Registering emoticon_content_description.2022081613, url: https://www.gstatic.com/android/keyboard/emoticon_content_desc/202208161305/superpacks_manifest.json, constraints: W:*:*:*, flags: bg, requested: 2022081613, current: 2022081613
+12-02 04:39:02.109  1198  1231 I service_manager_slow: [10,ethernet]
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: No service published for: ethernet
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:176)
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$169.createService(SystemServiceRegistry.java:2654)
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:2784)
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:2297)
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2450)
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:991)
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1849)
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2830)
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2804)
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:558)
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1372)
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:2050)
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$mcNAAl1SQ4MyJPyDg8TJ2x2h0Rk(LoadedApk.java:0)
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at android.os.Handler.handleCallback(Handler.java:1095)
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at android.os.Handler.dispatchMessage(Handler.java:125)
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at android.os.Looper.loopOnce(Looper.java:296)
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at android.os.Looper.loop(Looper.java:397)
+12-02 04:39:02.109  1198  1231 E SystemServiceRegistry: 	at android.os.HandlerThread.run(HandlerThread.java:139)
+12-02 04:39:02.140  1376  1376 W SystemServiceRegistry: No service published for: personal_context
+12-02 04:39:02.140  1376  1376 W AmbientCueRepository: spoonBarOptedIn not found, default to enabled
+12-02 04:39:02.141  1376  1376 D LauncherAmbientCueVM: onUnfilteredActionsChange: []
+12-02 04:39:02.142   645  2297 I am_wtf  : [0,1198,com.android.networkstack.process,680115789,SystemServiceRegistry,No service published for: ethernet]
+12-02 04:39:02.143  1376  1376 D StatsLog: LAUNCHER_TRANSIENT_TASKBAR_HIDE
+12-02 04:39:02.144 15306 15306 D VRI[MainActivity]: WindowInsets changed: 2076x2152 
+12-02 04:39:02.146  6607  6654 I SP      : Syncing emoticon_content_description (2022081613) with slices: [7a635888cb828dfa2fc744b7b9b50f04], metadata: false
+12-02 04:39:02.147  1376  1376 D AmbientCueRepository: connectToAce: connecting TO ACE and registering
+12-02 04:39:02.148  7739  7756 D ShellWindowDecoration: MultiDisplayTaskMover: onTopologyChanged: displayIds=[0]
+12-02 04:39:02.149  1376  1376 D AllAppsStore: setApps: apps.length=22
+12-02 04:39:02.149  1376  1376 D AllAppsStore: notifyUpdate: notifying listeners
+12-02 04:39:02.149  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Settings sectionName: S
+12-02 04:39:02.150  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Photos sectionName: P
+12-02 04:39:02.150  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Battery sectionName: B
+12-02 04:39:02.150  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Chrome sectionName: C
+12-02 04:39:02.150  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Gmail sectionName: G
+12-02 04:39:02.150  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Drive sectionName: D
+12-02 04:39:02.151  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Clock sectionName: C
+12-02 04:39:02.151  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Contacts sectionName: C
+12-02 04:39:02.156   645  2027 W InputChannel-JNI: Channel already disposed.
+12-02 04:39:02.156  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Calendar sectionName: C
+12-02 04:39:02.157  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Maps sectionName: M
+12-02 04:39:02.157  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1434 onStartInput(EditorInfo{EditorInfo{packageName=dev.hingeprobe.subject_app, inputType=8001, inputTypeString=Normal[AutoCorrect], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=2000006, privateImeOptions=null, actionName=DONE, actionLabel=null, initialSelStart=7, initialSelEnd=7, initialCapsMode=0, label=null, fieldId=1, fieldName=null, extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], hintText=null, hintLocales=[]}}, true)
+12-02 04:39:02.157  6607  6607 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-02 04:39:02.157  6607  6607 W AndroidIME: LatinIMEBase.updateInputViewCoverNavigation():317 Null input view, cannot update padding!
+12-02 04:39:02.163  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: YouTube Music sectionName: Y
+12-02 04:39:02.163  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: YouTube sectionName: Y
+12-02 04:39:02.163  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Google sectionName: G
+12-02 04:39:02.164  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Android System Intelligence sectionName: A
+12-02 04:39:02.164  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Digital Wellbeing sectionName: D
+12-02 04:39:02.164  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Conversations sectionName: C
+12-02 04:39:02.165  1376  1376 V TaskbarRecentAppsController: reloadRecentTasksIfNeeded: load recents tasks
+12-02 04:39:02.165  1376  1376 D RecentTasksList: getTasks - mResultsUi still valid: 72
+12-02 04:39:02.167 15306 15306 I surfaceview_layout: [SV[35537049 MainActivity],4,2076,2152,-2,layout,1,0,1]
+12-02 04:39:02.167 15306 15306 I surfaceview_callback: [SV[35537049 MainActivity],surfaceChanged -- format=4 w=2076 h=2152]
+12-02 04:39:02.175  1376  1376 D TaskbarManager: createTaskbarUIControllerForRecentsViewContainer displayId=0 mPrimaryDisplayId=0
+12-02 04:39:02.176  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: adding rootView displayId=0
+12-02 04:39:02.176  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: adding root layout displayId=0
+12-02 04:39:02.179  6607  6607 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 1, locked = false
+12-02 04:39:02.179  6607  6607 W NotificationCenter: NotificationCenter$NotificationQueue.notifyPendingNotificationsOnExecutor():877 Heavy notify work detected on UI thread: [nhm->kxt, nhm->kxt, nhm->kxt, nhm->nge, nhm->eoz, nhm->kxt, nhm->kxt, nhm->kxt, nhm->kxt, nhm->mrv, nhm->kxt, nhm->ngn, nhm->gtb, nhm->mgr, nhm->kxt, nhm->gqd, nhm->kxt, nhm->hst, nhm->kxt, nhm->kxt, nhm->pnx, nhm->lak, nhm->kxt, nhm->kxt, nhm->oyt, nhm->ilb] takes 22ms
+12-02 04:39:02.180  6607  6607 W PrimesLoggerHolder: FrameMetricServiceImpl.start():170 measurement already started: MeasurementKey{rawStringEventName=null, noPiiEventName=OnConfigurationChanged, isActivity=false}
+12-02 04:39:02.181   645  2027 W PackageConfigPersister: App-specific configuration not found for packageName: dev.hingeprobe.subject_app and userId: 0
+12-02 04:39:02.182  1376  1376 D PerDisplayTaskbarResource: onDisplayInfoChanged: Rotation changed displayId=0
+12-02 04:39:02.183  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay displayId=0
+12-02 04:39:02.183  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: getting device profile displayId=0
+12-02 04:39:02.184  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: destroying taskbar displayId=0
+12-02 04:39:02.184  1376  1376 D PerDisplayTaskbarResource: destroyTaskbarForDisplay displayId=0
+12-02 04:39:02.187  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:cmd device_state print-state'
+12-02 04:39:02.210  1376  1376 D CueBarController: CuebarController destroy
+12-02 04:39:02.243  1376  1376 D TaskbarOverlayController: onDestroy: 	at com.android.launcher3.taskbar.PerDisplayTaskbarResource.destroyTaskbarForDisplay(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:407)
+12-02 04:39:02.243  1376  1376 D TaskbarOverlayController: 	at com.android.launcher3.taskbar.TaskbarManagerImpl.recreateTaskbarForDisplay(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:167)
+12-02 04:39:02.243  1376  1376 D TaskbarOverlayController: 	at com.android.launcher3.taskbar.TaskbarManagerImpl$$ExternalSyntheticLambda29.accept(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:76)
+12-02 04:39:02.243  1376  1376 D TaskbarOverlayController: onDestroy: Was window already present? false
+12-02 04:39:02.243 15306 15306 I surfaceview_callback: [SV[35537049 MainActivity],surfaceRedrawNeeded]
+12-02 04:39:02.246  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: isTaskbarEnabled=true [dp != null]=true mUserUnlocked=true dp.isTaskbarPresent=true isTaskbarEnabled=true displayExists=true displayId=0
+12-02 04:39:02.246  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: creating taskbar displayId=0
+12-02 04:39:02.273  1376  1376 W BubbleLog: Logger of type  class com.android.launcher3.util.BubbleProtoLog  already registered.
+12-02 04:39:02.292  1376  1376 W SystemServiceRegistry: No service published for: personal_context
+12-02 04:39:02.292  1376  1376 W AmbientCueRepository: spoonBarOptedIn not found, default to enabled
+12-02 04:39:02.292  1376  1376 D LauncherAmbientCueVM: onUnfilteredActionsChange: []
+12-02 04:39:02.293  1376  1376 D StatsLog: LAUNCHER_TRANSIENT_TASKBAR_HIDE
+12-02 04:39:02.295   645   745 I commit_sys_config_file: [settings-1-0,36]
+12-02 04:39:02.324  1376  1376 D AmbientCueRepository: connectToAce: connecting TO ACE and registering
+12-02 04:39:02.332  1376  1376 D AllAppsStore: setApps: apps.length=22
+12-02 04:39:02.332  1376  1376 D AllAppsStore: notifyUpdate: notifying listeners
+12-02 04:39:02.336  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Settings sectionName: S
+12-02 04:39:02.342  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:dumpsys activity activities'
+12-02 04:39:02.343  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Photos sectionName: P
+12-02 04:39:02.343  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Battery sectionName: B
+12-02 04:39:02.344  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Chrome sectionName: C
+12-02 04:39:02.344  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Gmail sectionName: G
+12-02 04:39:02.345  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Drive sectionName: D
+12-02 04:39:02.345  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Clock sectionName: C
+12-02 04:39:02.345  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Contacts sectionName: C
+12-02 04:39:02.345  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Calendar sectionName: C
+12-02 04:39:02.345  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Maps sectionName: M
+12-02 04:39:02.345  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: YouTube Music sectionName: Y
+12-02 04:39:02.346  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: YouTube sectionName: Y
+12-02 04:39:02.346  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Google sectionName: G
+12-02 04:39:02.346  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Android System Intelligence sectionName: A
+12-02 04:39:02.347  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Digital Wellbeing sectionName: D
+12-02 04:39:02.347  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Conversations sectionName: C
+12-02 04:39:02.348  1376  1376 V TaskbarRecentAppsController: reloadRecentTasksIfNeeded: load recents tasks
+12-02 04:39:02.348  1376  1376 D RecentTasksList: getTasks - mResultsUi still valid: 72
+12-02 04:39:02.348  1376  1376 D TaskbarManager: createTaskbarUIControllerForRecentsViewContainer displayId=0 mPrimaryDisplayId=0
+12-02 04:39:02.349  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: adding rootView displayId=0
+12-02 04:39:02.349  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: adding root layout displayId=0
+12-02 04:39:02.352  1376  1376 D BubbleBarView: BubbleBar RTL properties changed, new layoutDirection=0 previous layoutDirection=-1
+12-02 04:39:02.381   645  1121 W InputChannel-JNI: Channel already disposed.
+12-02 04:39:02.382 15306 15306 I viewroot_draw_event: [VRI[MainActivity]de64f5e,reportDrawFinished seqId=3]
+12-02 04:39:02.389   645  1121 I WindowManager: finishDrawing of orientation change: Window{15907e1 u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity} 421ms
+12-02 04:39:02.438   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.471  7739  7798 V WindowManagerShell: onTransitionReady(transaction=2770253919694)
+12-02 04:39:02.473   645   664 V WindowManager: Sent Transition (#200) createdAt=12-02 04:39:01.647 via request=TransitionRequestInfo { type = CHANGE, triggerTask = null, pipChange = null, remoteTransitionInfo = null, displayChanges = [DisplayChange { displayId = 0, startAbsBounds = null, endAbsBounds = null, endDisplayAreaInfo = null, startRotation = 1, endRotation = 0, physicalDisplayChanged = false, disconnectReparentDisplay = -1, endInsetsState = InsetsState: {mDisplayFrame=Rect(0, 0 - 2076, 2152), mDisplayCutout=DisplayCutout{insets=Rect(0, 136 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(1940, 0 - 2076, 136), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=2076 displayHeight=2152 physicalDisplayWidth=2076 physicalDisplayHeight=2152 density={2.4375} cutoutSpec={m 2027,80 a 39.5,39.5 0 0 0 -79,0 39.5,39.5 0 0 0 79,0 z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={ROTATION_0: top, ROTATION_90: top, ROTATION_180: bottom, ROTATION_270: bottom}}, mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=85, center=Point(85, 85)}, RoundedCorner{position=TopRight, radius=85, center=Point(1991, 85)}, RoundedCorner{position=BottomRight, radius=85, center=Point(1991, 2067)}, RoundedCorner{position=BottomLeft, radius=85, center=Point(85, 2067)}]}  mRoundedCornerFrame=Rect(0, 0 - 0, 0), mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1740, 0 - 1940, 136) rotation=0}, mDisplayShape=DisplayShape{type=2, displayWidth=2076, displayHeight=2152, physicalPixelDisplaySizeRatio=1.0, rotation=0, offsetX=0, offsetY=0, scale=1.0}, mSources= { InsetsSource: {f5830000 mType=statusBars mFrame=[0,0][2076,136] mAttachedInsets=null mVisible=true mFlags= mSideHint=TOP}, InsetsSource: {f5830005 mType=mandatorySystemGestures mFrame=[0,0][2076,165] mAttachedInsets=null mVisible=true mFlags= mSideHint=TOP}, InsetsSource: {f5830006 mType=tappableElement mFrame=[0,0][2076,136] mAttachedInsets=null mVisible=true mFlags= mSideHint=TOP}, InsetsSource: {fbd90001 mType=navigationBars mFrame=[0,2074][2076,2152] mAttachedInsets=null mVisible=true mFlags=SUPPRESS_SCRIM|ANIMATE_RESIZING mSideHint=BOTTOM}, InsetsSource: {fbd90004 mType=systemGestures mFrame=[0,0][73,2152] mAttachedInsets=null mVisible=true mFlags= mSideHint=LEFT}, InsetsSource: {fbd90005 mType=mandatorySystemGestures mFrame=[0,2074][2076,2152] mAttachedInsets=null mVisible=true mFlags= mSideHint=BOTTOM}, InsetsSource: {fbd90006 mType=tappableElement mFrame=[0,0][0,0] mAttachedInsets=null mVisible=true mFlags= mSideHint=NONE}, InsetsSource: {fbd90024 mType=systemGestures mFrame=[2003,0][2076,2152] mAttachedInsets=null mVisible=true mFlags= mSideHint=RIGHT}, InsetsSource: {27 mType=displayCutout mFrame=[0,0][2076,136] mAttachedInsets=null mVisible=true mFlags= mSideHint=TOP} } }], requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 200 }
+12-02 04:39:02.473   645   664 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+12-02 04:39:02.473   645   664 V WindowManager:     info={id=200 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-02 04:39:02.473   645   664 V WindowManager:         {WCT{RemoteToken{edb2a65 Task{4512d15 #21 type=standard I=dev.hingeprobe.subject_app/.MainActivity}}} m=CHANGE f=NONE p=WCT{RemoteToken{55e24a5 DefaultTaskDisplayArea@150089515}} leash=Surface(name=Task=21#731)/@0x24151cf sb=Rect(0, 0 - 2152, 2076) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 r=1->0:0 taskParent=-1 winMode=1 userId=0},
+12-02 04:39:02.473   645   664 V WindowManager:         {WCT{RemoteToken{55e24a5 DefaultTaskDisplayArea@150089515}} m=CHANGE f=FLAG_IS_TASK_DISPLAY_AREA p=WCT{RemoteToken{4223971 AppZoomOut:2:14@84119823}} leash=Surface(name=DefaultTaskDisplayArea#218)/@0xd50a7a3 sb=Rect(0, 0 - 2152, 2076) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 r=1->0:-1},
+12-02 04:39:02.473   645   664 V WindowManager:         {WCT{RemoteToken{4223971 AppZoomOut:2:14@84119823}} m=CHANGE f=NONE p=WCT{RemoteToken{95c0b18 WindowedMagnification:0:31@31621435}} leash=Surface(name=AppZoomOut:2:14#209)/@0x5237522 sb=Rect(0, 0 - 2152, 2076) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 r=1->0:-1},
+12-02 04:39:02.473   645   664 V WindowManager:         {WCT{RemoteToken{95c0b18 WindowedMagnification:0:31@31621435}} m=CHANGE f=NONE p=WCT{RemoteToken{b9997da Display{#0 state=ON size=2076x2152 ROTATION_0}}} leash=Surface(name=WindowedMagnification:0:31#219)/@0x78b60cc sb=Rect(0, 0 - 2152, 2076) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 r=1->0:-1},
+12-02 04:39:02.473   645   664 V WindowManager:         {WCT{RemoteToken{b9997da Display{#0 state=ON size=2076x2152 ROTATION_0}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31#219)/@0x78b60cc sb=Rect(0, 0 - 2152, 2076) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 r=1->0:-1}
+12-02 04:39:02.473   645   664 V WindowManager:     ]}
+12-02 04:39:02.475  7739  7756 V WindowManagerShell: onTransitionReady (#200) android.os.BinderProxy@17e4df1: {id=200 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-02 04:39:02.475  7739  7756 V WindowManagerShell:         {m=CHANGE f=NONE p=WCT{android.os.BinderProxy@2c5e67d} leash=Surface(name=Task=21#731)/@0xff5b3a0 sb=Rect(0, 0 - 2152, 2076) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 r=1->0:0 taskParent=-1 winMode=1 userId=0},
+12-02 04:39:02.475  7739  7756 V WindowManagerShell:         {m=CHANGE f=FLAG_IS_TASK_DISPLAY_AREA p=WCT{android.os.BinderProxy@7627e28} leash=Surface(name=DefaultTaskDisplayArea#218)/@0x6186b59 sb=Rect(0, 0 - 2152, 2076) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 r=1->0:-1},
+12-02 04:39:02.475  7739  7756 V WindowManagerShell:         {m=CHANGE f=NONE p=WCT{android.os.BinderProxy@dd4ba27} leash=Surface(name=AppZoomOut:2:14#209)/@0x8f1031e sb=Rect(0, 0 - 2152, 2076) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 r=1->0:-1},
+12-02 04:39:02.475  7739  7756 V WindowManagerShell:         {m=CHANGE f=NONE p=WCT{android.os.BinderProxy@fc38191} leash=Surface(name=WindowedMagnification:0:31#219)/@0x4c5a7ff sb=Rect(0, 0 - 2152, 2076) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 r=1->0:-1},
+12-02 04:39:02.475  7739  7756 V WindowManagerShell:         {m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31#219)/@0xf9269cc sb=Rect(0, 0 - 2152, 2076) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 r=1->0:-1 snapshot=Surface(name=RotationLayer#778)/@0xd5b6415}
+12-02 04:39:02.475  7739  7756 V WindowManagerShell:     ]}
+12-02 04:39:02.476  7739  7756 V WindowManagerShell: Playing animation for (#200) android.os.BinderProxy@17e4df1@0
+12-02 04:39:02.476  7739  7756 D ShellSplitScreen: startAnimation: transition=200 isSplitActive=false
+12-02 04:39:02.476  7739  7756 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-02 04:39:02.476  7739  7756 V ShellDesktopMode: DesktopMixedTransitionHandler: No pending desktop transition
+12-02 04:39:02.476  7739  7756 V WindowManagerShell: start default transition animation, info = {id=200 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=CHANGE f=NONE p=WCT{android.os.BinderProxy@2c5e67d} leash=Surface(name=Task=21#731)/@0xff5b3a0 sb=Rect(0, 0 - 2152, 2076) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 r=1->0:0 taskParent=-1 winMode=1 userId=0},{m=CHANGE f=FLAG_IS_TASK_DISPLAY_AREA p=WCT{android.os.BinderProxy@7627e28} leash=Surface(name=DefaultTaskDisplayArea#218)/@0x6186b59 sb=Rect(0, 0 - 2152, 2076) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 r=1->0:-1},{m=CHANGE f=NONE p=WCT{android.os.BinderProxy@dd4ba27} leash=Surface(name=AppZoomOut:2:14#209)/@0x8f1031e sb=Rect(0, 0 - 2152, 2076) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 r=1->0:-1},{m=CHANGE f=NONE p=WCT{android.os.BinderProxy@fc38191} leash=Surface(name=WindowedMagnification:0:31#219)/@0x4c5a7ff sb=Rect(0, 0 - 2152, 2076) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 r=1->0:-1},{m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31#219)/@0xf9269cc sb=Rect(0, 0 - 2152, 2076) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 r=1->0:-1 snapshot=Surface(name=RotationLayer#778)/@0xd5b6415}]}
+12-02 04:39:02.476  7739  7756 V WindowManagerShell: Display is changing, resolve the animation hint.
+12-02 04:39:02.476  7739  7756 V WindowManagerShell:   task 21 isn't requesting seamless, so not seamless.
+12-02 04:39:02.478  7739  7756 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@b560194
+12-02 04:39:02.479   645  1357 I sysui_latency: [6,831]
+12-02 04:39:02.521  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:am stack list'
+12-02 04:39:02.566   451   451 I RanchuHwc: logCompositionFallbackIfChanged: layer 339 CompositionType fallback from 3 to 1
+12-02 04:39:02.572   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.572   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.572   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.588  1376  1376 I viewroot_draw_event: [VRI[Taskbar]6bc304d,reportDrawFinished seqId=77]
+12-02 04:39:02.601   645  1357 I WindowManager: finishDrawing of orientation change: Window{efa8d94 u0 Taskbar} 634ms
+12-02 04:39:02.608  1376  1376 D LauncherAmbientCueVM: Debounced empty action: updating state
+12-02 04:39:02.610   451   451 I RanchuHwc: logCompositionFallbackIfChanged: layer 343 CompositionType fallback from 3 to 1
+12-02 04:39:02.610  6607  6654 I SP      : Sync for emoticon_content_description succeeded in 465 ms: no changes
+12-02 04:39:02.611   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.611   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.611   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.611   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.611   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.611  6607  6654 I SP      : GC for 'emoticon_content_description' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-02 04:39:02.699   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.699   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.699   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.749  7739  7739 I viewroot_draw_event: [VRI[StatusBar]9297fe7,reportDrawFinished seqId=79]
+12-02 04:39:02.767   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.767   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.767   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.767   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.771  7739  7739 I SceneTransitionLayoutState: snapTo(scene=SceneKey(debugName=QuickQuickSettingsScene), overlays=[])
+12-02 04:39:02.771  7739  7739 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+12-02 04:39:02.776  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:dumpsys window windows'
+12-02 04:39:02.805   645  1357 I WindowManager: finishDrawing of orientation change: Window{fe739c8 u0 StatusBar} 838ms
+12-02 04:39:02.819   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.819   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.820  7739  7756 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#200) android.os.BinderProxy@17e4df1@0
+12-02 04:39:02.821   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.821   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.821   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.821   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:02.845  7739  7756 V WindowManagerShell: Track 0 became idle
+12-02 04:39:02.845  7739  7756 V WindowManagerShell: All active transition animations finished
+12-02 04:39:02.847   645   664 V WindowManager: Finish Transition (#200): created at 12-02 04:39:01.647 collect-started=0.111ms request-sent=0.131ms started=2.948ms ready=312.539ms sent=821.548ms commit=29.558ms finished=1196.303ms
+12-02 04:39:02.932  7739  7799 I Choreographer: Skipped 54 frames!  The application may be doing too much work on its main thread.
+12-02 04:39:02.943  7739 12512 I HWUI    : Davey! duration=711ms; Flags=0, FrameTimelineVsyncId=142208, IntendedVsync=1535756286279, Vsync=1536322952923, InputEventId=0, HandleInputStart=1536337529607, AnimationStart=1536337531107, PerformTraversalsStart=1536368284857, DrawStart=1536368386315, FrameDeadline=1536339619589, FrameStartTime=1536337454065, FrameInterval=16666666, WorkloadTarget=16666666, AnimationTime=1536322952923, SyncQueued=1536368405607, SyncStart=1536385816940, IssueDrawCommandsStart=1536385846440, SwapBuffers=1536390773357, FrameCompleted=1536485517982, DequeueBufferDuration=46552167, QueueBufferDuration=108000, GpuCompleted=1536455547982, SwapBuffersCompleted=1536485517982, DisplayPresentTime=0, CommandSubmissionCompleted=1536390773357, 
+12-02 04:39:02.944   645  1357 D WindowManager: setClientSurface Surface(name=VRI-ScreenDecorOverlay#789)/@0x4e1619f for 6da5006 ScreenDecorOverlay
+12-02 04:39:02.952  7739  7739 D SsCardRecyclerViewAdapter: Updating Smartspace targets to targets for Lockscreen
+12-02 04:39:02.953  7739  7739 D SsCardRecyclerViewAdapter: Updating Smartspace targets to targets for Lockscreen
+12-02 04:39:02.954  7739  7739 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+12-02 04:39:02.954  7739  7739 E DateSmartspaceView: No tap action can be set up
+12-02 04:39:02.960  7739  7739 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@9626cc3
+12-02 04:39:02.960  7739  7739 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@9626cc3
+12-02 04:39:02.960  7739  7739 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+12-02 04:39:02.960  7739  7739 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+12-02 04:39:02.964  7739  7739 E DateSmartspaceView: No tap action can be set up
+12-02 04:39:02.965  7739  7739 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@9626cc3
+12-02 04:39:02.965  7739  7739 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+12-02 04:39:02.965  7739  7739 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+12-02 04:39:02.973  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:39:02.976  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:39:02.976  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:39:02.976  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:39:02.977  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:39:02.982  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:39:02.982  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:39:02.982  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:39:02.982  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:39:02.982  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:39:02.982  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:39:02.984  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:39:02.984  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:39:02.984  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:39:02.984  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:39:02.984  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:39:02.984  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:39:02.984  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:39:02.984  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:39:02.984  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:39:02.984  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 04:39:02.985  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 04:39:02.985  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 04:39:02.985  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 04:39:03.004  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:39:03.004  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:39:03.004  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:39:03.004  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:39:03.005  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:39:03.006  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:39:03.006  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:39:03.006  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:39:03.006  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:39:03.006  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:39:03.006  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 04:39:03.006  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 04:39:03.015  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:39:03.015  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:39:03.015  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:39:03.015  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:39:03.017  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:39:03.017  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:39:03.017  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:39:03.017  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:39:03.017  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:39:03.020  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:39:03.021  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 04:39:03.021  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 04:39:03.040   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:03.040   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:03.343  7739  7799 I Surface : Creating surface for consumer unnamed-7739-46 with slotExpansion=1 for 64 slots
+12-02 04:39:03.344   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:03.344   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:03.344  7739  7799 I Surface : Creating surface for consumer VRI[ScreenDecorOverlay]#42(BLAST Consumer)42 with slotExpansion=1 for 64 slots
+12-02 04:39:03.344  7739  7799 I viewroot_draw_event: [VRI[ScreenDecorOverlay]7eff0dd,applyTransactionOnDraw applyImmediately]
+12-02 04:39:03.369  1376  2168 D SharedPreferencesImpl: Time required to fsync /data/user/0/com.google.android.apps.nexuslauncher/shared_prefs/com.android.launcher3.device.prefs.xml: [<1: 0, <2: 0, <4: 1, <8: 3, <16: 4, <32: 2, <64: 7, <128: 5, <256: 0, <512: 1, <1024: 0, <2048: 0, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+12-02 04:39:03.384  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:pidof dev.hingeprobe.subject_app'
+12-02 04:39:03.421  1243  1372 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-02 04:39:03.421  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-02 04:39:03.421  1243  1372 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-02 04:39:03.421  1243  1372 V SatelliteController: satelliteConfigParser is not ready
+12-02 04:39:03.421  1243  1372 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-02 04:39:03.423  1243  1372 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-02 04:39:03.424  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-02 04:39:03.424  1243  1372 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-02 04:39:03.424  1243  1372 V SatelliteController: satelliteConfigParser is not ready
+12-02 04:39:03.424  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-02 04:39:03.424  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-02 04:39:03.424  1243  1372 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-02 04:39:03.424  1243  1372 V SatelliteController: satelliteConfigParser is not ready
+12-02 04:39:03.424  1243  1372 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-02 04:39:03.424  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-02 04:39:03.424  1243  1372 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-02 04:39:03.424  1243  1372 V SatelliteController: satelliteConfigParser is not ready
+12-02 04:39:03.424  1243  1372 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-02 04:39:03.424  1243  1372 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-02 04:39:03.424  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-02 04:39:03.424  1243  1372 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-02 04:39:03.424  1243  1372 V SatelliteController: satelliteConfigParser is not ready
+12-02 04:39:03.424  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-02 04:39:03.424  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-02 04:39:03.424  1243  1372 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-02 04:39:03.424  1243  1372 V SatelliteController: satelliteConfigParser is not ready
+12-02 04:39:03.424  1243  1372 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-02 04:39:03.450   645  1015 I AdbWifiNetworkMonitor: Wi-Fi network available
+12-02 04:39:03.450   645  1015 I AdbWifiNetworkMonitor: Received the same Wi-Fi SSID. Ignoring.
+12-02 04:39:03.462   645   985 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-02 04:39:03.464  6750  9365 I NearbyMediums: Wifi changed new SSID: "AndroidWifi"
+12-02 04:39:03.464  6750  9365 I NearbyMediums: WifiLanConnectivityInfo is not changed, skip notify.
+12-02 04:39:03.464   645   991 D ConnectivityService: NetReassign [no changes] [c 0] [a 3] [i 0]
+12-02 04:39:03.465  6750  7013 I NullBinder: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl, calling uid: 1000, calling pid: 0
+12-02 04:39:03.466  6750  7013 W libbinder.Binder: Large reply transaction of 1056768 bytes, interface descriptor , function: UNKNOWN_FUNCTION_NAME, code: 1, flags: 17
+12-02 04:39:03.514  7739  7799 I viewroot_draw_event: [VRI[ScreenDecorOverlay]7eff0dd,reportDrawFinished seqId=2]
+12-02 04:39:03.515   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:03.516   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:03.516   645  2027 D WindowManager: setClientSurface Surface(name=VRI-ScreenDecorOverlayBottom#790)/@0xf02f552 for 9cc3d90 ScreenDecorOverlayBottom
+12-02 04:39:03.517  7739  7799 I Surface : Creating surface for consumer unnamed-7739-47 with slotExpansion=1 for 64 slots
+12-02 04:39:03.519  7739  7799 I Surface : Creating surface for consumer VRI[ScreenDecorOverlayBottom]#43(BLAST Consumer)43 with slotExpansion=1 for 64 slots
+12-02 04:39:03.519  7739  7799 I viewroot_draw_event: [VRI[ScreenDecorOverlayBottom]78dbaa,applyTransactionOnDraw applyImmediately]
+12-02 04:39:03.524  7739  7799 I viewroot_draw_event: [VRI[ScreenDecorOverlayBottom]78dbaa,reportDrawFinished seqId=2]
+12-02 04:39:03.574  7739  7798 I HWUI    : Davey! duration=1499ms; Flags=1, FrameTimelineVsyncId=142110, IntendedVsync=1535589619619, Vsync=1536489619583, InputEventId=0, HandleInputStart=1536501740857, AnimationStart=1536501741940, PerformTraversalsStart=1536501742273, DrawStart=1536972487232, FrameDeadline=1535606286285, FrameStartTime=1536498618815, FrameInterval=16666665, WorkloadTarget=16666666, AnimationTime=1536489619583, SyncQueued=1536972585399, SyncStart=1536973577315, IssueDrawCommandsStart=1536973596149, SwapBuffers=1536973691565, FrameCompleted=1537090387899, DequeueBufferDuration=1500, QueueBufferDuration=102042, GpuCompleted=1537090387899, SwapBuffersCompleted=1537079844899, DisplayPresentTime=0, CommandSubmissionCompleted=1536973691565, 
+12-02 04:39:03.575  7739  7798 I HWUI    : Davey! duration=1539ms; Flags=1, FrameTimelineVsyncId=142110, IntendedVsync=1535589619619, Vsync=1536489619583, InputEventId=0, HandleInputStart=1536501740857, AnimationStart=1536501741940, PerformTraversalsStart=1536501742273, DrawStart=1537087633232, FrameDeadline=1535606286285, FrameStartTime=1536498618815, FrameInterval=16666665, WorkloadTarget=16666666, AnimationTime=1536489619583, SyncQueued=1537087669815, SyncStart=1537088549607, IssueDrawCommandsStart=1537088636982, SwapBuffers=1537088756607, FrameCompleted=1537129629315, DequeueBufferDuration=1417, QueueBufferDuration=790042, GpuCompleted=1537129629315, SwapBuffersCompleted=1537090294982, DisplayPresentTime=0, CommandSubmissionCompleted=1537088756607, 
+12-02 04:39:03.619   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:03.620   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:03.652   645   667 I AsyncRotation: Async rotation timeout: unfinished windows {WindowToken{503529f type=2024 android.os.BinderProxy@a86343e}=Operation{a=1 pending=false}, WindowToken{cb5a543 type=2024 android.os.BinderProxy@6415af2}=Operation{a=1 pending=false}}
+12-02 04:39:03.738   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:03.739   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:03.743  7739  7799 I viewroot_draw_event: [VRI[ScreenDecorOverlayBottom]78dbaa,reportDrawFinished seqId=3]
+12-02 04:39:03.909   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:03.909   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:03.961  6750  9365 I NearbySharing: Network state changed: NetworkState(isRestricted=false, isOnline=true, isCongested=false, isMetered=false, isWifiConnected=true)
+12-02 04:39:04.033   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:04.034   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:04.125   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:04.126   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:04.183  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:dumpsys window displays'
+12-02 04:39:04.249   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:04.249   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:04.301  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:cmd device_state print-state'
+12-02 04:39:04.368   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:04.368   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:04.411  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:dumpsys activity activities'
+12-02 04:39:04.460   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:04.460   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:04.529  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:am stack list'
+12-02 04:39:04.598  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:dumpsys window windows'
+12-02 04:39:04.606   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:04.606   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:04.704  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:pidof dev.hingeprobe.subject_app'
+12-02 04:39:04.707   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:04.707   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:04.762  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:dumpsys power'
+12-02 04:39:04.807   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:04.807   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:05.196   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:05.196   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:05.696   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:05.696   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:06.195   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:06.195   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:06.308  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:dumpsys window displays'
+12-02 04:39:06.338  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:cmd device_state print-state'
+12-02 04:39:06.364  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:dumpsys activity activities'
+12-02 04:39:06.393  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:am stack list'
+12-02 04:39:06.423  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:dumpsys window windows'
+12-02 04:39:06.458  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:pidof dev.hingeprobe.subject_app'
+12-02 04:39:06.473   645   985 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-02 04:39:06.489  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:dumpsys window displays'
+12-02 04:39:06.526  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:cmd device_state print-state'
+12-02 04:39:06.560  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:dumpsys activity activities'
+12-02 04:39:06.598  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:am stack list'
+12-02 04:39:06.648  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:dumpsys window windows'
+12-02 04:39:06.695  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:pidof dev.hingeprobe.subject_app'
+12-02 04:39:06.697   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:06.697   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:06.754  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:uiautomator dump /sdcard/hingeprobe_ui.xml'
+12-02 04:39:06.808 15919 15919 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-02 04:39:06.811 15919 15919 I AndroidRuntime: Using default boot image
+12-02 04:39:06.811 15919 15919 I AndroidRuntime: Leaving lock profiling enabled
+12-02 04:39:06.812 15919 15919 I app_process: Core platform API enforcement enabled from the hiddenapi_platform_enforcement flag and the device API level
+12-02 04:39:06.812 15919 15919 I app_process: Using generational CollectorTypeCMC GC.
+12-02 04:39:06.851 15919 15919 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-02 04:39:06.857 15919 15919 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-02 04:39:06.857 15919 15919 D app_process: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/10/icu") succeeded. 
+12-02 04:39:06.857 15919 15919 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt78l.dat
+12-02 04:39:06.858 15919 15919 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-02 04:39:06.858 15919 15919 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-02 04:39:06.859 15919 15919 I app_process: Priority-to-niceness mapping: 19, 16, 13, 10, 0, -2, -4, -5, -6, -8
+12-02 04:39:06.859 15919 15919 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*736588042]#PCL[/system/framework/android.test.mock.jar*4008448454]} | PCL[])
+12-02 04:39:06.860 15919 15919 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*805256125]{PCL[/system/framework/android.test.base.jar*736588042]#PCL[/system/framework/android.test.mock.jar*4008448454]}#PCL[/system/framework/android.test.base.jar*736588042]} | PCL[/system/framework/android.test.runner.jar*805256125])
+12-02 04:39:06.872 15919 15919 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-02 04:39:06.873 15919 15919 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-02 04:39:06.875 15919 15919 I AconfigPackage: android.media.swcodec.flags is mapped to com.android.media.swcodec
+12-02 04:39:06.875 15919 15919 I AconfigPackage: com.android.permission.flags is mapped to com.android.permission
+12-02 04:39:06.876 15919 15919 I AconfigPackage: com.android.permissioncontroller.flags is mapped to com.android.permission
+12-02 04:39:06.876 15919 15919 I AconfigPackage: com.google.android.widevine.flags is mapped to com.google.android.widevine
+12-02 04:39:06.876 15919 15919 I AconfigPackage: com.android.icu is mapped to com.android.i18n
+12-02 04:39:06.876 15919 15919 I AconfigPackage: com.android.appsearch.flags is mapped to com.android.appsearch
+12-02 04:39:06.876 15919 15919 I AconfigPackage: com.android.uprobestats.flags is mapped to com.android.uprobestats
+12-02 04:39:06.876 15919 15919 I AconfigPackage: android.uprobestats.mainline.flags is mapped to com.android.uprobestats
+12-02 04:39:06.876 15919 15919 I AconfigPackage: com.android.crashrecovery.flags is mapped to com.android.crashrecovery
+12-02 04:39:06.876 15919 15919 I AconfigPackage: android.provider.flags is mapped to com.android.configinfrastructure
+12-02 04:39:06.876 15919 15919 I AconfigPackage: com.android.server.deviceconfig is mapped to com.android.configinfrastructure
+12-02 04:39:06.876 15919 15919 I AconfigPackage: com.android.art.flags is mapped to com.android.art
+12-02 04:39:06.876 15919 15919 I AconfigPackage: com.android.art.rw.flags is mapped to com.android.art
+12-02 04:39:06.876 15919 15919 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-02 04:39:06.876 15919 15919 I AconfigPackage: android.telecom.flags is mapped to com.android.telephonycore
+12-02 04:39:06.876 15919 15919 I AconfigPackage: com.android.internal.telecom.flags is mapped to com.android.telephonycore
+12-02 04:39:06.876 15919 15919 I AconfigPackage: com.android.telephony.flags is mapped to com.android.telephonycore
+12-02 04:39:06.876 15919 15919 I AconfigPackage: com.android.media.extractor.flags is mapped to com.android.media
+12-02 04:39:06.876 15919 15919 I AconfigPackage: com.android.media.metrics.flags is mapped to com.android.media
+12-02 04:39:06.876 15919 15919 I AconfigPackage: com.android.media.mainline.flags is mapped to com.android.media
+12-02 04:39:06.876 15919 15919 I AconfigPackage: com.android.wifi.flags is mapped to com.android.wifi
+12-02 04:39:06.876 15919 15919 I AconfigPackage: com.android.org.conscrypt.flags is mapped to com.android.conscrypt
+12-02 04:39:06.876 15919 15919 I AconfigPackage: com.android.org.conscrypt.net.flags is mapped to com.android.conscrypt
+12-02 04:39:06.876 15919 15919 I AconfigPackage: com.android.healthfitness.flags is mapped to com.android.healthfitness
+12-02 04:39:06.876 15919 15919 I AconfigPackage: com.android.ipsec.flags is mapped to com.android.ipsec
+12-02 04:39:06.877 15919 15919 I AconfigPackage: com.android.nfc.module.flags is mapped to com.android.nfcservices
+12-02 04:39:06.877 15919 15919 I AconfigPackage: com.android.nfc.module.nonexported.flags is mapped to com.android.nfcservices
+12-02 04:39:06.877 15919 15919 I AconfigPackage: com.android.adservices.ondevicepersonalization.flags is mapped to com.android.ondevicepersonalization
+12-02 04:39:06.877 15919 15919 I AconfigPackage: com.android.adbd.flags is mapped to com.android.adbd
+12-02 04:39:06.877 15919 15919 I AconfigPackage: com.android.bluetooth.beta.flags is mapped to com.android.bt
+12-02 04:39:06.877 15919 15919 I AconfigPackage: com.android.bluetooth.flags is mapped to com.android.bt
+12-02 04:39:06.877 15919 15919 I AconfigPackage: com.android.devicelock.flags is mapped to com.android.devicelock
+12-02 04:39:06.877 15919 15919 I AconfigPackage: android.os.profiling is mapped to com.android.profiling
+12-02 04:39:06.877 15919 15919 I AconfigPackage: android.os.profiling.anomaly.flags is mapped to com.android.profiling
+12-02 04:39:06.877 15919 15919 I AconfigPackage: com.android.os.statsd.flags is mapped to com.android.os.statsd
+12-02 04:39:06.877 15919 15919 I AconfigPackage: com.android.webapp.flags is mapped to com.android.webapp
+12-02 04:39:06.877 15919 15919 I AconfigPackage: com.android.rkpd.flags is mapped to com.android.rkpd
+12-02 04:39:06.877 15919 15919 I AconfigPackage: com.android.cellbroadcastreceiver.flags is mapped to com.android.cellbroadcast
+12-02 04:39:06.877 15919 15919 I AconfigPackage: com.android.adservices.flags is mapped to com.android.adservices
+12-02 04:39:06.877 15919 15919 I AconfigPackage: com.android.sdksandbox.flags is mapped to com.android.adservices
+12-02 04:39:06.877 15919 15919 I AconfigPackage: android.app.sdksandbox.flags is mapped to com.android.adservices
+12-02 04:39:06.877 15919 15919 I AconfigPackage: com.android.uwb.flags is mapped to com.android.uwb
+12-02 04:39:06.877 15919 15919 I AconfigPackage: com.android.ranging.flags is mapped to com.android.uwb
+12-02 04:39:06.877 15919 15919 I AconfigPackage: com.android.npumanager is mapped to com.android.npumanager
+12-02 04:39:06.878 15919 15919 I AconfigPackage: android.graphics.pdf.flags is mapped to com.android.mediaprovider
+12-02 04:39:06.878 15919 15919 I AconfigPackage: com.android.providers.media.flags is mapped to com.android.mediaprovider
+12-02 04:39:06.878 15919 15919 I AconfigPackage: android.graphics.pdf.flags.readonly is mapped to com.android.mediaprovider
+12-02 04:39:06.878 15919 15919 I AconfigPackage: com.android.tethering.mainline.beta is mapped to com.android.tethering
+12-02 04:39:06.878 15919 15919 I AconfigPackage: android.net.http is mapped to com.android.tethering
+12-02 04:39:06.878 15919 15919 I AconfigPackage: com.android.tethering.readonly.flags is mapped to com.android.tethering
+12-02 04:39:06.878 15919 15919 I AconfigPackage: android.net.vcn is mapped to com.android.tethering
+12-02 04:39:06.878 15919 15919 I AconfigPackage: com.android.net.flags is mapped to com.android.tethering
+12-02 04:39:06.878 15919 15919 I AconfigPackage: com.android.tethering.flags is mapped to com.android.tethering
+12-02 04:39:06.878 15919 15919 I AconfigPackage: com.android.tethering.beta.test is mapped to com.android.tethering
+12-02 04:39:06.878 15919 15919 I AconfigPackage: com.android.nearby.flags is mapped to com.android.tethering
+12-02 04:39:06.878 15919 15919 I AconfigPackage: com.android.net.thread.flags is mapped to com.android.tethering
+12-02 04:39:06.878 15919 15919 I AconfigPackage: com.android.net.ct.flags is mapped to com.android.tethering
+12-02 04:39:06.878 15919 15919 I AconfigPackage: com.android.system.virtualmachine.flags is mapped to com.android.virt
+12-02 04:39:06.878 15919 15919 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-02 04:39:06.879 15919 15919 D UiAutomationConnection: Created on user UserHandle{0}
+12-02 04:39:06.879 15919 15919 I UiAutomation: Initialized for user 0 on display 0
+12-02 04:39:06.879 15919 15919 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-02 04:39:06.880   645  2027 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-02 04:39:06.880   645  2027 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-02 04:39:06.880   645  2027 I service_manager_stats: [100,3,500680]
+12-02 04:39:06.880   645  2027 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-02 04:39:06.880   645  2027 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-02 04:39:06.880   645  2027 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-02 04:39:06.880   645  2027 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-02 04:39:06.880   645  2027 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-02 04:39:06.880   645  2027 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-02 04:39:06.880   645  2027 V AccessibilityUserState: updateShortcutTargets: type:accessibility_top_row_key_targets, current:{}, new:{}
+12-02 04:39:06.880   645  2027 V AccessibilityUserState: updateShortcutTargets: type:accessibility_quick_access_targets, current:{}, new:{}
+12-02 04:39:06.880   645  2027 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-02 04:39:06.881  3002  3879 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-02 04:39:06.881   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.881   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.881   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.881  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:39:06.881  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:39:06.881  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:39:06.881  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:39:06.882  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:39:06.882   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.882   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.882  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 04:39:06.882   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.882   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.882   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.882   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.882  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:39:06.882  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:39:06.882  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:39:06.882  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:39:06.882  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:39:06.882  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:39:06.882  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:39:06.882  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:39:06.882  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:39:06.882  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:39:06.883  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface ambientcue with targets# 0 (types=[])
+12-02 04:39:06.883  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 04:39:06.883  7739  7772 I AmbientCueRepository: Receiving SmartSpace targets # 0
+12-02 04:39:06.883   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.883   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.884   645  2027 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-02 04:39:06.884   645  2027 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-02 04:39:06.884   645  2027 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-02 04:39:06.884   645  2027 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-02 04:39:06.884   645  2027 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-02 04:39:06.884   645  2027 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-02 04:39:06.884   645  2027 V AccessibilityUserState: updateShortcutTargets: type:accessibility_top_row_key_targets, current:{}, new:{}
+12-02 04:39:06.884   645  2027 V AccessibilityUserState: updateShortcutTargets: type:accessibility_quick_access_targets, current:{}, new:{}
+12-02 04:39:06.884   645  2027 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-02 04:39:06.884   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.885   645  1189 W WindowManager: Cannot find window which accessibility connection is added to
+12-02 04:39:06.885  3002  3879 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-02 04:39:06.885  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:39:06.885  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:39:06.885  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:39:06.885  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:39:06.885  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:39:06.885  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:39:06.885  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:39:06.885  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:39:06.885  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:39:06.885  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:39:06.885  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:39:06.885  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:39:06.885  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:39:06.885  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:39:06.885  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:39:06.885  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 04:39:06.886  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface ambientcue with targets# 0 (types=[])
+12-02 04:39:06.886   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.886   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.886   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.886   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.886   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.886   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.886  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 04:39:06.886   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.886   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.886   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.887   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.887   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.887   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.887   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.887   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.887   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.887   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.887   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.887   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:06.887   645   645 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-02 04:39:06.888  7739  7772 I AmbientCueRepository: Receiving SmartSpace targets # 0
+12-02 04:39:06.891   645  2027 D AccessibilityManagerService: .getAccessibilityShortcutTargets {shortcutType=32, userId=0}
+12-02 04:39:06.892   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:06.892   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:07.015   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:07.015   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:07.101   645   745 I commit_sys_config_file: [settings-2-0,18]
+12-02 04:39:07.127   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:07.127   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:07.225   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:07.225   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:07.441   645   672 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:07.441   645   672 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:07.711   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:07.711   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:07.952 15919 15919 W AccessibilityNodeInfoDumper: Fetch time: 3ms
+12-02 04:39:07.953   645  1357 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-02 04:39:07.954   645  1357 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-02 04:39:07.954   645  1357 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-02 04:39:07.954   645  1357 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-02 04:39:07.954   645  1357 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-02 04:39:07.954   645  1357 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-02 04:39:07.954   645  1357 V AccessibilityUserState: updateShortcutTargets: type:accessibility_top_row_key_targets, current:{}, new:{}
+12-02 04:39:07.954   645  1357 V AccessibilityUserState: updateShortcutTargets: type:accessibility_quick_access_targets, current:{}, new:{}
+12-02 04:39:07.954  3002  3879 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-02 04:39:07.954   645  1357 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-02 04:39:07.954   645  1357 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-02 04:39:07.954   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:07.954   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:07.954   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:07.954   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:07.954   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:07.955   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:07.955   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:07.955   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:07.955   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:07.955   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:07.955   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:07.955  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:39:07.955   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:07.955  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:39:07.955  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:39:07.955  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:39:07.955  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:39:07.955   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:07.955   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:07.955   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:07.955   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:07.955   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:07.955   645   645 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:07.955   645   645 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-02 04:39:07.955  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:39:07.955  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:39:07.955  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:39:07.955  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:39:07.955  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:39:07.955  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:39:07.955  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:39:07.955  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:39:07.955  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:39:07.955  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:39:07.955  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 04:39:07.955  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface ambientcue with targets# 0 (types=[])
+12-02 04:39:07.955  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 04:39:07.956  7739  7772 I AmbientCueRepository: Receiving SmartSpace targets # 0
+12-02 04:39:07.958 15919 15919 D AndroidRuntime: Shutting down VM
+12-02 04:39:07.958 15919 15928 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-02 04:39:07.958 15919 15934 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-02 04:39:07.959 15919 15930 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-02 04:39:07.959 15919 15932 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-02 04:39:07.959   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:07.959   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:08.050   645  2297 W WindowManager: Cannot find window which accessibility connection is added to
+12-02 04:39:08.123   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:08.123   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:08.166   645   745 I commit_sys_config_file: [settings-2-0,10]
+12-02 04:39:08.194   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:08.194   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:08.288   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:08.288   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:08.494   645   672 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:39:08.694   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:08.694   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:08.890  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:cat /sdcard/hingeprobe_ui.xml'
+12-02 04:39:08.916  1846  1846 I adbd    : adbd service requested 'exec:screencap -d 4619827259835644672'
+12-02 04:39:08.955 15937 15937 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-02 04:39:08.956 15937 15937 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-02 04:39:08.956 15937 15937 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-02 04:39:08.958   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:08.958   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:08.958   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:08.958   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:08.989 15937 15939 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-02 04:39:09.042   645   989 E Nl80211Native: getChannelsMhzForBand: Wiphy index not recorded for band 8
+12-02 04:39:09.042   645   989 E Nl80211Native: getChannelsMhzForBand: Wiphy index not recorded for band 16
+12-02 04:39:09.042   645   989 D Nl80211Native: Ignoring unsupported scan type 2
+12-02 04:39:09.042   645   989 I Nl80211Proxy: Sending Nl80211 message: GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{56}, nlmsg_type{29()}, nlmsg_flags{5(NLM_F_REQUEST|NLM_F_ACK)}, nlmsg_seq{60}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{33}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{-32723}, nla_value{04000000}, }, StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{10000000}, }, StructNlAttr{ nla_len{12}, nla_type{-32724}, nla_value{080000008F090000}, }, StructNlAttr{ nla_len{8}, nla_type{158}, nla_value{00000000}, }]} }
+12-02 04:39:09.043   645   989 I Nl80211Proxy: Received NLMSG_ERROR with error 0 for message GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{56}, nlmsg_type{29()}, nlmsg_flags{5(NLM_F_REQUEST|NLM_F_ACK)}, nlmsg_seq{60}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{33}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{-32723}, nla_value{04000000}, }, StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{10000000}, }, StructNlAttr{ nla_len{12}, nla_type{-32724}, nla_value{080000008F090000}, }, StructNlAttr{ nla_len{8}, nla_type{158}, nla_value{00000000}, }]} }
+12-02 04:39:09.088   645   985 D WifiNative: Scan result ready event
+12-02 04:39:09.088   645   989 I Nl80211Proxy: Sending Nl80211 message: GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{20}, nlmsg_type{29()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{61}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{5}, version{1}, reserved{0} }}, attributes{[]} }
+12-02 04:39:09.088   645   989 I Nl80211Proxy: Received NLMSG_DONE for message GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{20}, nlmsg_type{29()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{61}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{5}, version{1}, reserved{0} }}, attributes{[]} }
+12-02 04:39:09.088   645   989 W Nl80211Utils: Malformed NEW_INTERFACE response: missing attributes
+12-02 04:39:09.088   645   989 I Nl80211Proxy: Sending Nl80211 message: GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{28}, nlmsg_type{29()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{62}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{32}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{10000000}, }]} }
+12-02 04:39:09.088   645   989 I Nl80211Proxy: Received NLMSG_DONE for message GenericNetlinkMsg{ nlHeader{StructNlMsgHdr{ nlmsg_len{28}, nlmsg_type{29()}, nlmsg_flags{769(NLM_F_REQUEST|NLM_F_DUMP)}, nlmsg_seq{62}, nlmsg_pid{0} }}, genNlHeader{StructGenNlMsgHdr{ command{32}, version{1}, reserved{0} }}, attributes{[StructNlAttr{ nla_len{8}, nla_type{3}, nla_value{10000000}, }]} }
+12-02 04:39:09.089  6750  7013 I WifiScanner: onFullResults
+12-02 04:39:09.089  6750  6758 I WifiScanner: onFullResults
+12-02 04:39:09.093   645   985 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-02 04:39:09.193   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:09.194   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:09.478   645   985 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-02 04:39:09.699   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:09.699   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:10.193   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:10.193   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:39:10.338  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:dumpsys window displays'
+12-02 04:39:10.366  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:wm size'
+12-02 04:39:10.397  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:wm density'
+12-02 04:39:10.427  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:cmd device_state print-state'
+12-02 04:39:10.454  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:am stack list'
+12-02 04:39:10.485  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:dumpsys input_method'
+12-02 04:39:10.507  6607  6607 W PlayCore: UID: [10167]  PID: [6607] SplitInstallInfoProvider : No metadata found in AndroidManifest.
+12-02 04:39:10.508  6607  6607 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 261 height for app when ime window height:1879, header height:107 and isFullscreenMode:false, so the max keyboard body height is:1511
+12-02 04:39:10.508  6607  6607 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 261 height for app when ime window height:1879, header height:107 and isFullscreenMode:false, so the max keyboard body height is:1511
+12-02 04:39:10.508  6607  6607 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 261 height for app when ime window height:1879, header height:107 and isFullscreenMode:false, so the max keyboard body height is:1511
+12-02 04:39:10.540  6607  6607 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 261 height for app when ime window height:1879, header height:107 and isFullscreenMode:false, so the max keyboard body height is:1511
+12-02 04:39:10.540  6607  6607 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 261 height for app when ime window height:1879, header height:107 and isFullscreenMode:false, so the max keyboard body height is:1511
+12-02 04:39:10.540  6607  6607 I BaseKeyboardSizeHelper: BaseKeyboardSizeHelper.calculateMaxKeyboardBodyHeight():73 leave 261 height for app when ime window height:1879, header height:107 and isFullscreenMode:false, so the max keyboard body height is:1511
+12-02 04:39:10.605  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:logcat -d -b main,system,crash,events -v threadtime -T '12-02 04:39:01.617''

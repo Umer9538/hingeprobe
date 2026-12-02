@@ -1,0 +1,1177 @@
+--------- beginning of main
+12-02 04:54:09.042  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:date +"%m-%d %H:%M:%S.000"'
+12-02 04:54:09.073  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:wm density 448'
+--------- beginning of system
+12-02 04:54:09.083   645  2367 I WindowManager: setForcedDisplayDensityForUser: displayId=0, density=448, userId=-2, packageName=com.android.shell
+12-02 04:54:09.083   645  2367 I DisplayTopology: Display with ID 0 updated, new logical width: 2076, new logicalHeight: 2152, new density: 448
+12-02 04:54:09.084   645   695 D BrightnessThermalClamper: Thermal status observer already started
+12-02 04:54:09.085  7739  7756 V WindowManagerShell: Transition requested (#395): android.os.BinderProxy@e2f3e3d TransitionRequestInfo { type = CHANGE, triggerTask = null, pipChange = null, remoteTransitionInfo = null, displayChanges = [DisplayChange { displayId = 0, startAbsBounds = Rect(0, 0 - 2076, 2152), endAbsBounds = Rect(0, 0 - 2076, 2152), endDisplayAreaInfo = null, startRotation = -1, endRotation = -1, physicalDisplayChanged = false, disconnectReparentDisplay = -1, endInsetsState = null }], requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 395 }
+12-02 04:54:09.085  7739  7756 V ShellDesktopMode: DisconnectHandler: handleRequest: no reparent display; returning
+--------- beginning of events
+12-02 04:54:09.085   645  2367 I configuration_changed: 7168
+12-02 04:54:09.085   645  2367 I ActivityTaskManager: Config changes=1c00 {1.0 310mcc260mnc [en_US] ldltr sw741dp w741dp h769dp 448dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.5154 fontWeightAdjustment=0}
+12-02 04:54:09.086  7739  7756 V ShellDesktopMode: DesktopTasksController: skipping handleRequest reason=triggerTask is null
+12-02 04:54:09.092   645  2367 I WindowManager: Override config changes=1c00 {1.0 310mcc260mnc [en_US] ldltr sw741dp w741dp h769dp 448dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.5154 fontWeightAdjustment=0} for displayId=0
+12-02 04:54:09.092   645  2367 W TransitionChain: Combining dispOverCfg into #395(CHANGE|R|0x0) from recfgDisp
+12-02 04:54:09.095   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:54:09.095   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:54:09.095   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:54:09.115   645  2367 I wm_relaunch_resume_activity: [0,100555595,38,com.android.settings/.Settings,1c00]
+12-02 04:54:09.116 31747 31747 I wm_on_top_resumed_lost_called: [100555595,com.android.settings.Settings,pausing]
+12-02 04:54:09.118 31747 31747 I sysui_multi_action: [757,1502,758,2,1089,3688]
+12-02 04:54:09.119 31747 31747 I sysui_multi_action: [757,35,758,2,1089,3687]
+12-02 04:54:09.119 31747 31747 I wm_on_paused_called: [100555595,com.android.settings.Settings,performPause,2]
+12-02 04:54:09.120  1376  1376 D PerDisplayTaskbarResource: onConfigurationChanged: {1.0 310mcc260mnc [en_US] ldltr sw741dp w741dp h769dp 448dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.5154 fontWeightAdjustment=0} displayId=0
+12-02 04:54:09.120  1376  1376 D PerDisplayTaskbarResource: onConfigurationChanged: | configDiff={CONFIG_DENSITY} displayId=0
+12-02 04:54:09.120  1376  1376 D PerDisplayTaskbarResource: onConfigurationChanged: call recreateTaskbars displayId=0
+12-02 04:54:09.121  7739  7739 I NoBackGesture: Config changed: newConfig={1.0 310mcc260mnc [en_US] ldltr sw741dp w741dp h769dp 448dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.5161 fontWeightAdjustment=0} lastReportedConfig={1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h883dp 390dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.5099 fontWeightAdjustment=0}
+12-02 04:54:09.121  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay displayId=0
+12-02 04:54:09.121  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: getting device profile displayId=0
+12-02 04:54:09.121  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: destroying taskbar displayId=0
+12-02 04:54:09.121  1376  1376 D PerDisplayTaskbarResource: destroyTaskbarForDisplay displayId=0
+12-02 04:54:09.121  7739  7739 D NavigationModeController: getCurrentUserContext: contextUser=0 currentUser=0
+12-02 04:54:09.121  6607  6607 I AppBase : AppBase.onConfigurationChanged():294 onConfigurationChanged() : NewConfig = {1.0 310mcc260mnc [en_US] ldltr sw741dp w741dp h769dp 448dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.5165 fontWeightAdjustment=0}
+12-02 04:54:09.122  1376  1376 D CueBarController: CuebarController destroy
+12-02 04:54:09.123  3002  3010 I AiAiEcho: Settings changed for uri: content://settings/secure/display_density_forced
+12-02 04:54:09.124  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:54:09.124  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:54:09.124  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:54:09.124  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:54:09.124  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:54:09.125  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:54:09.125  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:54:09.125  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:54:09.125  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:54:09.125  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:54:09.125  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:54:09.125  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:54:09.125  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:54:09.125  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:54:09.125  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:54:09.125  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 04:54:09.125  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface ambientcue with targets# 0 (types=[])
+12-02 04:54:09.125  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 04:54:09.126  7739  7739 I NoBackGesture: NavbarController: newConfig={1.0 310mcc260mnc [en_US] ldltr sw741dp w741dp h769dp 448dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.5161 fontWeightAdjustment=0} mTaskbarDelegate initialized=true willApplyConfigToNavbars=false navBarCount=0
+12-02 04:54:09.126  1376  1376 D TaskbarOverlayController: onDestroy: 	at com.android.launcher3.taskbar.PerDisplayTaskbarResource.destroyTaskbarForDisplay(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:407)
+12-02 04:54:09.126  1376  1376 D TaskbarOverlayController: 	at com.android.launcher3.taskbar.TaskbarManagerImpl.recreateTaskbarForDisplay(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:167)
+12-02 04:54:09.126  1376  1376 D TaskbarOverlayController: 	at com.android.launcher3.taskbar.TaskbarManagerImpl$$ExternalSyntheticLambda24.invoke(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:54)
+12-02 04:54:09.127  1376  1376 D TaskbarOverlayController: onDestroy: Was window already present? false
+12-02 04:54:09.127  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: isTaskbarEnabled=true [dp != null]=true mUserUnlocked=true dp.isTaskbarPresent=true isTaskbarEnabled=true displayExists=true displayId=0
+12-02 04:54:09.127  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: creating taskbar displayId=0
+12-02 04:54:09.128   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:54:09.129  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.onConfigurationChanged():1127 onConfigurationChanged() : NewConfig = {1.0 310mcc260mnc [en_US] ldltr sw741dp w741dp h769dp 448dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.5154 fontWeightAdjustment=0}
+12-02 04:54:09.129  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.onConfigurationChanged():1128 device real metrics: DisplayMetrics{density=2.8, width=2076, height=2152, scaledDensity=2.8, xdpi=390.0, ydpi=390.0}
+12-02 04:54:09.130  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.onConfigurationChanged():1136 Maybe update OEM display config because of configuration change
+12-02 04:54:09.130  6607  6607 I InputMethodEntryManager: InputMethodEntryManager.notifyCurrentInputMethodEntryOnContextChanged():560 notifyCurrentInputMethodEntryOnContextChanged()
+12-02 04:54:09.130  6607  6607 I InputMethodEntryManager: InputMethodEntryManager.notifyCurrentInputMethodEntryOnContextChanged():581 Notify current input method entry changed on context change
+12-02 04:54:09.130  6607  6607 I SystemSubtypesReportModule: SystemSubtypesReportModule$2.onCurrentInputMethodEntryChanged():153 entry: en-US, source: UNSPECIFIED
+12-02 04:54:09.130  6607  6607 I KeyboardContextProvider: KeyboardContextProvider$KeyboardContextCache.createKeyboardContext():173 createKeyboardContext(): en-US, lxt@b677520(com.android.inputmethod.latin.LatinIME@c572809), {1.0 310mcc260mnc [en_US] ldltr sw741dp w741dp h769dp 448dpi lrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 0 - 2076, 2152) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.7 s.5154 fontWeightAdjustment=0}
+12-02 04:54:09.130  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.onCurrentInputMethodEntryChanged():2421 onCurrentInputMethodEntryChanged(): imeDefsChanged=false, entryLanguageVariantChanged=false, keyboardContextChanged=true
+12-02 04:54:09.130  6607  6607 I KeyboardContextProvider: KeyboardContextProvider.setBaseContextAndInvalidKeyboardContextCache():88 setBaseContextAndInvalidKeyboardContextCache(): com.android.inputmethod.latin.LatinIME@c572809
+12-02 04:54:09.130  6607  6607 I DeviceModeModule: DeviceModeModule.calculateAndNotify():225 Device mode 'foldable' from display metrics 'DisplayMetrics{density=0.0, width=2076, height=2152, scaledDensity=0.0, xdpi=390.0, ydpi=390.0}' or smallestScreenWidthDp: 852
+12-02 04:54:09.130  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.onConfigurationChanged():1158 changedMask : 1c00
+12-02 04:54:09.130  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.clearInputMethodServiceData():1113 clearInputMethodServiceData for configurationChange
+12-02 04:54:09.130  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.discardAllKeyboardViewAndInputView():1349 discardAllKeyboardViewAndInputView()
+12-02 04:54:09.130  6607  6607 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():536 Destroy existing keyboard group manager in hul
+12-02 04:54:09.130  6607  6607 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():556 KeyboardGroupManager destroyed in hul.
+12-02 04:54:09.130  6607  6607 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():121 Create keyboard group manager listenable future in hul
+12-02 04:54:09.131  6607  6607 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():536 Destroy existing keyboard group manager in fhi
+12-02 04:54:09.131  6607  6607 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():556 KeyboardGroupManager destroyed in fhi.
+12-02 04:54:09.131  6607  6607 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():121 Create keyboard group manager listenable future in fhi
+12-02 04:54:09.131  6607  6607 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():536 Destroy existing keyboard group manager in hxm
+12-02 04:54:09.131  6607  6607 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():556 KeyboardGroupManager destroyed in hxm.
+12-02 04:54:09.131  6607  6607 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():121 Create keyboard group manager listenable future in hxm
+12-02 04:54:09.131  6607  6607 I GoogleInputMethodService: GoogleInputMethodService$8.onWindowMetricsChanged():824 windowMetrics: bounds() = Rect(0, 146 - 2076, 2152), insets() = Rect(0, 0 - 0, 0)
+12-02 04:54:09.131  6607  6607 W AndroidIME: LatinIMEBase.updateInputViewCoverNavigation():317 Null input view, cannot update padding!
+12-02 04:54:09.131  6607  6607 I DeviceModeModule: DeviceModeModule.calculateAndNotify():225 Device mode 'foldable' from display metrics 'DisplayMetrics{density=0.0, width=2076, height=2152, scaledDensity=0.0, xdpi=390.0, ydpi=390.0}' or smallestScreenWidthDp: 741
+12-02 04:54:09.131  6607  6607 I WindowMetricsNotification: WindowMetricsNotification.notify():159 rak[bounds=Rect(0, 146 - 2076, 2152), insets=Rect(0, 0 - 0, 0), densityDpi=448, smallestScreenWidthDp=741, displayWidth=2076, displayHeight=2152, xdpi=390.0, ydpi=390.0, isTrustable=true, displayId=0]; DisplayMetrics{density=2.8, width=2076, height=2152, scaledDensity=2.8, xdpi=390.0, ydpi=390.0}
+12-02 04:54:09.131  6607  6607 I WindowMetricsHelper: WindowMetricsHelper.predictAndNotify():145 Window metrics predicted.
+12-02 04:54:09.131  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.initializeInputMethodServiceData():879 initializeInputMethodServiceData for ndc{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_android_software_xr_api_spatial=false_app_first_start_timestamp=1796166834081_cache_additional_ime_defs_for_condition_change=false_cache_ime_defs_for_condition_change=false_deprecate_long_press_space_for_ime_picker=false_device=foldable_device_size=default_enable_more_candidates_view_for_multilingual=false_enable_number_row=false_enable_number_row_in_password=true_enable_pk_simulator=false_enable_pk_simulator_setting=false_enable_preemptive_decode=true_enable_scrub_move=true_enable_secondary_digits=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_free_cursor=false_free_cursor_spacebar_popup=false_keyboard_font_size_setting=_keyboard_mode=split_language=en-US_layout_9key_split=false_orientation=portrait_physical_keyboard=nokeys_pk_simulator_vk_ready=false_pref_enable_flick_symbols=false_rtl_layout=false_show_comma_key=true_show_period_key=true_show_secondary_digits=true_show_suggestion_strip=true_show_suggestions=true_split_with_duplicate_keys=true_true=true_variant=qwerty_writing_helper_enable_by_word_revert=false, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-02 04:54:09.132  6607  6607 I Gm3ColorTokenStyleSheetProvider: Gm3ColorTokenStyleSheetProvider.isHigherContrastMode():326 Detected higher contrast mode: 72.432045
+12-02 04:54:09.133  6607  6607 I KeyboardThemeProvider: KeyboardThemeProvider.applyKeyboardTheme():27 Apply keyboard theme: theme,!gsf,!pgsans,!pgsf,!use_system_font,BORDER,DEVICE_MODE=foldable,DYNAMIC_DARK_BRIGHT_KEY,FLAVOR_DPI=XXHDPI,IS_LIGHT,KEYBOARD_MODE=4,KEYBOARD_WIDTH_CATEGORY=SPLIT_FOLDABLE_LARGE,KEY_BORDER_SHAPE=1,LIGHT_THEME=true,PHYSICAL_DIAGONAL=6.4438267,POPUP,SCREEN_SHORTEST_WIDTH=741,SCREEN_SHORTEST_WIDTH_NO_SCALE=741,SPLIT_FOLDABLE_KEYBOARD_WIDTH_LARGE,SW400DP,SW600DP,XXHDPI,bright_key_on_dynamic_color_dark_theme=true,enable_popup_on_keypress=true,keyboard_redesign_google_sans=true,non_linear_scale,noshadow,overlay_builtin_dynamic_color_light_base.binarypb:gm3-light-fffaf8fe-ff4e5e8b-a3a054459862584d7a76f2e39a2d4cf6,silkpopup
+12-02 04:54:09.142  6607  8833 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():86 parseKeyboardGroupDef() 2132213994 -> 0_resource_name_obfuscated : WaitTime = 11 ms : RunTime = 1 ms
+12-02 04:54:09.142  6607  8833 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():86 parseKeyboardGroupDef() 2132213997 -> 0_resource_name_obfuscated : WaitTime = 12 ms : RunTime = 0 ms
+12-02 04:54:09.142  6607  8833 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():86 parseKeyboardGroupDef() 2132213998 -> 0_resource_name_obfuscated : WaitTime = 12 ms : RunTime = 0 ms
+12-02 04:54:09.151   645  2393 D ActivityManager: sync unfroze 2083 android.process.acore for 7
+12-02 04:54:09.151   645  2393 I am_uid_active: 10102
+12-02 04:54:09.153   645   746 I am_unfreeze: [2083,android.process.acore,7]
+12-02 04:54:09.154   645  2367 I commit_sys_config_file: [wm-displays,33]
+12-02 04:54:09.158  6607  6607 I KeyboardInterfacePrivate: IKeyboard.createKeyboard():67 Keyboard created from HiltKeyboardFactory: com.google.android.apps.inputmethod.latin.keyboard.LatinPrimeKeyboard
+12-02 04:54:09.159  6607  6607 I AndroidIME: InputBundleManager.loadActiveInputBundleId():531 loadActiveInputBundleId: en-US, ime_english_united_states
+12-02 04:54:09.161  2083  2199 W Looper  : Slow delivery took 117743ms android.bg app=android.process.acore main=false group=BACKGROUND h=android.database.sqlite.SQLiteConnectionPool$IdleConnectionHandler c=null m=19
+12-02 04:54:09.161  7739  7756 V ShellDesktopMode: DesktopDisplayEventHandler: displayAreaChanged in displayId=0
+12-02 04:54:09.162  7739  7772 I AmbientCueRepository: Receiving SmartSpace targets # 0
+12-02 04:54:09.162   491   575 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb4007250080122f0) with descriptor: '(not cached)'
+12-02 04:54:09.163   645   667 D DisplayManagerService: Sending topology graph to Input Manager: DisplayTopologyGraph{mPrimaryDisplayId=0}
+12-02 04:54:09.163   645   667 D DisplayManagerService:   DisplayNode{displayId=0, density=448, bounds=RectF(0.0, 0.0, 741.4286, 768.5714)}
+12-02 04:54:09.164  7739  7756 V ShellDesktopMode: DesktopDisplayEventHandler: reconnectOrCreateDefaultDesk displayId=0, keyguardLocked=false
+12-02 04:54:09.164  7739  7756 V ShellDesktopMode: DesktopDisplayEventHandler: handlePotentialReconnect: default display; aborting.
+12-02 04:54:09.165  7739  7756 V ShellDesktopMode: DesktopDisplayEventHandler: createDefaultDesksIfNeeded displays=[0] userId=0
+12-02 04:54:09.165   645   665 I PointerIconCache: Reloading pointer icons due to density change on display: 0
+12-02 04:54:09.167  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1434 onStartInput(EditorInfo{EditorInfo{packageName=com.android.settings, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+12-02 04:54:09.167  6607  6607 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-02 04:54:09.167  6607  6607 W AndroidIME: LatinIMEBase.updateInputViewCoverNavigation():317 Null input view, cannot update padding!
+12-02 04:54:09.168  6607  6607 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 1, locked = false
+12-02 04:54:09.168  6607  6607 W PrimesLoggerHolder: FrameMetricServiceImpl.start():170 measurement already started: MeasurementKey{rawStringEventName=null, noPiiEventName=OnConfigurationChanged, isActivity=false}
+12-02 04:54:09.170   645  2232 W PackageConfigPersister: App-specific configuration not found for packageName: com.android.settings and userId: 0
+12-02 04:54:09.171  7739  7739 D ShadeStateTraceLogger: New configuration change from Shade window. smallestScreenWidthDp: 741, densityDpi: 448
+12-02 04:54:09.171  7739  7739 D ShadeStateTraceLogger: New shadeHeaderHeight: 0, displayId: 0
+12-02 04:54:09.172  7739  7756 V ShellDragAndDrop: Display changed: 0
+12-02 04:54:09.172  7739  7756 D ShellSplitScreen: onTaskInfoChanged: taskId=14 taskAct=null stageId=SIDE displayId=0
+12-02 04:54:09.172  7739  7756 D ShellSplitScreen: onTaskInfoChanged: taskId=13 taskAct=null stageId=MAIN displayId=0
+12-02 04:54:09.172  7739  7756 V ShellSplitScreen: Updating status bar for split, no change in state
+12-02 04:54:09.172  7739  7756 V ShellSplitScreen: Updating status bar for split, no change in state
+12-02 04:54:09.173  7739  7756 V ShellSplitScreen: Updating status bar for split, no change in state
+12-02 04:54:09.174  7739  7756 D Bubbles : BubblePositioner.update() insets=Insets{left=0, top=136, right=0, bottom=78} largeScreen=true smallTablet=true isBubbleBar=false bounds=Rect(0, 0 - 2076, 2152)
+12-02 04:54:09.175  7739  7756 V ShellDesktopMode: DesktopDisplayEventHandler: shouldCreateOrWarmUpDesk skipping displayId=0 reason: desktop ineligible
+12-02 04:54:09.175  7739  7756 D ShellWindowDecoration: MultiDisplayTaskMover: onTopologyChanged: displayIds=[0]
+12-02 04:54:09.177  7739  7739 D b/445707756: loadDimens in QuickSettingsControllerImpl for display=0 mScrimCornerRadius=90
+12-02 04:54:09.177  1376  1376 W BubbleLog: Logger of type  class com.android.launcher3.util.BubbleProtoLog  already registered.
+12-02 04:54:09.183 31747 31747 D DashboardFragment: unregister observer: @ef9ff23, uri: content://com.google.android.apps.wellbeing.api/digitalWellbeingSummary
+12-02 04:54:09.184 31747 31747 D DashboardFragment: unregister observer: @606c9d9, uri: content://com.google.android.gms.settings.persistent/getGoogleSettingsTitle
+12-02 04:54:09.186 31747 31747 D DashboardFragment: unregister observer: @93a3f9e, uri: content://com.google.android.gms.settings.persistent/getGoogleSettingsSummary
+12-02 04:54:09.190 31747 31747 D DashboardFragment: unregister observer: @f636a7f, uri: content://com.google.android.gms.settings.persistent/getGoogleSettingsAlertCount
+12-02 04:54:09.196 31747 31747 I wm_on_stop_called: [100555595,com.android.settings.Settings,handleRelaunchActivity,70]
+12-02 04:54:09.198 31747 31747 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): null
+12-02 04:54:09.201  7739  7739 W ConstraintSet: Unknown attribute 0x39   0
+12-02 04:54:09.201  7739  7739 W ConstraintSet: Unknown attribute 0x39   0
+12-02 04:54:09.201  7739  7739 W ConstraintSet: Unknown attribute 0x39   0
+12-02 04:54:09.203   645  1363 D CoreBackPreview: Window{214ce3a u0 com.android.settings/com.android.settings.Settings}: Setting back callback null
+12-02 04:54:09.207  1376  1376 W SystemServiceRegistry: No service published for: personal_context
+12-02 04:54:09.207  1376  1376 W AmbientCueRepository: spoonBarOptedIn not found, default to enabled
+12-02 04:54:09.208 31747 31747 I wm_on_destroy_called: [100555595,com.android.settings.Settings,performDestroy,10]
+12-02 04:54:09.209  1376  1376 D LauncherAmbientCueVM: onUnfilteredActionsChange: []
+12-02 04:54:09.210 31747 31747 D ViewRootImpl: Skipping stats log for color mode
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: No service published for: ethernet
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:176)
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$169.createService(SystemServiceRegistry.java:2654)
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:2784)
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:2297)
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2450)
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:991)
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1849)
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2830)
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2804)
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:558)
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1372)
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:2050)
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$mcNAAl1SQ4MyJPyDg8TJ2x2h0Rk(LoadedApk.java:0)
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at android.os.Handler.handleCallback(Handler.java:1095)
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at android.os.Handler.dispatchMessage(Handler.java:125)
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at android.os.Looper.loopOnce(Looper.java:296)
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at android.os.Looper.loop(Looper.java:397)
+12-02 04:54:09.212  1198  1231 E SystemServiceRegistry: 	at android.os.HandlerThread.run(HandlerThread.java:139)
+12-02 04:54:09.212   645  1363 I am_wtf  : [0,1198,com.android.networkstack.process,680115789,SystemServiceRegistry,No service published for: ethernet]
+12-02 04:54:09.213   645   668 I input_focus: [Requesting to set focus to null window,reason=UpdateInputWindows]
+12-02 04:54:09.215  1376  1376 D StatsLog: LAUNCHER_TRANSIENT_TASKBAR_HIDE
+12-02 04:54:09.217  1376  1376 I Surface : Creating surface for consumer unnamed-1376-345 with slotExpansion=1 for 64 slots
+12-02 04:54:09.219 31747 31747 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.network.TopLevelNetworkEntryPreferenceController
+12-02 04:54:09.219 31747 31747 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.connecteddevice.TopLevelConnectedDevicesPreferenceController
+12-02 04:54:09.220 31747 31747 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.notification.modes.ZenModesLinkPreferenceController
+12-02 04:54:09.220 31747 31747 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.communal.CommunalPreferenceController
+12-02 04:54:09.220 31747 31747 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.display.TopLevelDisplayPreferenceController
+12-02 04:54:09.220 31747 31747 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.display.TopLevelWallpaperPreferenceController
+12-02 04:54:09.220 31747 31747 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.deviceinfo.TopLevelStoragePreferenceController
+12-02 04:54:09.220 31747 31747 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.fuelgauge.TopLevelBatteryPreferenceController
+12-02 04:54:09.220 31747 31747 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.deviceinfo.aboutphone.TopLevelAboutDevicePreferenceController
+12-02 04:54:09.220 31747 31747 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.safetycenter.TopLevelSafetyCenterEntryPreferenceController
+12-02 04:54:09.220 31747 31747 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.security.TopLevelSecurityEntryPreferenceController
+12-02 04:54:09.220 31747 31747 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.privacy.TopLevelPrivacyEntryPreferenceController
+12-02 04:54:09.220 31747 31747 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.location.TopLevelLocationPreferenceController
+12-02 04:54:09.221 31747 31747 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accounts.TopLevelAccountEntryPreferenceController
+12-02 04:54:09.221 31747 31747 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.backup.TopLevelAccountsAndBackupEntryPreferenceController
+12-02 04:54:09.221 31747 31747 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.supervision.TopLevelSupervisionPreferenceController
+12-02 04:54:09.221 31747 31747 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.TopLevelAccessibilityPreferenceController
+12-02 04:54:09.221 31747 31747 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.support.SupportPreferenceController
+12-02 04:54:09.229 31747 31747 D ActivityEmbeddingUtils: isSettingsSplitSupported = false
+12-02 04:54:09.229  1376  1376 E ConsumerBase: [ImageReader-101x101f1u2816m2-1376-326] abandonLocked: ConsumerBase is abandoned!
+12-02 04:54:09.229 31747 31747 D ActivityEmbeddingUtils: isSettingsSplitSupported = false
+12-02 04:54:09.230 31747 31747 D ActivityEmbeddingUtils: isSettingsSplitSupported = false
+12-02 04:54:09.230 31747 31747 D DashboardFragment: register observer: @109c973, uri: content://com.google.android.apps.wellbeing.api/digitalWellbeingSummary
+12-02 04:54:09.230 31747 31747 D ActivityEmbeddingUtils: isSettingsSplitSupported = false
+12-02 04:54:09.230 31747 31747 D DashboardFragment: register observer: @e7e0030, uri: content://com.google.android.gms.settings.persistent/getGoogleSettingsTitle
+12-02 04:54:09.230 31747 31747 D DashboardFragment: register observer: @4d4e4a9, uri: content://com.google.android.gms.settings.persistent/getGoogleSettingsSummary
+12-02 04:54:09.231 31747 31747 D DashboardFragment: register observer: @70a2e, uri: content://com.google.android.gms.settings.persistent/getGoogleSettingsAlertCount
+12-02 04:54:09.231 31747 31747 D TopLevelSettings: Start waiting observers
+12-02 04:54:09.231  6750  6760 I CachedField: (REDACTED) %s: %s
+12-02 04:54:09.231  6750  6781 I CachedField: (REDACTED) %s: %s
+12-02 04:54:09.232  6750  8171 I CachedField: (REDACTED) %s: %s
+12-02 04:54:09.232  6750 14847 I CachedField: (REDACTED) %s: %s
+12-02 04:54:09.232  6750 31620 I CachedField: (REDACTED) %s: %s
+12-02 04:54:09.233  6750 31620 I CachedField: (REDACTED) %s: %s
+12-02 04:54:09.234 31747 31747 D TopLevelSettings: Stop waiting observers
+12-02 04:54:09.234 31747 31747 D TopLevelSettings: All preferences added, reporting fully drawn
+12-02 04:54:09.238  1376  1376 D AmbientCueRepository: connectToAce: connecting TO ACE and registering
+12-02 04:54:09.241  1376  1376 D AllAppsStore: setApps: apps.length=22
+12-02 04:54:09.241  1376  1376 D AllAppsStore: notifyUpdate: notifying listeners
+12-02 04:54:09.242 31747 31747 D ActivityEmbeddingUtils: isSettingsSplitSupported = false
+12-02 04:54:09.243   645  2075 D FileUtils: Rounded bytes from 6822694912 to 8000000000
+12-02 04:54:09.243 31747 31747 D ActivityEmbeddingUtils: isSettingsSplitSupported = false
+12-02 04:54:09.245   645   667 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+12-02 04:54:09.253  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Settings sectionName: S
+12-02 04:54:09.257  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Photos sectionName: P
+12-02 04:54:09.257  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Battery sectionName: B
+12-02 04:54:09.257  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Chrome sectionName: C
+12-02 04:54:09.257  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Gmail sectionName: G
+12-02 04:54:09.257  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Drive sectionName: D
+12-02 04:54:09.257  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Clock sectionName: C
+12-02 04:54:09.257  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Contacts sectionName: C
+12-02 04:54:09.258  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Calendar sectionName: C
+12-02 04:54:09.258  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Maps sectionName: M
+12-02 04:54:09.258  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: YouTube Music sectionName: Y
+12-02 04:54:09.258  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: YouTube sectionName: Y
+12-02 04:54:09.258  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Google sectionName: G
+12-02 04:54:09.258  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Android System Intelligence sectionName: A
+12-02 04:54:09.258  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Digital Wellbeing sectionName: D
+12-02 04:54:09.258  1376  1376 D AlphabeticIndexCompat: computeSectionName: cs: Conversations sectionName: C
+12-02 04:54:09.259  1376  1376 V TaskbarRecentAppsController: reloadRecentTasksIfNeeded: load recents tasks
+12-02 04:54:09.259  1376  1376 D RecentTasksList: getTasks - mResultsUi still valid: 202
+12-02 04:54:09.260  1376  1376 D TaskbarManager: createTaskbarUIControllerForRecentsViewContainer displayId=0 mPrimaryDisplayId=0
+12-02 04:54:09.260  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: adding rootView displayId=0
+12-02 04:54:09.260  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: adding root layout displayId=0
+12-02 04:54:09.261   645  2232 D DisplayManagerService: supportedStates=[0, 1, 2, 3]
+12-02 04:54:09.261   645  2232 D DisplayManagerService: possibleInfos={DisplayInfo{"Built-in Screen", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, FLAG_ALLOWS_CONTENT_MODE_SWITCH, real 1080 x 2424, largest app 1080 x 2424, smallest app 1080 x 2424, appVsyncOff 1000000, presDeadline 18750000, mode 2, renderFrameRate 53.333332, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [160.0, 80.0, 53.333332, 40.0, 32.0, 26.666666, 22.857143, 20.0], frameRateVelocityMapping [], defaultMode 2, userPreferredModeId -1, supportedModes [{id=2, parentModeId=-1, sfModeId=0, flags=, width=1080, height=2424, fps=160.0, vsync=160.0, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, isForceSdr false, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state OFF, committedState OFF, type INTERNAL, uniqueId "local:4619827551948147201", app 1080 x 2424, density 390 (390.0 x 390.0) dpi, layerStack 3, colorMode 0, supportedColorModes [0], address StablePhysical{id=4619827551948147201, port=1}, deviceProductInfo DeviceProductInfo{name=EMU_display_1, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=1, edidStructureMetadata=EdidStructureMetadata{version=0, revision=0}, videoInputType=0}, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.5, brightnessDim -1.0, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default, canHostTasks true}, DisplayInfo{"Built-in Screen", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, FLAG_ALLOWS_CONTENT_MODE_SWITCH, real 2076 x 2152, largest app 2152 x 2152, smallest app 2076 x 2076, appVsyncOff 1000000, presDeadline 16666666, mode 1, renderFrameRate 60.000004, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [60.000004, 30.000002, 20.0], frameRateVelocityMapping [], defaultMode 1, userPreferredModeId -1, supportedModes [{id=1, parentModeId=-1, sfModeId=0, flags=, width=2076, height=2152, fps=60.000004, vsync=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, isForceSdr false, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId "local:4619827259835644672", app 2076 x 2152, density 448 (390.0 x 390.0) dpi, layerStack 0, colorMode 0, supportedColorModes [0], address StablePhysical{id=4619827259835644672, port=0}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=1, edidStructureMetadata=EdidStructureMetadata{version=0, revision=0}, videoInputType=0}, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.035433073, brightnessMaximum 1.0, brightnessDefault 0.39763778, brightnessDim 0.05, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default, canHostTasks true}}
+12-02 04:54:09.265  1376  1376 D b/475447538: Fixed Landscape pref = false all grids = [GridConfig{name='medium', gridTitle='Medium', gridIconId=2131231393, numRows=6, numColumns=4, gridType=1, mIsFixedLandscape=false}, GridConfig{name='medium', gridTitle='Medium', gridIconId=2131231393, numRows=6, numColumns=4, gridType=1, mIsFixedLandscape=false}, GridConfig{name='medium', gridTitle='Medium', gridIconId=2131231393, numRows=6, numColumns=4, gridType=1, mIsFixedLandscape=false}, GridConfig{name='medium', gridTitle='Medium', gridIconId=2131231393, numRows=6, numColumns=4, gridType=1, mIsFixedLandscape=false}]
+12-02 04:54:09.267 31747 31747 D ActivityEmbeddingUtils: isSettingsSplitSupported = false
+12-02 04:54:09.267 31747 31747 D ActivityEmbeddingUtils: isSettingsSplitSupported = false
+12-02 04:54:09.267 31747 31747 I wm_on_create_called: [100555595,com.android.settings.Settings,performCreate,50]
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: Failed to inflate ColorStateList, leaving it to the framework
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: java.lang.UnsupportedOperationException: Failed to resolve attribute at index 0: TypedValue{t=0x2/d=0x7f040149 a=-1}, theme={InheritanceMap=[id=0x7f1505d7com.android.settings:style/Theme.Settings.Home.Expressive, id=0x7f1505d5com.android.settings:style/Theme.Settings.Expressive.NoActionBar, id=0x7f1505d4com.android.settings:style/Theme.Settings.Expressive, id=0x7f1505ddcom.android.settings:style/Theme.SettingsBase.Expressive, id=0x7f1505dccom.android.settings:style/Theme.SettingsBase, id=0x7f1505e0com.android.settings:style/Theme.SettingsBase_v36, id=0x7f1505dfcom.android.settings:style/Theme.SettingsBase_v33, id=0x7f1505decom.android.settings:style/Theme.SettingsBase_v31, id=0x1030223android:style/Theme.DeviceDefault.Settings, id=0x103012bandroid:style/Theme.DeviceDefault.Light, id=0x1030237android:style/Theme.Material.Light, id=0x103000candroid:style/Theme.Light, id=0x1030005android:style/Theme], Themes=[com.android.settings:style/Theme.Settings.Home.Expressive, forced, com.android.settings:style/SettingsPreferenceTheme, not forced, com.android.settings:style/Theme.Settings.Home, forced, android:style/Theme.DeviceDefault.Light.DarkActionBar, forced]}
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.content.res.TypedArray.getColor(TypedArray.java:536)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.inflate(ColorStateListInflaterCompat.java:157)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXmlInner(ColorStateListInflaterCompat.java:122)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXml(ColorStateListInflaterCompat.java:102)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.core.content.res.ResourcesCompat.inflateColorStateList(ResourcesCompat.java:228)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.core.content.res.ResourcesCompat.getColorStateList(ResourcesCompat.java:207)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.core.content.ContextCompat.getColorStateList(ContextCompat.java:409)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.appcompat.content.res.AppCompatResources.getColorStateList(AppCompatResources.java:47)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at com.google.android.material.resources.MaterialResources.getColorStateList(MaterialResources.java:64)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardViewHelper.loadFromAttributes(MaterialCardViewHelper.java:202)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:188)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:165)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.view.LayoutInflater.createView(LayoutInflater.java:743)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:895)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:850)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:544)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:462)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at com.google.android.settings.dashboard.suggestions.ContextualSuggestionFragment.onCreateView(ContextualSuggestionFragment.java:78)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.fragment.app.Fragment.performCreateView(Fragment.java:3066)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.fragment.app.FragmentStateManager.createView(FragmentStateManager.java:576)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(FragmentStateManager.java:285)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.fragment.app.FragmentStore.moveToExpectedState(FragmentStore.java:115)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.fragment.app.FragmentManager.moveToState(FragmentManager.java:1668)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.fragment.app.FragmentManager.dispatchStateChange(FragmentManager.java:3293)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.fragment.app.FragmentManager.dispatchActivityCreated(FragmentManager.java:3211)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.fragment.app.FragmentController.dispatchActivityCreated(FragmentController.java:257)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.fragment.app.FragmentActivity.onStart(FragmentActivity.java:348)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at com.android.settings.homepage.SettingsHomepageActivity.onStart(SettingsHomepageActivity.java:315)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.app.Instrumentation.callActivityOnStart(Instrumentation.java:1718)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.app.Activity.performStart(Activity.java:9383)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.app.ActivityThread.handleStartActivity(ActivityThread.java:4601)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.performLifecycleSequence(TransactionExecutor.java:214)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.cycleToPath(TransactionExecutor.java:194)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.executeLifecycleItem(TransactionExecutor.java:166)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:101)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:80)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3032)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.os.Handler.dispatchMessageImpl(Handler.java:142)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.os.Handler.dispatchMessage(Handler.java:125)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.os.Looper.loopOnce(Looper.java:296)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.os.Looper.loop(Looper.java:397)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.app.ActivityThread.main(ActivityThread.java:9523)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at java.lang.reflect.Method.invoke(Native Method)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:939)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: Failed to inflate ColorStateList, leaving it to the framework
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: java.lang.UnsupportedOperationException: Failed to resolve attribute at index 0: TypedValue{t=0x2/d=0x7f040149 a=-1}, theme={InheritanceMap=[id=0x7f1505d7com.android.settings:style/Theme.Settings.Home.Expressive, id=0x7f1505d5com.android.settings:style/Theme.Settings.Expressive.NoActionBar, id=0x7f1505d4com.android.settings:style/Theme.Settings.Expressive, id=0x7f1505ddcom.android.settings:style/Theme.SettingsBase.Expressive, id=0x7f1505dccom.android.settings:style/Theme.SettingsBase, id=0x7f1505e0com.android.settings:style/Theme.SettingsBase_v36, id=0x7f1505dfcom.android.settings:style/Theme.SettingsBase_v33, id=0x7f1505decom.android.settings:style/Theme.SettingsBase_v31, id=0x1030223android:style/Theme.DeviceDefault.Settings, id=0x103012bandroid:style/Theme.DeviceDefault.Light, id=0x1030237android:style/Theme.Material.Light, id=0x103000candroid:style/Theme.Light, id=0x1030005android:style/Theme], Themes=[com.android.settings:style/Theme.Settings.Home.Expressive, forced, com.android.settings:style/SettingsPreferenceTheme, not forced, com.android.settings:style/Theme.Settings.Home, forced, android:style/Theme.DeviceDefault.Light.DarkActionBar, forced]}
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.content.res.TypedArray.getColor(TypedArray.java:536)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.inflate(ColorStateListInflaterCompat.java:157)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXmlInner(ColorStateListInflaterCompat.java:122)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXml(ColorStateListInflaterCompat.java:102)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.core.content.res.ResourcesCompat.inflateColorStateList(ResourcesCompat.java:228)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.core.content.res.ResourcesCompat.getColorStateList(ResourcesCompat.java:207)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.core.content.ContextCompat.getColorStateList(ContextCompat.java:409)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.appcompat.content.res.AppCompatResources.getColorStateList(AppCompatResources.java:47)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at com.google.android.material.resources.MaterialResources.getColorStateList(MaterialResources.java:64)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardViewHelper.loadFromAttributes(MaterialCardViewHelper.java:212)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:188)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:165)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.view.LayoutInflater.createView(LayoutInflater.java:743)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:895)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:850)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:544)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:462)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at com.google.android.settings.dashboard.suggestions.ContextualSuggestionFragment.onCreateView(ContextualSuggestionFragment.java:78)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.fragment.app.Fragment.performCreateView(Fragment.java:3066)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.fragment.app.FragmentStateManager.createView(FragmentStateManager.java:576)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(FragmentStateManager.java:285)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.fragment.app.FragmentStore.moveToExpectedState(FragmentStore.java:115)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.fragment.app.FragmentManager.moveToState(FragmentManager.java:1668)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.fragment.app.FragmentManager.dispatchStateChange(FragmentManager.java:3293)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.fragment.app.FragmentManager.dispatchActivityCreated(FragmentManager.java:3211)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.fragment.app.FragmentController.dispatchActivityCreated(FragmentController.java:257)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at androidx.fragment.app.FragmentActivity.onStart(FragmentActivity.java:348)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at com.android.settings.homepage.SettingsHomepageActivity.onStart(SettingsHomepageActivity.java:315)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.app.Instrumentation.callActivityOnStart(Instrumentation.java:1718)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.app.Activity.performStart(Activity.java:9383)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.app.ActivityThread.handleStartActivity(ActivityThread.java:4601)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.performLifecycleSequence(TransactionExecutor.java:214)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.cycleToPath(TransactionExecutor.java:194)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.executeLifecycleItem(TransactionExecutor.java:166)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:101)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:80)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3032)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.os.Handler.dispatchMessageImpl(Handler.java:142)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.os.Handler.dispatchMessage(Handler.java:125)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.os.Looper.loopOnce(Looper.java:296)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.os.Looper.loop(Looper.java:397)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at android.app.ActivityThread.main(ActivityThread.java:9523)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at java.lang.reflect.Method.invoke(Native Method)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+12-02 04:54:09.269 31747 31747 W ResourcesCompat: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:939)
+12-02 04:54:09.270 31747 31747 D ContextualSuggestFrag: Restoring suggestions
+12-02 04:54:09.270 31747 31747 D ContextualSuggestFrag: Remove suggestion
+12-02 04:54:09.270 31747 31747 D ContextualSuggestFrag: Total loading time: 0 ms
+12-02 04:54:09.270 31747 31747 I sysui_multi_action: [757,1662,758,4,759,0]
+12-02 04:54:09.270 31747 31747 I SettingsHomepageActivity: showHomepageWithSuggestion: false
+12-02 04:54:09.272  1376  1376 D IDP     : After initGrid:gridName:medium, dbFile:launcher_4_by_6.db, LauncherPrefs GRID_NAME:medium, LauncherPrefs DB_FILE:launcher_4_by_6.db
+12-02 04:54:09.273   645  1552 W ApplicationInfo: Large ApplicationInfo parcel: size=19220 package=com.google.android.googlequicksearchbox sharedLibs=3 resDirs=2 overlayPaths=2
+12-02 04:54:09.273 31747 31747 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1325 android.content.ContextWrapper.sendBroadcast:508 com.google.android.settings.search.SearchFeatureProviderGoogleImpl.sendPreIndexIntent:28 com.android.settings.homepage.TopLevelSettings.onStart:188 androidx.fragment.app.Fragment.performStart:3139 
+12-02 04:54:09.276  7739  7799 I viewroot_draw_event: [VRI[ScreenDecorOverlay]34ce888,Canceling draw. cancelDueToPreDrawListener=false cancelDueToSync=true]
+12-02 04:54:09.276   645   726 D StorageStatsService: getFreeBytes: 4186275840
+12-02 04:54:09.278  1376  1376 D PerDisplayTaskbarResource: recreateTaskbars displayId=0
+12-02 04:54:09.278  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay displayId=0
+12-02 04:54:09.278  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: getting device profile displayId=0
+12-02 04:54:09.278  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: destroying taskbar displayId=0
+12-02 04:54:09.278  1376  1376 D PerDisplayTaskbarResource: destroyTaskbarForDisplay displayId=0
+12-02 04:54:09.278  1376  1376 W LoaderTask: stopLocked: Loader [idb-changed] stopping be caller: removeCallbacks
+12-02 04:54:09.279  1376  1376 D CueBarController: CuebarController destroy
+12-02 04:54:09.280  1376  1376 D TaskbarOverlayController: onDestroy: 	at com.android.launcher3.taskbar.PerDisplayTaskbarResource.destroyTaskbarForDisplay(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:407)
+12-02 04:54:09.280  1376  1376 D TaskbarOverlayController: 	at com.android.launcher3.taskbar.TaskbarManagerImpl.recreateTaskbarForDisplay(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:167)
+12-02 04:54:09.280  1376  1376 D TaskbarOverlayController: 	at com.android.launcher3.taskbar.TaskbarManagerImpl$$ExternalSyntheticLambda0.accept(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:89)
+12-02 04:54:09.280  1376  1376 D TaskbarOverlayController: onDestroy: Was window already present? false
+12-02 04:54:09.280  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: isTaskbarEnabled=true [dp != null]=true mUserUnlocked=true dp.isTaskbarPresent=true isTaskbarEnabled=true displayExists=true displayId=0
+12-02 04:54:09.280  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: creating taskbar displayId=0
+12-02 04:54:09.283   645   673 D ActivityManager: sync unfroze 8226 com.google.android.googlequicksearchbox:googleapp for 3
+12-02 04:54:09.284 31747 31747 D BatteryBroadcastRcvr: updateBatteryStatus: action=android.intent.action.BATTERY_CHANGED
+12-02 04:54:09.285 31747 31747 D BatteryBroadcastRcvr: Battery changed: level: 100%| status: Charged| chargingStatus: 0| health: 2
+12-02 04:54:09.285 31747 31747 D TopLvBatteryPrefControl: onBatteryChanged: type=0
+12-02 04:54:09.286 31747 31747 I wm_on_start_called: [100555595,com.android.settings.Settings,handleStartActivity,17]
+12-02 04:54:09.286 31747 31747 I snet_event_log: [120484087,-1,]
+12-02 04:54:09.286 31747 31747 I wm_on_resume_called: [100555595,com.android.settings.Settings,RESUME_ACTIVITY,0]
+12-02 04:54:09.286   645   746 I am_unfreeze: [8226,com.google.android.googlequicksearchbox:googleapp,3]
+12-02 04:54:09.288 31747 31747 I sysui_multi_action: [757,1502,758,1,833,0,1089,69]
+12-02 04:54:09.290  1376  1376 W BubbleLog: Logger of type  class com.android.launcher3.util.BubbleProtoLog  already registered.
+12-02 04:54:09.291  7739  7799 I viewroot_draw_event: [VRI[ScreenDecorOverlayBottom]7b4d20,Canceling draw. cancelDueToPreDrawListener=false cancelDueToSync=true]
+12-02 04:54:09.292 31747 31747 I sysui_multi_action: [757,35,758,1,833,0,1089,74]
+12-02 04:54:09.294  1376  1376 W SystemServiceRegistry: No service published for: personal_context
+12-02 04:54:09.295  1376  1376 W AmbientCueRepository: spoonBarOptedIn not found, default to enabled
+12-02 04:54:09.295  1376  1376 D LauncherAmbientCueVM: onUnfilteredActionsChange: []
+12-02 04:54:09.299  1376  1376 D StatsLog: LAUNCHER_TRANSIENT_TASKBAR_HIDE
+12-02 04:54:09.303  1376  1376 D AmbientCueRepository: connectToAce: connecting TO ACE and registering
+12-02 04:54:09.303  1376  1376 W LoaderTask: stopLocked: Loader [removeCallbacks] stopping be caller: addCallbacksAndLoad
+12-02 04:54:09.306  1376  1376 V TaskbarRecentAppsController: reloadRecentTasksIfNeeded: load recents tasks
+12-02 04:54:09.306  1376  1376 D RecentTasksList: getTasks - mResultsUi still valid: 202
+12-02 04:54:09.308  1376  1376 D TaskbarManager: createTaskbarUIControllerForRecentsViewContainer displayId=0 mPrimaryDisplayId=0
+12-02 04:54:09.308 31747 31747 D CategoryMixin: Skip categories update
+12-02 04:54:09.308 31747 31747 I wm_on_top_resumed_gained_called: [100555595,com.android.settings.Settings,topWhenResuming]
+12-02 04:54:09.309   645  2232 D FileUtils: Rounded bytes from 6822694912 to 8000000000
+12-02 04:54:09.310  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: adding rootView displayId=0
+12-02 04:54:09.310  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: adding root layout displayId=0
+12-02 04:54:09.310  1376  1376 D b/475447538: Rotation Helper = [mStateHandlerRequest=0, mCurrentStateRequest=0, mLastActivityFlags=-1, mIgnoreAutoRotateSettings=true, mForceAllowRotationForTesting=false, mDestroyed=false, mIsFixedLandscape=false]
+12-02 04:54:09.312   645  1552 W InputChannel-JNI: Channel already disposed.
+12-02 04:54:09.313  1376  1376 D OverviewActionsView: updateActionButtonsVisibility() called: showSingleTaskActions = [true], showGroupActions = [false]
+12-02 04:54:09.314  1376  1376 D LauncherStateManager: StateManager.cancelAnimation: animation ongoing: false, partial trace:
+12-02 04:54:09.314  1376  1376 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.reapplyState(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:39)
+12-02 04:54:09.314  1376  1376 D LauncherStateManager: 	at com.android.launcher3.statemanager.StatefulActivity.reapplyUi(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:12)
+12-02 04:54:09.314  1376  1376 D LauncherStateManager: 	at com.android.launcher3.Launcher.onHandleConfigurationChanged(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:25)
+12-02 04:54:09.314  1376  1376 D AllAppsTransitionController: shouldProtectHeader: false skipScrim: false state: Normal stateManager.getState(): Normal
+12-02 04:54:09.314  1376  1376 D KeyboardInsetsHandler: setState, toState:Normal StateManager(mLastStableState:Normal, mCurrentStableState:Normal, mState:Normal, mRestState:null, isInTransition:false)
+12-02 04:54:09.314  1376  1376 D KeyboardInsetsHandler: removePendingImeController: pendingImeController=null
+12-02 04:54:09.314  1376  1376 D KeyboardStateManager: hideKeyboard
+12-02 04:54:09.314  1376  1376 D KeyboardStateManager: isImeShown: false
+12-02 04:54:09.315  1376  1376 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+12-02 04:54:09.315  1376  1376 W LoaderTask: stopLocked: Loader [addCallbacksAndLoad] stopping be caller: rebinding-due-to-config-change
+12-02 04:54:09.315  1376  1376 D ActivityAllAppsContainerView: rebindAdapters: force: false
+12-02 04:54:09.315  1376  1376 D ActivityAllAppsContainerView: rebindAdapters: Not needed.
+12-02 04:54:09.315  1376  1376 I Surface : Creating surface for consumer unnamed-1376-346 with slotExpansion=1 for 64 slots
+12-02 04:54:09.316 31747 31747 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@1fd957b
+12-02 04:54:09.316 31747 31747 D VRI[Settings]: WindowInsets changed: 2076x2152 statusBars:[0,136,0,0] navigationBars:[0,0,0,78] mandatorySystemGestures:[0,165,0,78] 
+12-02 04:54:09.329  8263  8337 W Looper  : Slow delivery took 143666ms android.bg app=com.google.android.calendar main=false group=BACKGROUND h=android.os.Handler c=android.appwidget.AppWidgetManager$ServiceCollectionCache$ConnectionTask$$ExternalSyntheticLambda5@c9990fe m=0
+12-02 04:54:09.361   645  1363 D CoreBackPreview: Window{31b26c3 u0 com.android.settings/com.android.settings.Settings}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5ff6c1f, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-02 04:54:09.365  1376  1376 E ConsumerBase: [ImageReader-184x184f1u2816m2-1376-327] abandonLocked: ConsumerBase is abandoned!
+12-02 04:54:09.371   645   673 D ActivityManager: sync unfroze 8263 com.google.android.calendar for 3
+12-02 04:54:09.372   645   746 I am_unfreeze: [8263,com.google.android.calendar,3]
+12-02 04:54:09.381   645  2232 D StorageStatsService: getFreeBytes: 4186820608
+12-02 04:54:09.389  1376  1376 W LoaderTask: stopLocked: Loader [rebinding-due-to-config-change] stopping be caller: icon-shape-changed
+12-02 04:54:09.389  1376  1376 I Surface : Creating surface for consumer unnamed-1376-347 with slotExpansion=1 for 64 slots
+12-02 04:54:09.413   645   745 I commit_sys_config_file: [settings-2-0,33]
+12-02 04:54:09.440 31747 31769 D BatteryInfo: time for getStats: 0ms
+12-02 04:54:09.440 31747 31769 D BatteryInfo: time for regular BatteryInfo: 0ms
+12-02 04:54:09.441 31747 31769 D BatteryInfo: chargingPolicy = 0, pluggedStatus = 1, batteryStatus = 2
+12-02 04:54:09.441 31747 31769 D BatteryInfo: time for getBatteryInfo: 1ms
+12-02 04:54:09.477  1376  1449 I GridSizeMigrationDBController: Migration is not needed. destDeviceState: DeviceGridState{mGridSizeString='4,6', mNumHotseat=6, mDeviceType=1, mDbFile=launcher_4_by_6.db, mGridType=1}, srcDeviceState: DeviceGridState{mGridSizeString='4,6', mNumHotseat=6, mDeviceType=1, mDbFile=launcher_4_by_6.db, mGridType=1}
+12-02 04:54:09.477  1376  1449 D ModelDbController: isGridMigrationNecessary: no grid migration needed
+12-02 04:54:09.477  1376  1449 I GridSizeMigrationDBController: Migration is not needed. destDeviceState: DeviceGridState{mGridSizeString='4,6', mNumHotseat=6, mDeviceType=1, mDbFile=launcher_4_by_6.db, mGridType=1}, srcDeviceState: DeviceGridState{mGridSizeString='4,6', mNumHotseat=6, mDeviceType=1, mDbFile=launcher_4_by_6.db, mGridType=1}
+12-02 04:54:09.477  1376  1449 D LoaderTask: loadWorkspace: loading default favorites if necessary
+12-02 04:54:09.481  1376  1449 D LoaderTask: loadWorkspace: Packages with active install/update sessions: []
+12-02 04:54:09.484   645  2232 D WindowManager: setClientSurface Surface(name=VRI-com.android.settings/com.android.settings.Settings#1796)/@0x4238c96 for 31b26c3 com.android.settings/com.android.settings.Settings
+12-02 04:54:09.492  7739  7739 I viewroot_draw_event: [VRI[StatusBar]9297fe7,Canceling draw. cancelDueToPreDrawListener=false cancelDueToSync=true]
+12-02 04:54:09.494 31747 31747 I Surface : Creating surface for consumer unnamed-31747-1 with slotExpansion=1 for 64 slots
+12-02 04:54:09.494  1376  1376 E ConsumerBase: [ImageReader-184x184f1u2816m2-1376-328] abandonLocked: ConsumerBase is abandoned!
+12-02 04:54:09.496  1376  1376 D PerDisplayTaskbarResource: onDisplayInfoChanged: Display density changed displayId=0
+12-02 04:54:09.496  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay displayId=0
+12-02 04:54:09.496  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: getting device profile displayId=0
+12-02 04:54:09.496  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: destroying taskbar displayId=0
+12-02 04:54:09.496  1376  1376 D PerDisplayTaskbarResource: destroyTaskbarForDisplay displayId=0
+12-02 04:54:09.496  1376  1376 W LoaderTask: stopLocked: Loader [icon-shape-changed] stopping be caller: removeCallbacks
+12-02 04:54:09.496  1376  1376 D CueBarController: CuebarController destroy
+12-02 04:54:09.528   645   668 I input_focus: [Focus request 31b26c3 com.android.settings/com.android.settings.Settings,reason=UpdateInputWindows]
+12-02 04:54:09.547  1376  1449 D LoaderTask: No pinned shortcuts found for user UserHandle{0}
+12-02 04:54:09.547  1376  1449 W LoaderTask: loadWorkspaceImpl: Loader stopped, skipping item processing
+12-02 04:54:09.555  1376  1449 D LoaderTask: loadWorkspace finished
+12-02 04:54:09.555  1376  1449 W LoaderTask: LoaderTask cancelled
+12-02 04:54:09.556  1376  1449 I GridSizeMigrationDBController: Migration is not needed. destDeviceState: DeviceGridState{mGridSizeString='4,6', mNumHotseat=6, mDeviceType=1, mDbFile=launcher_4_by_6.db, mGridType=1}, srcDeviceState: DeviceGridState{mGridSizeString='4,6', mNumHotseat=6, mDeviceType=1, mDbFile=launcher_4_by_6.db, mGridType=1}
+12-02 04:54:09.556  1376  1449 D ModelDbController: isGridMigrationNecessary: no grid migration needed
+12-02 04:54:09.557  1376  1449 I GridSizeMigrationDBController: Migration is not needed. destDeviceState: DeviceGridState{mGridSizeString='4,6', mNumHotseat=6, mDeviceType=1, mDbFile=launcher_4_by_6.db, mGridType=1}, srcDeviceState: DeviceGridState{mGridSizeString='4,6', mNumHotseat=6, mDeviceType=1, mDbFile=launcher_4_by_6.db, mGridType=1}
+12-02 04:54:09.557  1376  1449 D LoaderTask: loadWorkspace: loading default favorites if necessary
+12-02 04:54:09.559  1376  1449 D LoaderTask: loadWorkspace: Packages with active install/update sessions: []
+12-02 04:54:09.559  1376  1449 D LoaderTask: No pinned shortcuts found for user UserHandle{0}
+12-02 04:54:09.562 31747 31747 I Surface : Creating surface for consumer VRI[Settings]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
+12-02 04:54:09.562  8226  8226 I cevj    : SearchWidgetProvider#onAppWidgetOptionsChanged
+12-02 04:54:09.562 31747 31747 I viewroot_draw_event: [VRI[Settings]53658cf,applyTransactionOnDraw applyImmediately]
+12-02 04:54:09.587  1376  1376 D TaskbarOverlayController: onDestroy: 	at com.android.launcher3.taskbar.PerDisplayTaskbarResource.destroyTaskbarForDisplay(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:407)
+12-02 04:54:09.587  1376  1376 D TaskbarOverlayController: 	at com.android.launcher3.taskbar.TaskbarManagerImpl.recreateTaskbarForDisplay(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:167)
+12-02 04:54:09.587  1376  1376 D TaskbarOverlayController: 	at com.android.launcher3.taskbar.TaskbarManagerImpl$$ExternalSyntheticLambda29.accept(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:76)
+12-02 04:54:09.588  1376  1376 D TaskbarOverlayController: onDestroy: Was window already present? false
+12-02 04:54:09.588  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: isTaskbarEnabled=true [dp != null]=true mUserUnlocked=true dp.isTaskbarPresent=true isTaskbarEnabled=true displayExists=true displayId=0
+12-02 04:54:09.588  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: creating taskbar displayId=0
+12-02 04:54:09.588 31747 31747 D VRI[Settings]: WindowInsets changed: statusBars:[0,146,0,0] 
+12-02 04:54:09.589  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.google.android.dialer, itemType=0, restoreFlag=0
+12-02 04:54:09.598  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.google.android.apps.messaging, itemType=0, restoreFlag=0
+12-02 04:54:09.598  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.android.chrome, itemType=0, restoreFlag=0
+12-02 04:54:09.598  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.android.vending, itemType=0, restoreFlag=0
+12-02 04:54:09.599  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.google.android.gm, itemType=0, restoreFlag=0
+12-02 04:54:09.599  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.google.android.apps.photos, itemType=0, restoreFlag=0
+12-02 04:54:09.599  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.google.android.youtube, itemType=0, restoreFlag=0
+12-02 04:54:09.615   645   655 I system_server: Background young concurrent mark compact GC freed 22MB AllocSpace bytes, 29(960KB) LOS objects, 38% free, 35MB/58MB, paused 693us,1.049ms total 314.754ms
+12-02 04:54:09.620  8226  8258 I cfak    : onAppWidgetOptionsChanged
+12-02 04:54:09.626  1376  1376 W BubbleLog: Logger of type  class com.android.launcher3.util.BubbleProtoLog  already registered.
+12-02 04:54:09.626  6750 31800 I Authzen : [DeviceStateSyncManager] The server is in sync with current state. Nothing to do
+12-02 04:54:09.627  1376  1376 W SystemServiceRegistry: No service published for: personal_context
+12-02 04:54:09.627  1376  1376 W AmbientCueRepository: spoonBarOptedIn not found, default to enabled
+12-02 04:54:09.627  1376  1376 D LauncherAmbientCueVM: onUnfilteredActionsChange: []
+12-02 04:54:09.628  1376  1449 D WorkspaceItemProcessor: processWidget: id=8, appWidgetId=3, inflationResult=InflationResult(type=2, reason=null, restoreErrorType=unspecified_widget_inflation_result, isUpdate=false, widgetInfo=AppWidgetProviderInfo(UserHandle{0}/ComponentInfo{com.google.android.calendar/com.android.calendar.widget.CalendarAppWidgetProvider}))
+12-02 04:54:09.628  1376  1376 D StatsLog: LAUNCHER_TRANSIENT_TASKBAR_HIDE
+12-02 04:54:09.631  1376  1376 D AmbientCueRepository: connectToAce: connecting TO ACE and registering
+12-02 04:54:09.631  1376  1376 W LoaderTask: stopLocked: Loader [removeCallbacks] stopping be caller: addCallbacksAndLoad
+12-02 04:54:09.632  1376  1376 V TaskbarRecentAppsController: reloadRecentTasksIfNeeded: load recents tasks
+12-02 04:54:09.632  1376  1376 D RecentTasksList: getTasks - mResultsUi still valid: 202
+12-02 04:54:09.632  1376  1376 D TaskbarManager: createTaskbarUIControllerForRecentsViewContainer displayId=0 mPrimaryDisplayId=0
+12-02 04:54:09.633  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: adding rootView displayId=0
+12-02 04:54:09.633  1376  1376 D PerDisplayTaskbarResource: recreateTaskbarForDisplay: adding root layout displayId=0
+12-02 04:54:09.636 31747 31747 I viewroot_draw_event: [VRI[Settings]53658cf,reportDrawFinished seqId=1]
+12-02 04:54:09.636 31747 31747 D AdaptiveHomepageIcon: Setting background color -3087105
+12-02 04:54:09.637 31747 31747 D AdaptiveHomepageIcon: Setting background color -5444097
+12-02 04:54:09.639 31747 31747 D BatteryBroadcastRcvr: updateBatteryStatus: action=android.intent.action.BATTERY_CHANGED
+12-02 04:54:09.639 31747 31747 D BatteryBroadcastRcvr: Battery changed: level: 100%| status: Charged| chargingStatus: 0| health: 2
+12-02 04:54:09.645  1376  1376 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-02 04:54:09.645   645  2393 I wm_relaunch_activity: [0,212408956,3,com.google.android.apps.nexuslauncher/.NexusLauncherActivity,1c00]
+12-02 04:54:09.653  1376  1376 D BubbleBarView: BubbleBar RTL properties changed, new layoutDirection=0 previous layoutDirection=-1
+12-02 04:54:09.660   645  2393 I wm_add_to_stopping: [0,212408956,com.google.android.apps.nexuslauncher/.NexusLauncherActivity,preloadRecents]
+12-02 04:54:09.660   645  2232 I WindowManager: finishDrawing of relaunch: Window{31b26c3 u0 com.android.settings/com.android.settings.Settings} 544ms
+12-02 04:54:09.661  8226  8255 I cfak    : onUpdateStarted
+12-02 04:54:09.662   645  1552 W WindowManager: applyWithNextDraw with mSyncState=1, Window{efa8d94 u0 Taskbar}, com.android.server.wm.InsetsSourceProvider.updateInsetsControlPosition:437 com.android.server.wm.InsetsSourceProvider.onPostLayout:405 com.android.server.wm.InsetsStateController.onPostLayout:210 com.android.server.wm.DisplayContent.applySurfaceChangesTransaction:5628 com.android.server.wm.RootWindowContainer.applySurfaceChangesTransaction:880 com.android.server.wm.RootWindowContainer.performSurfacePlacement:764 com.android.server.wm.WindowSurfacePlacer.performSurfacePlacementLoop:176 com.android.server.wm.WindowSurfacePlacer.performSurfacePlacement:124 
+12-02 04:54:09.663  7739  7756 V WindowManagerShell: Directly starting a new transition type=CHANGE wct=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null } handler=null
+12-02 04:54:09.663   645  2233 V WindowManager: Queueing transition: TransitionRecord{68b6e34 id=-1 type=CHANGE flags=0x0 parallelCollectType=NONE recentsDisplayId=-1}
+12-02 04:54:09.664   645   991 D ConnectivityService: NetReassign [no changes] [c 0] [a 1] [i 0]
+12-02 04:54:09.670  1376  1449 I Surface : Creating surface for consumer unnamed-1376-348 with slotExpansion=1 for 64 slots
+12-02 04:54:09.672  1376  1376 I viewroot_draw_event: [VRI[Taskbar]6bc304d,Canceling draw. cancelDueToPreDrawListener=false cancelDueToSync=true]
+12-02 04:54:09.676   491   720 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb40072500801dc90) with descriptor: '(not cached)'
+12-02 04:54:09.700  1376  1376 D Current state display 0: newValue: DESTROYED
+12-02 04:54:09.700  1376  1376 D CannedAnimCoordinator: Wrong controller access from o7.t@ed503f4, actual provider null
+12-02 04:54:09.701 31747 31747 I viewroot_draw_event: [VRI[Settings]53658cf,Canceling draw. cancelDueToPreDrawListener=false cancelDueToSync=true]
+12-02 04:54:09.702 31747 31747 D TopLvBatteryPrefControl: getBatteryInfo: com.android.settings.fuelgauge.BatteryInfo@62302cb
+12-02 04:54:09.702 31747 31747 D TopLvBatteryPrefControl: getDashboardLabel: null batteryStatusUpdate=true
+12-02 04:54:09.703  1376  1376 D RecentsView: destroy
+12-02 04:54:09.707  1376  1376 D TaskbarManager: onActivityDestroyed: displayId=0 mPrimaryDisplayId=0
+12-02 04:54:09.707  1376  1376 D TaskbarManager: onActivityDestroyed: unregistering callbacks displayId=0 mPrimaryDisplayId=0
+12-02 04:54:09.707  1376  1376 D TaskbarManager: onActivityDestroyed: setting taskbarUIController displayId=0 mPrimaryDisplayId=0
+12-02 04:54:09.707  1376  1376 W LoaderTask: stopLocked: Loader [addCallbacksAndLoad] stopping be caller: removeCallbacks
+12-02 04:54:09.708 31747 31747 D BatteryInfo: time for callback: 6ms
+12-02 04:54:09.715  8226  8261 I cfkg    : (REDACTED) Started updating widget %d with width %d
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: destroy task fragment
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: java.lang.Exception
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at com.google.android.apps.nexuslauncher.overlay.TaskFragmentOverlayManager.onActivityDestroyed(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:58)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at com.android.launcher3.Launcher.onDestroy(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:115)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at com.android.launcher3.uioverrides.QuickstepLauncher.onDestroy(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:107)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at com.google.android.apps.nexuslauncher.NexusLauncherActivity.onDestroy(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:67)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at android.app.Activity.performDestroy(Activity.java:9662)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at android.app.Instrumentation.callActivityOnDestroy(Instrumentation.java:1578)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at android.app.ActivityThread.performDestroyActivity(ActivityThread.java:6619)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at android.app.ActivityThread.handleDestroyActivity(ActivityThread.java:6664)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:6949)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:6864)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:109)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:63)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:133)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:103)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:80)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3032)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at android.os.Handler.dispatchMessageImpl(Handler.java:142)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at android.os.Handler.dispatchMessage(Handler.java:125)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at android.os.Looper.loopOnce(Looper.java:296)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at android.os.Looper.loop(Looper.java:397)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at android.app.ActivityThread.main(ActivityThread.java:9523)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at java.lang.reflect.Method.invoke(Native Method)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+12-02 04:54:09.732  1376  1376 D TaskFragmentComponent: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:939)
+12-02 04:54:09.732   645  2232 V WindowManager: Queueing transition: TransitionRecord{83f91d2 id=-1 type=CLOSE flags=0x0 parallelCollectType=NONE recentsDisplayId=-1}
+12-02 04:54:09.732   645  2232 W TransitionChain: Combining tfTransact into #395(CHANGE|R|0x0) from recfgDisp
+12-02 04:54:09.733   645  2232 V WindowManager: deferTransitionReady deferReadyDepth=1 stack=com.android.server.wm.WindowOrganizerController.applyTransaction:717 com.android.server.wm.WindowOrganizerController.applyTaskFragmentTransactionLocked:600 com.android.server.wm.TaskFragmentOrganizerController.applyTransaction:761 android.window.ITaskFragmentOrganizerController$Stub.onTransact:235 android.os.Binder.execTransactInternal:1364 
+12-02 04:54:09.733   645  2232 V WindowManager: continueTransitionReady deferReadyDepth=0 stack=com.android.server.wm.WindowOrganizerController.applyTransaction:864 com.android.server.wm.WindowOrganizerController.applyTaskFragmentTransactionLocked:600 com.android.server.wm.TaskFragmentOrganizerController.applyTransaction:761 android.window.ITaskFragmentOrganizerController$Stub.onTransact:235 android.os.Binder.execTransactInternal:1364 
+12-02 04:54:09.741   645   756 I input_focus: [Focus entering 31b26c3 com.android.settings/com.android.settings.Settings,reason=Window became focusable. Previous reason: NOT_VISIBLE]
+12-02 04:54:09.743  1376  1449 E ConsumerBase: [ImageReader-184x184f1u2816m2-1376-329] abandonLocked: ConsumerBase is abandoned!
+12-02 04:54:09.745  1376  1376 I wm_on_destroy_called: [212408956,com.google.android.apps.nexuslauncher.NexusLauncherActivity,performDestroy,45]
+12-02 04:54:09.745  1376  1376 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): null
+12-02 04:54:09.745  1376  1376 D RecentsView: reset - mEnableDrawingLiveTile: false, mRecentsAnimationController: null
+12-02 04:54:09.746   645  2233 D CoreBackPreview: Window{b0940f8 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback null
+12-02 04:54:09.746  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity}
+12-02 04:54:09.747  1376  1376 D ViewRootImpl: Skipping stats log for color mode
+12-02 04:54:09.752  1376  1376 D UnlockComponentFactory: instantiateActivity() com.google.android.apps.nexuslauncher.NexusLauncherActivity isUserLocked: false
+12-02 04:54:09.753 31747 31747 I input_focus: ViewRootImpl focus=true for com.android.settings/com.android.settings.Settings
+12-02 04:54:09.755 31747 31747 D VRI[Settings]: WindowInsets changed: navigationBars:[0,0,0,90] mandatorySystemGestures:[0,165,0,90] 
+12-02 04:54:09.756  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity}
+12-02 04:54:09.756 31747 31747 I viewroot_draw_event: [VRI[Settings]53658cf,Draw frame after cancel]
+12-02 04:54:09.762  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.android.chrome/com.google.android.apps.chrome.Main}
+12-02 04:54:09.765  8263  8337 W Looper  : Drained
+12-02 04:54:09.787  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.android.vending/com.android.vending.AssetBrowserActivity}
+12-02 04:54:09.787 31747 31747 I viewroot_draw_event: [VRI[Settings]53658cf,reportDrawFinished seqId=3]
+12-02 04:54:09.791   645   766 I ImeTracker: com.android.settings:f5d03c5: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false userId 0 displayId 0
+12-02 04:54:09.792   645   766 D InputMethodManagerService: Attach new input but force hide
+12-02 04:54:09.792   645   766 I ImeTracker: com.android.settings:a732115f: onRequestHide at ORIGIN_SERVER reason HIDE_SOFT_INPUT fromUser false userId 0 displayId 0
+12-02 04:54:09.792   645   766 I ImeTracker: com.android.settings:a732115f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-02 04:54:09.792   645   766 W InputChannel-JNI: Channel already disposed.
+12-02 04:54:09.793  1376  1376 D SearchTargetUtil: queryLength=0 size=0
+12-02 04:54:09.813  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.gm/com.google.android.gm.ConversationListActivityGmail}
+12-02 04:54:09.815  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2159 
+12-02 04:54:09.819  8226  8230 W chbox:googleapp: Missing inline cache for void byrg.d(android.content.Intent, byri, android.content.Context)
+12-02 04:54:09.821  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity}
+12-02 04:54:09.825  6607  6607 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 0, locked = false
+12-02 04:54:09.825  6607  6607 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1434 onStartInput(EditorInfo{EditorInfo{packageName=com.android.settings, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-02 04:54:09.825  6607  6607 W AndroidIME: LatinIMEBase.updateInputViewCoverNavigation():317 Null input view, cannot update padding!
+12-02 04:54:09.829  6607  6607 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 1, locked = false
+12-02 04:54:09.832  8226  8261 I cfki    : #getVoiceIntentProviderSearch: Creating voice search intent
+12-02 04:54:09.840  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity}
+12-02 04:54:09.844 31747 31747 D InsetsController: hide(ime())
+12-02 04:54:09.844 31747 31747 I ImeTracker: com.android.settings:f5d03c5: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-02 04:54:09.845   645  1363 W PackageConfigPersister: App-specific configuration not found for packageName: com.android.settings and userId: 0
+12-02 04:54:09.845  8226  8261 I cewd    : (REDACTED) Customizing widget with theme %s and shortcut %s
+12-02 04:54:09.846  8226  8261 I cfki    : #getVoiceIntentProviderSearch: Creating voice search intent
+12-02 04:54:09.847  8226  8261 I cfki    : #getVoiceIntentProviderSearch: Creating voice search intent
+12-02 04:54:09.853   645  1022 D AppWidgetServiceImpl: Trying to notify widget update for package com.google.android.googlequicksearchbox with widget id: 2
+12-02 04:54:09.853  8226  8261 I cfkg    : (REDACTED) Finished updating widget %d
+12-02 04:54:09.855   645  2232 I ImeTracker: system_server:2baa2e30: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false displayId 0
+12-02 04:54:09.857   645   667 I ImeTracker: system_server:2baa2e30: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-02 04:54:09.858  1376  1449 D LoaderTask: loadWorkspace finished
+12-02 04:54:09.858  1376  1449 W LoaderTask: LoaderTask cancelled
+12-02 04:54:09.859  1376  1449 I GridSizeMigrationDBController: Migration is not needed. destDeviceState: DeviceGridState{mGridSizeString='4,6', mNumHotseat=6, mDeviceType=1, mDbFile=launcher_4_by_6.db, mGridType=1}, srcDeviceState: DeviceGridState{mGridSizeString='4,6', mNumHotseat=6, mDeviceType=1, mDbFile=launcher_4_by_6.db, mGridType=1}
+12-02 04:54:09.859  1376  1449 D ModelDbController: isGridMigrationNecessary: no grid migration needed
+12-02 04:54:09.859  1376  1376 E RecyclerView: Cannot scroll to position a LayoutManager set. Call setLayoutManager with a non-null argument.
+12-02 04:54:09.860  1376  1376 D ActivityAllAppsContainerView: rebindAdapters: force: true
+12-02 04:54:09.860  1376  1376 D ActivityAllAppsContainerView: replaceAppsRVContainer: showTabs: false
+12-02 04:54:09.869  1376  1376 D AlphabeticalAppsList: Clearing FastScrollerSections.
+12-02 04:54:09.869  1376  1376 D AlphabeticalAppsList: Adding apps with sections. HasPrivateApps: true
+12-02 04:54:09.882  1376  1376 E RecyclerView: Cannot scroll to position a LayoutManager set. Call setLayoutManager with a non-null argument.
+12-02 04:54:09.884  1376  1376 D DeviceSearchAlg: search timeout = 200
+12-02 04:54:09.886  1376  1376 D OverviewActionsView: updateActionButtonsVisibility() called: showSingleTaskActions = [true], showGroupActions = [false]
+12-02 04:54:09.887  8226  8261 D AppWidgetLogger: Logging Widget event to Clearcut: WIDGET_UPDATED
+12-02 04:54:09.892  8226  8261 D LoggingAppWdgtPrvdrDlgt: Not adding widget ID 2. ID already exists.
+12-02 04:54:09.893  1376  1449 I GridSizeMigrationDBController: Migration is not needed. destDeviceState: DeviceGridState{mGridSizeString='4,6', mNumHotseat=6, mDeviceType=1, mDbFile=launcher_4_by_6.db, mGridType=1}, srcDeviceState: DeviceGridState{mGridSizeString='4,6', mNumHotseat=6, mDeviceType=1, mDbFile=launcher_4_by_6.db, mGridType=1}
+12-02 04:54:09.893  1376  1449 D LoaderTask: loadWorkspace: loading default favorites if necessary
+12-02 04:54:09.894  1376  1449 D LoaderTask: loadWorkspace: Packages with active install/update sessions: []
+12-02 04:54:09.894  8226  8261 I cfak    : onUpdateCompleted
+12-02 04:54:09.896  1376  1449 D LoaderTask: No pinned shortcuts found for user UserHandle{0}
+12-02 04:54:09.897  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.google.android.dialer, itemType=0, restoreFlag=0
+12-02 04:54:09.897  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.google.android.apps.messaging, itemType=0, restoreFlag=0
+12-02 04:54:09.897  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.android.chrome, itemType=0, restoreFlag=0
+12-02 04:54:09.897  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.android.vending, itemType=0, restoreFlag=0
+12-02 04:54:09.898  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.google.android.gm, itemType=0, restoreFlag=0
+12-02 04:54:09.898  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.google.android.apps.photos, itemType=0, restoreFlag=0
+12-02 04:54:09.898  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.google.android.youtube, itemType=0, restoreFlag=0
+12-02 04:54:09.899  1376  1449 D WorkspaceItemProcessor: processWidget: id=8, appWidgetId=3, inflationResult=InflationResult(type=2, reason=null, restoreErrorType=unspecified_widget_inflation_result, isUpdate=false, widgetInfo=AppWidgetProviderInfo(UserHandle{0}/ComponentInfo{com.google.android.calendar/com.android.calendar.widget.CalendarAppWidgetProvider}))
+12-02 04:54:09.899  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity}
+12-02 04:54:09.914  7739  7739 I viewroot_draw_event: [VRI[StatusBar]9297fe7,Draw frame after cancel]
+12-02 04:54:09.919  1376  1376 D PerDisplayTaskbarResource: setActivityInteractor: mActivityInteractor=null displayId=0
+12-02 04:54:09.920  1376  1376 D PerDisplayTaskbarResource: updateTaskbarsVisibility displayId=0
+12-02 04:54:09.920  1376  1376 D PerDisplayTaskbarResource: setActivityInteractor: registering activity lifecycle callbacks. displayId=0
+12-02 04:54:09.920  1376  1376 D PerDisplayTaskbarResource: setRecentsViewContainer displayId=0
+12-02 04:54:09.920  1376  1376 D TaskbarManager: createTaskbarUIControllerForRecentsViewContainer displayId=0 mPrimaryDisplayId=0
+12-02 04:54:09.921  7739  7799 I viewroot_draw_event: [VRI[ScreenDecorOverlay]34ce888,Draw frame after cancel]
+12-02 04:54:09.927  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity}
+12-02 04:54:09.940  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.android.chrome/com.google.android.apps.chrome.Main}
+12-02 04:54:09.955  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.android.vending/com.android.vending.AssetBrowserActivity}
+12-02 04:54:09.957  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.gm/com.google.android.gm.ConversationListActivityGmail}
+12-02 04:54:09.959  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity}
+12-02 04:54:09.960  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity}
+12-02 04:54:09.960  1376  1376 D AllAppsTransitionController: shouldProtectHeader: false skipScrim: false state: Normal stateManager.getState(): Normal
+12-02 04:54:09.961  1376  1376 D KeyboardInsetsHandler: setState, toState:Normal StateManager(mLastStableState:Normal, mCurrentStableState:Normal, mState:Normal, mRestState:null, isInTransition:false)
+12-02 04:54:09.967  1376  1376 D KeyboardInsetsHandler: removePendingImeController: pendingImeController=null
+12-02 04:54:09.967  1376  1376 D KeyboardStateManager: hideKeyboard
+12-02 04:54:09.967  1376  1376 D KeyboardStateManager: isImeShown: false
+12-02 04:54:09.967  1376  1376 D KeyboardStateManager: hideKeyboard: WIC IS NULL
+12-02 04:54:09.967  1376  1376 D KeyboardStateManager: InputMethodManager: android.view.inputmethod.InputMethodManager@3341483 token: null
+12-02 04:54:09.967  1376  1376 W LoaderTask: stopLocked: Loader [removeCallbacks] stopping be caller: addCallbacksAndLoad
+12-02 04:54:09.968  1376  1376 D OverviewActionsView: updateActionButtonsVisibility() called: showSingleTaskActions = [true], showGroupActions = [false]
+12-02 04:54:09.969  1376  1376 D b/475447538: Rotation Helper = [mStateHandlerRequest=0, mCurrentStateRequest=0, mLastActivityFlags=-1, mIgnoreAutoRotateSettings=true, mForceAllowRotationForTesting=false, mDestroyed=false, mIsFixedLandscape=false]
+12-02 04:54:09.969   645  2233 V WindowManager: Queueing transition: TransitionRecord{66c1382 id=-1 type=CHANGE flags=0x0 parallelCollectType=NONE recentsDisplayId=-1}
+12-02 04:54:09.972  1376  1376 I wm_on_create_called: [212408956,com.google.android.apps.nexuslauncher.NexusLauncherActivity,performCreate,208]
+12-02 04:54:10.018  1376  1376 D BaseActivity: Launcher flags updated: [state_started] +[state_started]
+12-02 04:54:10.018  1376  1376 I wm_on_start_called: [212408956,com.google.android.apps.nexuslauncher.NexusLauncherActivity,handleStartActivity,0]
+12-02 04:54:10.019  1376  1376 D ActivityAllAppsContainerView: rebindAdapters: force: false
+12-02 04:54:10.019  1376  1376 D ActivityAllAppsContainerView: rebindAdapters: Not needed.
+12-02 04:54:10.019  1376  1376 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_user_active] +[state_resumed|state_user_active]
+12-02 04:54:10.019  1376  1376 I wm_on_resume_called: [212408956,com.google.android.apps.nexuslauncher.NexusLauncherActivity,LIFECYCLER_RESUME_ACTIVITY,0]
+12-02 04:54:10.021  1376  1449 I Surface : Creating surface for consumer unnamed-1376-349 with slotExpansion=1 for 64 slots
+12-02 04:54:10.023   645  2233 W InputChannel-JNI: Channel already disposed.
+12-02 04:54:10.024  1376  1376 D BaseActivity: Launcher flags updated: [state_started|state_user_active] -[state_resumed]
+12-02 04:54:10.024  1376  1376 W SplitSelectStateCtor: Missing session instanceIds
+12-02 04:54:10.024  1376  1376 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-02 04:54:10.024  1376  1376 I wm_on_paused_called: [212408956,com.google.android.apps.nexuslauncher.NexusLauncherActivity,performPause,0]
+12-02 04:54:10.026  1376  1376 I viewroot_draw_event: [VRI[Taskbar]6bc304d,Draw frame after cancel]
+12-02 04:54:10.054  1376  1449 E ConsumerBase: [ImageReader-184x184f1u2816m2-1376-330] abandonLocked: ConsumerBase is abandoned!
+12-02 04:54:10.063  7739  7799 I viewroot_draw_event: [VRI[ScreenDecorOverlay]34ce888,reportDrawFinished seqId=7]
+12-02 04:54:10.064  7739  7799 I viewroot_draw_event: [VRI[ScreenDecorOverlayBottom]7b4d20,Draw frame after cancel]
+12-02 04:54:10.067  7739  7739 I viewroot_draw_event: [VRI[StatusBar]9297fe7,reportDrawFinished seqId=175]
+12-02 04:54:10.068  1376  1376 I viewroot_draw_event: [VRI[Taskbar]6bc304d,reportDrawFinished seqId=182]
+12-02 04:54:10.068  1376  1376 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@e5c3d9c
+12-02 04:54:10.069  1376  1376 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): com.android.launcher3.uioverrides.QuickstepLauncher$2@979337a
+12-02 04:54:10.072  1376  2492 E s.nexuslauncher: Invalid resource ID 0x00000000.
+12-02 04:54:10.072  1376  1376 I OseWidgetView: setAppWidget providerInfo=AppWidgetProviderInfo(UserHandle{0}/ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.apps.gsa.staticplugins.searchwidget.GoogleSearchWidgetProvider})
+12-02 04:54:10.072  1376  1376 I OseWidgetView: updateAppWidget view=android.widget.RemoteViews@6bd9788
+12-02 04:54:10.073  7739  7739 D SsCardRecyclerViewAdapter: Updating Smartspace targets to targets for Lockscreen
+12-02 04:54:10.073  7739  7799 I viewroot_draw_event: [VRI[ScreenDecorOverlayBottom]7b4d20,reportDrawFinished seqId=8]
+12-02 04:54:10.077  7739  7739 D SsCardRecyclerViewAdapter: Updating Smartspace targets to targets for Lockscreen
+12-02 04:54:10.083  7739  7739 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+12-02 04:54:10.084  7739  7739 E DateSmartspaceView: No tap action can be set up
+12-02 04:54:10.087  7739  7739 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@9626cc3
+12-02 04:54:10.087  7739  7739 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@9626cc3
+12-02 04:54:10.087  7739  7739 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+12-02 04:54:10.088  7739  7739 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+12-02 04:54:10.088  7739  7739 E DateSmartspaceView: No tap action can be set up
+12-02 04:54:10.088  7739  7739 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@9626cc3
+12-02 04:54:10.088  7739  7739 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+12-02 04:54:10.088  7739  7739 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+12-02 04:54:10.092  1376  1380 I s.nexuslauncher: NativeAlloc concurrent mark compact GC freed 6214KB AllocSpace bytes, 4(128KB) LOS objects, 49% free, 9000KB/17MB, paused 19.970ms,1.468ms total 116.029ms
+12-02 04:54:10.100   645  1022 D AppWidgetServiceImpl: Trying to notify widget update deferred for id: 3
+12-02 04:54:10.100   645   664 V WindowManager: Sent Transition (#395) createdAt=12-02 04:54:09.084 via request=TransitionRequestInfo { type = CHANGE, triggerTask = null, pipChange = null, remoteTransitionInfo = null, displayChanges = [DisplayChange { displayId = 0, startAbsBounds = Rect(0, 0 - 2076, 2152), endAbsBounds = Rect(0, 0 - 2076, 2152), endDisplayAreaInfo = null, startRotation = -1, endRotation = -1, physicalDisplayChanged = false, disconnectReparentDisplay = -1, endInsetsState = null }], requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 395 }
+12-02 04:54:10.100   645   664 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+12-02 04:54:10.100   645   664 V WindowManager:     info={id=395 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-02 04:54:10.100   645   664 V WindowManager:         {WCT{RemoteToken{b9997da Display{#0 state=ON size=2076x2152 ROTATION_0}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31#219)/@0x78b60cc sb=Rect(0, 0 - 2076, 2152) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0}
+12-02 04:54:10.100   645   664 V WindowManager:     ]}
+12-02 04:54:10.101  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:54:10.101   645  1552 I ImeTracker: system_server:4429730d: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false displayId 0
+12-02 04:54:10.101  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:54:10.101  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:54:10.101  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:54:10.101  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:54:10.101   645   726 D CoreBackPreview: Window{24be5ce u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@350aa01, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-02 04:54:10.101   645   726 D CoreBackPreview: Window{24be5ce u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@aeae0a6, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-02 04:54:10.102  7739  7802 V WindowManagerShell: onTransitionReady(transaction=2770253936003)
+12-02 04:54:10.102  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:54:10.102  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:54:10.102  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:54:10.102  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:54:10.102  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:54:10.102  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 04:54:10.102  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 04:54:10.102   645  1022 D AppWidgetServiceImpl: Trying to notify widget update deferred for id: 3
+12-02 04:54:10.103  7739  7756 V WindowManagerShell: onTransitionReady (#395) android.os.BinderProxy@e2f3e3d: {id=395 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-02 04:54:10.103  7739  7756 V WindowManagerShell:         {m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31#219)/@0xee5ee6d sb=Rect(0, 0 - 2076, 2152) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 snapshot=Surface(name=transition snapshot: Display{#0 state=ON size=2076x2152 ROTATION_0}#1792)/@0xbd9eaa2}
+12-02 04:54:10.103  7739  7756 V WindowManagerShell:     ]}
+12-02 04:54:10.103  7739  7756 V WindowManagerShell: Playing animation for (#395) android.os.BinderProxy@e2f3e3d@0
+12-02 04:54:10.103  7739  7756 D ShellSplitScreen: startAnimation: transition=395 isSplitActive=false
+12-02 04:54:10.103  7739  7756 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-02 04:54:10.104  7739  7756 V ShellDesktopMode: DesktopMixedTransitionHandler: No pending desktop transition
+12-02 04:54:10.104  7739  7756 V WindowManagerShell: start default transition animation, info = {id=395 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31#219)/@0xee5ee6d sb=Rect(0, 0 - 2076, 2152) eb=Rect(0, 0 - 2076, 2152) epz=Point(2076, 2152) d=0 snapshot=Surface(name=transition snapshot: Display{#0 state=ON size=2076x2152 ROTATION_0}#1792)/@0xbd9eaa2}]}
+12-02 04:54:10.104  7739  7756 V WindowManagerShell: Display is changing, resolve the animation hint.
+12-02 04:54:10.104  1376  1376 D VRI[NexusLauncherActivity]: WindowInsets changed: 2076x2152 statusBars:[0,146,0,0] navigationBars:[0,0,0,90] mandatorySystemGestures:[0,165,0,90] 
+12-02 04:54:10.104  1376  1376 D OverviewActionsView: updateActionButtonsVisibility() called: showSingleTaskActions = [true], showGroupActions = [false]
+12-02 04:54:10.105   645  1022 D AppWidgetServiceImpl: Trying to notify widget update deferred for id: 3
+12-02 04:54:10.105  1376  1376 D LauncherStateManager: StateManager.cancelAnimation: animation ongoing: false, partial trace:
+12-02 04:54:10.105  1376  1376 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.reapplyState(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:39)
+12-02 04:54:10.105  1376  1376 D LauncherStateManager: 	at com.android.launcher3.LauncherRootView.updateInsets(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:55)
+12-02 04:54:10.105  1376  1376 D LauncherStateManager: 	at com.android.launcher3.LauncherRootView.onApplyWindowInsets(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:17)
+12-02 04:54:10.105  1376  1376 D AllAppsTransitionController: shouldProtectHeader: false skipScrim: false state: Normal stateManager.getState(): Normal
+12-02 04:54:10.105  1376  1376 D KeyboardInsetsHandler: setState, toState:Normal StateManager(mLastStableState:Normal, mCurrentStableState:Normal, mState:Normal, mRestState:null, isInTransition:false)
+12-02 04:54:10.105  1376  1376 D KeyboardInsetsHandler: removePendingImeController: pendingImeController=null
+12-02 04:54:10.105  1376  1376 D KeyboardStateManager: hideKeyboard
+12-02 04:54:10.105  1376  1376 D KeyboardStateManager: isImeShown: false
+12-02 04:54:10.105  7739  7756 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@b560194
+12-02 04:54:10.107  1376  1376 I viewroot_draw_event: [VRI[NexusLauncherActivity]70e0c73,applyTransactionOnDraw applyImmediately]
+12-02 04:54:10.108  1376  1376 I viewroot_draw_event: [VRI[NexusLauncherActivity]70e0c73,Not drawing due to not visible. Reason=!mAppVisible && !mForceDecorViewVisibility]
+12-02 04:54:10.108  1376  1376 I viewroot_draw_event: [VRI[NexusLauncherActivity]70e0c73,reportDrawFinished seqId=1]
+12-02 04:54:10.131  1376  1376 E ActivityThread: Activity com.google.android.apps.nexuslauncher.NexusLauncherActivity has leaked IntentReceiver a9.c0@c2c60d8 that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-02 04:54:10.131  1376  1376 E ActivityThread: android.app.IntentReceiverLeaked: Activity com.google.android.apps.nexuslauncher.NexusLauncherActivity has leaked IntentReceiver a9.c0@c2c60d8 that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.app.LoadedApk$ReceiverDispatcher.<init>(LoadedApk.java:2090)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.app.LoadedApk.getReceiverDispatcher(LoadedApk.java:1830)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.app.ContextImpl.registerReceiverInternal(ContextImpl.java:1989)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1941)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1929)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.content.ContextWrapper.registerReceiver(ContextWrapper.java:793)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at com.google.android.systemui.smartspace.IcuDateTextView$$ExternalSyntheticLambda4.run(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:12)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.os.Handler.handleCallback(Handler.java:1095)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.os.Handler.dispatchMessage(Handler.java:125)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.os.Looper.loopOnce(Looper.java:296)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.os.Looper.loop(Looper.java:397)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.os.HandlerThread.run(HandlerThread.java:139)
+12-02 04:54:10.131  1376  1376 E ActivityThread: Activity com.google.android.apps.nexuslauncher.NexusLauncherActivity has leaked IntentReceiver com.android.launcher3.util.SimpleBroadcastReceiver@fcbbce8 that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-02 04:54:10.131  1376  1376 E ActivityThread: android.app.IntentReceiverLeaked: Activity com.google.android.apps.nexuslauncher.NexusLauncherActivity has leaked IntentReceiver com.android.launcher3.util.SimpleBroadcastReceiver@fcbbce8 that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.app.LoadedApk$ReceiverDispatcher.<init>(LoadedApk.java:2090)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.app.LoadedApk.getReceiverDispatcher(LoadedApk.java:1830)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.app.ContextImpl.registerReceiverInternal(ContextImpl.java:1989)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1948)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.content.ContextWrapper.registerReceiver(ContextWrapper.java:812)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.content.ContextWrapper.registerReceiver(ContextWrapper.java:812)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at com.android.launcher3.util.SimpleBroadcastReceiver$register$1$1.run(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:13)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.os.Handler.handleCallback(Handler.java:1095)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.os.Handler.dispatchMessage(Handler.java:125)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.os.Looper.loopOnce(Looper.java:296)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.os.Looper.loop(Looper.java:397)
+12-02 04:54:10.131  1376  1376 E ActivityThread: 	at android.os.HandlerThread.run(HandlerThread.java:139)
+12-02 04:54:10.132   645   667 I ImeTracker: system_server:4429730d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-02 04:54:10.133  7739  7802 V WindowManagerShell: onTransitionReady(transaction=2770253936076)
+12-02 04:54:10.133  7739  7756 V WindowManagerShell: onTransitionReady (#396) android.os.BinderProxy@91bd4a7: {id=396 t=CHANGE f=0x0 trk=0 r=[] c=[]}
+12-02 04:54:10.133  7739  7756 V WindowManagerShell: No transition roots in (#396) android.os.BinderProxy@91bd4a7@0 so abort
+12-02 04:54:10.133  7739  7756 V WindowManagerShell: Transition was merged: (#396) android.os.BinderProxy@91bd4a7@0 into (#395) android.os.BinderProxy@e2f3e3d@0
+12-02 04:54:10.134   645   667 V WindowManager: deferTransitionReady deferReadyDepth=1 stack=com.android.server.wm.WindowOrganizerController.applyTransaction:717 com.android.server.wm.WindowOrganizerController.applyTransaction:641 com.android.server.wm.WindowOrganizerController.lambda$applyTaskFragmentTransactionLocked$5:617 com.android.server.wm.WindowOrganizerController.$r8$lambda$b9SZ7IAloD3MuUhvAJTdz5zHJ5k:0 com.android.server.wm.WindowOrganizerController$$ExternalSyntheticLambda4.onCollectStarted:0 
+12-02 04:54:10.134   645   664 V WindowManager: Sent Transition (#396) createdAt=12-02 04:54:09.663
+12-02 04:54:10.134   645   667 D ActivityTaskManager: Remove task fragment: deleteTaskFragment
+12-02 04:54:10.134   645   664 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+12-02 04:54:10.134   645   667 I wm_tf_removed: [191287014,3]
+12-02 04:54:10.134   645   664 V WindowManager:     info={id=396 t=CHANGE f=0x0 trk=0 r=[] c=[]}
+12-02 04:54:10.134   645   667 V WindowManager: continueTransitionReady deferReadyDepth=0 stack=com.android.server.wm.WindowOrganizerController.applyTransaction:864 com.android.server.wm.WindowOrganizerController.applyTransaction:641 com.android.server.wm.WindowOrganizerController.lambda$applyTaskFragmentTransactionLocked$5:617 com.android.server.wm.WindowOrganizerController.$r8$lambda$b9SZ7IAloD3MuUhvAJTdz5zHJ5k:0 com.android.server.wm.WindowOrganizerController$$ExternalSyntheticLambda4.onCollectStarted:0 
+12-02 04:54:10.135   645   667 V WindowManager: Defer transition id=397 for TaskFragmentTransaction=android.os.Binder@87697ad
+12-02 04:54:10.136  1376  1376 D LauncherAmbientCueVM: Debounced empty action: updating state
+12-02 04:54:10.137  7739  7756 V WindowManagerShell: Transition requested (#397): android.os.BinderProxy@e13816f TransitionRequestInfo { type = CLOSE, triggerTask = null, pipChange = null, remoteTransitionInfo = RemoteTransitionInfo { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a981e7c, debugName = TaskFragmentComponent, filter = null }, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 397 }
+12-02 04:54:10.137  7739  7756 W DisconnectHandler: No disconnect change found in the transition, not handling request.
+12-02 04:54:10.137  7739  7756 V ShellDesktopMode: DesktopTasksController: skipping handleRequest reason=triggerTask is null
+12-02 04:54:10.137  7739  7756 V WindowManagerShell: RemoteTransition directly requested for (#397) android.os.BinderProxy@e13816f: RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a981e7c, appThread = null, debugName = TaskFragmentComponent, filter = null }
+12-02 04:54:10.137  7739  7756 V WindowManagerShell: Transition (#397): request handled by RemoteTransitionHandler
+12-02 04:54:10.138  1376  1376 D ActivityAllAppsContainerView: rebindAdapters: force: false
+12-02 04:54:10.138  1376  1376 D ActivityAllAppsContainerView: rebindAdapters: Not needed.
+12-02 04:54:10.140  1376  1376 D InputMonitorCompat: Input event receiver for monitor (minus-one-disp0) disposed
+12-02 04:54:10.140   645   756 W InputDispatcher: channel '[Gesture Monitor] minus-one' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-02 04:54:10.140   645   756 E InputDispatcher: channel '[Gesture Monitor] minus-one' ~ Channel is unrecoverably broken and will be disposed!
+12-02 04:54:10.141   645  1552 W InputChannel-JNI: Channel already disposed.
+12-02 04:54:10.142  1376  1376 W InputChannel-JNI: Channel already disposed.
+12-02 04:54:10.142  1376  1376 D InputMonitorCompat: Input monitor (minus-one-disp0) disposed
+12-02 04:54:10.142  1376  1447 D InputMonitorCompat: Input monitor (minus-one-disp0) created
+12-02 04:54:10.153   645   673 D ActivityManager: sync unfroze 3131 com.android.providers.calendar for 3
+12-02 04:54:10.155   645   746 I am_unfreeze: [3131,com.android.providers.calendar,3]
+12-02 04:54:10.165   645   726 V WindowManager: Continue transition id=397 for TaskFragmentTransaction=android.os.Binder@87697ad
+12-02 04:54:10.169  1376  1449 D LoaderTask: loadWorkspace finished
+12-02 04:54:10.170  1376  1449 W LoaderTask: LoaderTask cancelled
+12-02 04:54:10.170  1376  1449 I GridSizeMigrationDBController: Migration is not needed. destDeviceState: DeviceGridState{mGridSizeString='4,6', mNumHotseat=6, mDeviceType=1, mDbFile=launcher_4_by_6.db, mGridType=1}, srcDeviceState: DeviceGridState{mGridSizeString='4,6', mNumHotseat=6, mDeviceType=1, mDbFile=launcher_4_by_6.db, mGridType=1}
+12-02 04:54:10.170  1376  1449 D ModelDbController: isGridMigrationNecessary: no grid migration needed
+12-02 04:54:10.170   645  1022 D AppWidgetServiceImpl: Trying to notify widget update deferred for id: 3
+12-02 04:54:10.171  1376  1449 I GridSizeMigrationDBController: Migration is not needed. destDeviceState: DeviceGridState{mGridSizeString='4,6', mNumHotseat=6, mDeviceType=1, mDbFile=launcher_4_by_6.db, mGridType=1}, srcDeviceState: DeviceGridState{mGridSizeString='4,6', mNumHotseat=6, mDeviceType=1, mDbFile=launcher_4_by_6.db, mGridType=1}
+12-02 04:54:10.171  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:54:10.171  1376  1449 D LoaderTask: loadWorkspace: loading default favorites if necessary
+12-02 04:54:10.171  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:54:10.171  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:54:10.171  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:54:10.171  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:54:10.172  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:54:10.172  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:54:10.172  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:54:10.172  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:54:10.172   645   667 V WindowManager: deferTransitionReady deferReadyDepth=1 stack=com.android.server.wm.WindowOrganizerController.applyTransaction:717 com.android.server.wm.WindowOrganizerController.applyTransaction:641 com.android.server.wm.WindowOrganizerController.lambda$applyTaskFragmentTransactionLocked$5:617 com.android.server.wm.WindowOrganizerController.$r8$lambda$b9SZ7IAloD3MuUhvAJTdz5zHJ5k:0 com.android.server.wm.WindowOrganizerController$$ExternalSyntheticLambda4.onCollectStarted:0 
+12-02 04:54:10.172  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:54:10.172  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 04:54:10.172   645   667 I wm_tf_created: [235812424,3]
+12-02 04:54:10.172  1376  1449 D LoaderTask: loadWorkspace: Packages with active install/update sessions: []
+12-02 04:54:10.172   645   667 V WindowManager: continueTransitionReady deferReadyDepth=0 stack=com.android.server.wm.WindowOrganizerController.applyTransaction:864 com.android.server.wm.WindowOrganizerController.applyTransaction:641 com.android.server.wm.WindowOrganizerController.lambda$applyTaskFragmentTransactionLocked$5:617 com.android.server.wm.WindowOrganizerController.$r8$lambda$b9SZ7IAloD3MuUhvAJTdz5zHJ5k:0 com.android.server.wm.WindowOrganizerController$$ExternalSyntheticLambda4.onCollectStarted:0 
+12-02 04:54:10.173  1376  1449 D LoaderTask: No pinned shortcuts found for user UserHandle{0}
+12-02 04:54:10.173   645   664 V WindowManager: Sent Transition (#397) createdAt=12-02 04:54:09.732 via request=TransitionRequestInfo { type = CLOSE, triggerTask = null, pipChange = null, remoteTransitionInfo = RemoteTransitionInfo { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@4473ce1, debugName = TaskFragmentComponent, filter = null }, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 397 }
+12-02 04:54:10.173  1376  1376 D TaskFragmentComponent: Setting valid task fragment surface control in TYPE_TASK_FRAGMENT_APPEARED
+12-02 04:54:10.173   645   667 V WindowManager: Defer transition id=398 for TaskFragmentTransaction=android.os.Binder@7f46ef4
+12-02 04:54:10.173   645   664 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+12-02 04:54:10.173   645   664 V WindowManager:     info={id=397 t=CLOSE f=0x0 trk=0 r=[] c=[]}
+12-02 04:54:10.173  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 04:54:10.177  7739  7832 V WindowManagerShell: onTransitionReady(transaction=2770253936147)
+12-02 04:54:10.177  7739  7756 V WindowManagerShell: onTransitionReady (#397) android.os.BinderProxy@e13816f: {id=397 t=CLOSE f=0x0 trk=0 r=[] c=[]}
+12-02 04:54:10.177  7739  7756 V WindowManagerShell: No transition roots in (#397) android.os.BinderProxy@e13816f@0 so abort
+12-02 04:54:10.177  7739  7756 V WindowManagerShell: Transition was merged: (#397) android.os.BinderProxy@e13816f@0 into (#395) android.os.BinderProxy@e2f3e3d@0
+12-02 04:54:10.177  1376  1447 D InputMonitorCompat: Input event receiver for monitor (minus-one-disp0) created
+12-02 04:54:10.178   645  2233 V WindowManager: Queueing transition: TransitionRecord{446092 id=-1 type=CLOSE flags=0x0 parallelCollectType=NONE recentsDisplayId=-1}
+12-02 04:54:10.178   645  2233 W TransitionChain: Combining tfTransact into #398(CHANGE|R|0x0) from tfTransact
+12-02 04:54:10.178   645  2233 V WindowManager: deferTransitionReady deferReadyDepth=1 stack=com.android.server.wm.WindowOrganizerController.applyTransaction:717 com.android.server.wm.WindowOrganizerController.applyTaskFragmentTransactionLocked:600 com.android.server.wm.TaskFragmentOrganizerController.applyTransaction:761 com.android.server.wm.TaskFragmentOrganizerController.onTransactionHandled:727 android.window.ITaskFragmentOrganizerController$Stub.onTransact:220 
+12-02 04:54:10.178   645  2233 V WindowManager: continueTransitionReady deferReadyDepth=0 stack=com.android.server.wm.WindowOrganizerController.applyTransaction:864 com.android.server.wm.WindowOrganizerController.applyTaskFragmentTransactionLocked:600 com.android.server.wm.TaskFragmentOrganizerController.applyTransaction:761 com.android.server.wm.TaskFragmentOrganizerController.onTransactionHandled:727 android.window.ITaskFragmentOrganizerController$Stub.onTransact:220 
+12-02 04:54:10.178   645  2233 V WindowManager: Continue transition id=398 for TaskFragmentTransaction=android.os.Binder@7f46ef4
+12-02 04:54:10.189   645  1022 D AppWidgetServiceImpl: Trying to notify widget update deferred for id: 3
+12-02 04:54:10.190  1376  1376 D TaskFragmentComponent: release and clear taskSurface
+12-02 04:54:10.192  7739  7756 V WindowManagerShell: Transition requested (#398): android.os.BinderProxy@86a668 TransitionRequestInfo { type = CHANGE, triggerTask = null, pipChange = null, remoteTransitionInfo = RemoteTransitionInfo { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@c78ba81, debugName = TaskFragmentComponent, filter = null }, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 398 }
+12-02 04:54:10.192  7739  7756 W DisconnectHandler: No disconnect change found in the transition, not handling request.
+12-02 04:54:10.192  7739  7756 V ShellDesktopMode: DesktopTasksController: skipping handleRequest reason=triggerTask is null
+12-02 04:54:10.192  7739  7756 V WindowManagerShell: RemoteTransition directly requested for (#398) android.os.BinderProxy@86a668: RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@c78ba81, appThread = null, debugName = TaskFragmentComponent, filter = null }
+12-02 04:54:10.192  7739  7756 V WindowManagerShell: Transition (#398): request handled by RemoteTransitionHandler
+12-02 04:54:10.193   645   667 V WindowManager: deferTransitionReady deferReadyDepth=1 stack=com.android.server.wm.WindowOrganizerController.applyTransaction:717 com.android.server.wm.WindowOrganizerController.applyTransaction:641 com.android.server.wm.WindowOrganizerController.lambda$applyTaskFragmentTransactionLocked$5:617 com.android.server.wm.WindowOrganizerController.$r8$lambda$b9SZ7IAloD3MuUhvAJTdz5zHJ5k:0 com.android.server.wm.WindowOrganizerController$$ExternalSyntheticLambda4.onCollectStarted:0 
+12-02 04:54:10.195   645   667 V WindowManager: continueTransitionReady deferReadyDepth=0 stack=com.android.server.wm.WindowOrganizerController.applyTransaction:864 com.android.server.wm.WindowOrganizerController.applyTransaction:641 com.android.server.wm.WindowOrganizerController.lambda$applyTaskFragmentTransactionLocked$5:617 com.android.server.wm.WindowOrganizerController.$r8$lambda$b9SZ7IAloD3MuUhvAJTdz5zHJ5k:0 com.android.server.wm.WindowOrganizerController$$ExternalSyntheticLambda4.onCollectStarted:0 
+12-02 04:54:10.195  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:54:10.195  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:54:10.195  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:54:10.195  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:54:10.195  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:54:10.195  3002  3249 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 04:54:10.195  3002  3249 I AiAiEcho: EchoTargets: 
+12-02 04:54:10.195  3002  3249 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 04:54:10.195  3002  3249 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 04:54:10.195  3002  3249 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 04:54:10.195  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 04:54:10.195  3002  3249 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 04:54:10.199  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.google.android.dialer, itemType=0, restoreFlag=0
+12-02 04:54:10.201   645   664 V WindowManager: Sent Transition (#398) createdAt=12-02 04:54:09.969 via request=TransitionRequestInfo { type = CHANGE, triggerTask = null, pipChange = null, remoteTransitionInfo = RemoteTransitionInfo { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@2638660, debugName = TaskFragmentComponent, filter = null }, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 398 }
+12-02 04:54:10.201   645   664 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+12-02 04:54:10.201   645   664 V WindowManager:     info={id=398 t=CHANGE f=0x0 trk=0 r=[] c=[]}
+12-02 04:54:10.202  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.google.android.apps.messaging, itemType=0, restoreFlag=0
+12-02 04:54:10.203  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.android.chrome, itemType=0, restoreFlag=0
+12-02 04:54:10.203  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.android.vending, itemType=0, restoreFlag=0
+12-02 04:54:10.204  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.google.android.gm, itemType=0, restoreFlag=0
+12-02 04:54:10.204   645  1166 I wm_set_requested_orientation: [-1,com.google.android.apps.nexuslauncher/.NexusLauncherActivity]
+12-02 04:54:10.208  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.google.android.apps.photos, itemType=0, restoreFlag=0
+12-02 04:54:10.219   491   635 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb400725008025b10) with descriptor: '(not cached)'
+12-02 04:54:10.220   491   635 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb400725008025b10) with descriptor: '(not cached)'
+12-02 04:54:10.220  7739  7756 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=false, height=456
+12-02 04:54:10.220  7739  7756 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=true, height=456
+12-02 04:54:10.221  7739  8390 V WindowManagerShell: onTransitionReady(transaction=2770253936156)
+12-02 04:54:10.222  7739  7756 V WindowManagerShell: onTransitionReady (#398) android.os.BinderProxy@86a668: {id=398 t=CHANGE f=0x0 trk=0 r=[] c=[]}
+12-02 04:54:10.223  7739  7756 V WindowManagerShell: No transition roots in (#398) android.os.BinderProxy@86a668@0 so abort
+12-02 04:54:10.223  7739  7756 V WindowManagerShell: Transition was merged: (#398) android.os.BinderProxy@86a668@0 into (#395) android.os.BinderProxy@e2f3e3d@0
+12-02 04:54:10.223  7739  7756 V WindowManagerShell: Transition requested (#399): android.os.BinderProxy@9342f67 TransitionRequestInfo { type = CLOSE, triggerTask = null, pipChange = null, remoteTransitionInfo = RemoteTransitionInfo { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@253c114, debugName = TaskFragmentComponent, filter = null }, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 399 }
+12-02 04:54:10.223  7739  7756 W DisconnectHandler: No disconnect change found in the transition, not handling request.
+12-02 04:54:10.223  7739  7756 V ShellDesktopMode: DesktopTasksController: skipping handleRequest reason=triggerTask is null
+12-02 04:54:10.223  7739  7756 V WindowManagerShell: RemoteTransition directly requested for (#399) android.os.BinderProxy@9342f67: RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@253c114, appThread = null, debugName = TaskFragmentComponent, filter = null }
+12-02 04:54:10.223  7739  7756 V WindowManagerShell: Transition (#399): request handled by RemoteTransitionHandler
+12-02 04:54:10.222  1376  1449 D WorkspaceItemProcessor: valid target true, marking restored: com.google.android.youtube, itemType=0, restoreFlag=0
+12-02 04:54:10.225  1376  1449 D WorkspaceItemProcessor: processWidget: id=8, appWidgetId=3, inflationResult=InflationResult(type=2, reason=null, restoreErrorType=unspecified_widget_inflation_result, isUpdate=false, widgetInfo=AppWidgetProviderInfo(UserHandle{0}/ComponentInfo{com.google.android.calendar/com.android.calendar.widget.CalendarAppWidgetProvider}))
+12-02 04:54:10.225   645   664 V WindowManager: Sent Transition (#399) createdAt=12-02 04:54:10.178 via request=TransitionRequestInfo { type = CLOSE, triggerTask = null, pipChange = null, remoteTransitionInfo = RemoteTransitionInfo { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@4eaa88c, debugName = TaskFragmentComponent, filter = null }, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 399 }
+12-02 04:54:10.225   645   664 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+12-02 04:54:10.225   645   664 V WindowManager:     info={id=399 t=CLOSE f=0x0 trk=0 r=[] c=[]}
+12-02 04:54:10.225  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity}
+12-02 04:54:10.231  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity}
+12-02 04:54:10.236  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.android.chrome/com.google.android.apps.chrome.Main}
+12-02 04:54:10.244  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.android.vending/com.android.vending.AssetBrowserActivity}
+12-02 04:54:10.247  7739  7748 V WindowManagerShell: onTransitionReady(transaction=2770253936164)
+12-02 04:54:10.247  7739  7756 V WindowManagerShell: onTransitionReady (#399) android.os.BinderProxy@9342f67: {id=399 t=CLOSE f=0x0 trk=0 r=[] c=[]}
+12-02 04:54:10.247  7739  7756 V WindowManagerShell: No transition roots in (#399) android.os.BinderProxy@9342f67@0 so abort
+12-02 04:54:10.247  7739  7756 V WindowManagerShell: Transition was merged: (#399) android.os.BinderProxy@9342f67@0 into (#395) android.os.BinderProxy@e2f3e3d@0
+12-02 04:54:10.253  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.gm/com.google.android.gm.ConversationListActivityGmail}
+12-02 04:54:10.261  7739  7756 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#395) android.os.BinderProxy@e2f3e3d@0
+12-02 04:54:10.265  7739  7756 V WindowManagerShell: Track 0 became idle
+12-02 04:54:10.265  7739  7756 V WindowManagerShell: All active transition animations finished
+12-02 04:54:10.265   645   664 V WindowManager: Finish Transition (#395): created at 12-02 04:54:09.084 collect-started=0.022ms request-sent=0.034ms started=75.199ms ready=655.707ms sent=1010.162ms commit=42.723ms finished=1179.243ms
+12-02 04:54:10.265   645   664 V WindowManager: Finish Transition (#396): created at 12-02 04:54:09.663 collect-started=435.812ms started=468.232ms ready=468.29ms sent=469.622ms finished=600.25ms
+12-02 04:54:10.265   645   664 V WindowManager: Finish Transition (#397): created at 12-02 04:54:09.732 collect-started=401.128ms request-sent=403.133ms started=404.704ms ready=438.389ms sent=439.061ms finished=531.597ms
+12-02 04:54:10.265   645   664 V WindowManager: Finish Transition (#398): created at 12-02 04:54:09.969 collect-started=201.935ms request-sent=203.768ms started=222.896ms ready=222.86ms sent=223.445ms finished=294.528ms
+12-02 04:54:10.265   645   664 V WindowManager: Finish Transition (#399): created at 12-02 04:54:10.178 collect-started=15.253ms request-sent=22.057ms started=45.884ms ready=45.844ms sent=46.849ms finished=86.038ms
+12-02 04:54:10.268   645   667 I wm_stop_activity: [0,212408956,com.google.android.apps.nexuslauncher/.NexusLauncherActivity]
+12-02 04:54:10.281  1376  1376 D BaseActivity: Launcher flags updated: [] -[state_started|state_user_active]
+12-02 04:54:10.281  1376  1376 D LauncherStateManager: StateManager.goToState: fromState: Normal, toState: Normal, partial trace:
+12-02 04:54:10.281  1376  1376 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:26)
+12-02 04:54:10.281  1376  1376 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:35)
+12-02 04:54:10.281  1376  1376 D LauncherStateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme 4b96215a9d9b4c1494121442fbf9d6e89857c91e1d76ddcc689701971259418a:31)
+12-02 04:54:10.281  1376  1376 D LauncherStateManager: StateManager.onRepeatStateSetAborted: state: Normal
+12-02 04:54:10.281  1376  1376 D KeyboardStateManager: hideKeyboard
+12-02 04:54:10.281  1376  1376 D KeyboardStateManager: isImeShown: false
+12-02 04:54:10.281  1376  1376 D StatsLog: LAUNCHER_ONSTOP
+12-02 04:54:10.281  1376  1376 I wm_on_stop_called: [212408956,com.google.android.apps.nexuslauncher.NexusLauncherActivity,STOP_ACTIVITY_ITEM,0]
+12-02 04:54:10.281  1376  1376 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+12-02 04:54:10.283   645   985 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-02 04:54:10.284  7739  7756 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=false, height=456
+12-02 04:54:10.286  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity}
+12-02 04:54:10.299  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity}
+12-02 04:54:10.323  1376  1449 D LoaderTask: loadWorkspace finished
+12-02 04:54:10.334  1376  1449 D LoaderTask: sanitizeData finished
+12-02 04:54:10.337  1376  1449 D LoaderTask: bindWorkspace finished
+12-02 04:54:10.349  3002  3249 I AiAiEcho: AppPredictionInputConnectorImpl#createPredictionSession
+12-02 04:54:10.357  1376  1449 D LoaderTask: Sending first screen broadcast with shouldAttachArchivingExtras=false
+12-02 04:54:10.357  1376  1449 D FirstScreenBroadcastModel: Sending First Screen Broadcast for installer=com.android.vending, total packages=0
+12-02 04:54:10.357  1376  1449 D LoaderTask: step 1 loading workspace complete
+12-02 04:54:10.368  1376  1376 D ModelCallbacks: startBinding: hotseat layout was vertical: false and is setting to false
+12-02 04:54:10.370  1376  1447 I LauncherAppWidgetHostView: App widget created with id: 3
+12-02 04:54:10.370  1376  1447 I LauncherAppWidgetHostView: App widget with id: 3 loaded
+12-02 04:54:10.385  1376  1447 D SsCardRecyclerViewAdapter: Updating Smartspace targets to targets for Lockscreen
+12-02 04:54:10.388  1376  1447 D SsCardRecyclerViewAdapter: Updating Smartspace targets to targets for Lockscreen
+12-02 04:54:10.388  1376  1447 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+12-02 04:54:10.389   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:54:10.404  3002  3249 I AiAiEcho: AppPredictionInputConnectorImpl#createPredictionSession
+12-02 04:54:10.415   645  1166 D ActivityManager: sync unfroze 3022 com.google.android.apps.wallpaper for 7
+12-02 04:54:10.415   645  1166 I am_uid_active: 10198
+12-02 04:54:10.425  1376  1376 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 0 and y = 0
+12-02 04:54:10.425  1376  1376 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.android.launcher3.views.DoubleShadowBubbleTextView{1d64dbd VFED..C.. ......ID 0,0-0,0 #1}
+12-02 04:54:10.425  1376  1376 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 1 and y = 0
+12-02 04:54:10.425  1376  1376 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.android.launcher3.views.DoubleShadowBubbleTextView{11cdfb2 VFED..C.. ......ID 0,0-0,0 #2}
+12-02 04:54:10.425  1376  1376 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 2 and y = 0
+12-02 04:54:10.425  1376  1376 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.android.launcher3.views.DoubleShadowBubbleTextView{b1fab03 VFED..C.. ......ID 0,0-0,0 #3}
+12-02 04:54:10.425  1376  1376 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.android.launcher3.views.DoubleShadowBubbleTextView{9e8ea80 VFED..C.. ......ID 0,0-0,0 #4}
+12-02 04:54:10.425  1376  1376 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.android.launcher3.views.DoubleShadowBubbleTextView{e9f08b9 VFED..C.. ......ID 0,0-0,0 #5}
+12-02 04:54:10.425  1376  1376 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.android.launcher3.views.DoubleShadowBubbleTextView{67544fe VFED..C.. ......ID 0,0-0,0 #6}
+12-02 04:54:10.425  1376  1376 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.android.launcher3.views.DoubleShadowBubbleTextView{567f45f VFED..C.. ......ID 0,0-0,0 #7}
+12-02 04:54:10.425  1376  1376 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.android.launcher3.widget.LauncherAppWidgetHostView{a322eac VFE...... R.....I. 0,0-0,0 #8}
+12-02 04:54:10.425  1376  1376 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.google.android.apps.nexuslauncher.qsb.SmartspaceViewContainer{69e7775 V.E...... ......I. 0,0-0,0 #7f0a0343 app:id/search_container_workspace}
+12-02 04:54:10.427  1376  1376 D b/387844520: getOutlineOffsetX: measured width = 0, mNormalizedIconSize = 147, last updated width = 0
+12-02 04:54:10.427  1376  1376 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 3 and y = 0
+12-02 04:54:10.427  1376  1376 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.android.launcher3.views.PredictedAppIcon{4661057 VFED..C.. ......ID 0,0-0,0}
+12-02 04:54:10.427   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:54:10.427  1376  1376 D b/387844520: getOutlineOffsetX: measured width = 0, mNormalizedIconSize = 147, last updated width = 0
+12-02 04:54:10.427  1376  1376 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 4 and y = 0
+12-02 04:54:10.427  1376  1376 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.android.launcher3.views.PredictedAppIcon{2b9a744 VFED..C.. ......ID 0,0-0,0}
+12-02 04:54:10.428  1376  1376 D b/387844520: getOutlineOffsetX: measured width = 0, mNormalizedIconSize = 147, last updated width = 0
+12-02 04:54:10.428  1376  1376 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 5 and y = 0
+12-02 04:54:10.428  1376  1376 D CellLayout: Adding view to ShortcutsAndWidgetsContainer: com.android.launcher3.views.PredictedAppIcon{c9b202d VFED..C.. ......ID 0,0-0,0}
+12-02 04:54:10.429  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.android.camera2/com.android.camera.CameraLauncher}
+12-02 04:54:10.431  1376  1376 D SmartspaceInteractor: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=SmartspaceTarget{mSmartspaceTargetId='date_card_794317_92634', mHeaderAction=null, mBaseAction=null, mCreationTimeMillis=0, mExpiryTimeMillis=0, mScore=0.0, mActionChips=[], mIconGrid=[], mFeatureType=1, mSensitive=false, mShouldShowExpanded=false, mSourceNotificationKey='null', mComponentName=ComponentInfo{com.google.android.apps.nexuslauncher/a9.x}, mUserHandle=UserHandle{0}, mAssociatedSmartspaceTargetId='null', mSliceUri=null, mWidget=null, mTemplateData=BaseTemplateData{mTemplateType=1, mPrimaryItem=null, mSubtitleItem=null, mSubtitleSupplementalItem=null, mSupplementalLineItem=null, mSupplementalAlarmItem=null, mLayoutWeight=0}, mRemoteViews=null}, mSmartspaceActionId='null', mEventType=8}
+12-02 04:54:10.431   645   746 I am_unfreeze: [3022,com.google.android.apps.wallpaper,7]
+12-02 04:54:10.432  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.android.chrome/com.google.android.apps.chrome.Main}
+12-02 04:54:10.433   645  1364 W DisplayManagerService: Display info not found in cache for display 1, callingUid 10198
+12-02 04:54:10.436  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.android.settings/com.android.settings.Settings}
+12-02 04:54:10.438   645   673 D ActivityManager: sync unfroze 6403 com.android.vending for 3
+12-02 04:54:10.441  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.android.vending/com.android.vending.AssetBrowserActivity}
+12-02 04:54:10.441  6403  6403 I Finsky  : [2] Memory trim requested to level 40
+12-02 04:54:10.442  6403  6403 I Finsky  : [2] Flushing in-memory image cache
+12-02 04:54:10.444  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity}
+12-02 04:54:10.445  3002  3249 I AiAiEcho: AmbientDataPredictorImpl No tracked ambient data found for ID: date_card_794317_92634; for event type: 8, skipping event processing.
+12-02 04:54:10.446   645   746 I am_unfreeze: [6403,com.android.vending,3]
+12-02 04:54:10.447   645   991 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:54:10.447  6403  6403 I Finsky  : [2] Memory trim requested to level 40
+12-02 04:54:10.447  6403  6403 I Finsky  : [2] Flushing in-memory image cache
+12-02 04:54:10.447   645   991 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:54:10.449  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.apps.maps/com.google.android.maps.MapsActivity}
+12-02 04:54:10.451  6403  6403 I Finsky  : [2] Handling launcher configuration broadcast Intent { act=com.android.launcher3.action.FIRST_SCREEN_ACTIVE_INSTALLS flg=0x10 xflg=0x4 pkg=com.android.vending cmp=com.android.vending/com.google.android.finsky.setup.LauncherConfigurationReceiver (has extras) }
+12-02 04:54:10.453  6403  6403 I Finsky  : [2] Received launcher configuration broadcast items:
+12-02 04:54:10.453  6403  6403 I Finsky  : [2] 	hotseat: []
+12-02 04:54:10.453  6403  6403 I Finsky  : [2] 	widgets: []
+12-02 04:54:10.453  6403  6403 I Finsky  : [2] 	shortcuts: []
+12-02 04:54:10.453  6403  6403 I Finsky  : [2] 	folder shortcuts: []
+12-02 04:54:10.453  6403  6403 I Finsky  : [2] 	hotseat installed: []
+12-02 04:54:10.453  6403  6403 I Finsky  : [2] 	widgets installed: []
+12-02 04:54:10.453  6403  6403 I Finsky  : [2] 	shortcuts installed: []
+12-02 04:54:10.453  6403  6403 I Finsky  : [2] 	folder shortcuts installed: []
+12-02 04:54:10.453  6403  6436 I Finsky  : [46] RECEIVER_LAUNCHER_CONFIGURATION#logWorkEndAndFinishGoAsync: SUCCESS
+12-02 04:54:10.455  6403  6403 I Finsky  : [2] Memory trim requested to level 40
+12-02 04:54:10.455  6403  6403 I Finsky  : [2] Flushing in-memory image cache
+12-02 04:54:10.455  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity}
+12-02 04:54:10.455  3022  4290 D DefaultGoogleWallpaperPreferences: getDefaultRecentWallpapers -> had defaults, returning
+12-02 04:54:10.456  3022  3027 W .apps.wallpaper: Reducing the number of considered missed Gc histogram windows from 124 to 100
+12-02 04:54:10.459  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity}
+12-02 04:54:10.460  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.activities.MusicActivity}
+12-02 04:54:10.464  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.calendar/com.android.calendar.AllInOneActivity}
+12-02 04:54:10.465  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.contacts/com.android.contacts.activities.PeopleActivity}
+12-02 04:54:10.469  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.deskclock/com.android.deskclock.DeskClock}
+12-02 04:54:10.479  1376  1382 W System  : A resource failed to call release. 
+12-02 04:54:10.480  1376  1449 I Surface : Creating surface for consumer unnamed-1376-350 with slotExpansion=1 for 64 slots
+12-02 04:54:10.485  1376  1449 E ConsumerBase: [ImageReader-184x184f1u2816m2-1376-331] abandonLocked: ConsumerBase is abandoned!
+12-02 04:54:10.485  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity}
+12-02 04:54:10.489  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.gm/com.google.android.gm.ConversationListActivityGmail}
+12-02 04:54:10.492  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity}
+12-02 04:54:10.494  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.android.stk/com.android.stk.StkMain}
+12-02 04:54:10.495  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.apps.safetyhub/com.google.android.apps.safetyhub.LauncherActivity}
+12-02 04:54:10.497  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.documentsui/com.android.documentsui.LauncherActivity}
+12-02 04:54:10.499  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.glasses.companion/com.google.android.glasses.companion.startup.SplashActivity}
+12-02 04:54:10.500  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchActivity}
+12-02 04:54:10.501  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.umer9538.headroom_example/com.umer9538.headroom_example.MainActivity}
+12-02 04:54:10.502  1376  1449 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}
+12-02 04:54:10.503  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Camera sectionName: C
+12-02 04:54:10.503  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Chrome sectionName: C
+12-02 04:54:10.503  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Settings sectionName: S
+12-02 04:54:10.503  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Play Store sectionName: P
+12-02 04:54:10.503  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Drive sectionName: D
+12-02 04:54:10.504  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Maps sectionName: M
+12-02 04:54:10.504  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Messages sectionName: M
+12-02 04:54:10.504  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Photos sectionName: P
+12-02 04:54:10.504  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: YT Music sectionName: Y
+12-02 04:54:10.504  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Calendar sectionName: C
+12-02 04:54:10.505  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Contacts sectionName: C
+12-02 04:54:10.505  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Clock sectionName: C
+12-02 04:54:10.505  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Phone sectionName: P
+12-02 04:54:10.505  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Gmail sectionName: G
+12-02 04:54:10.505  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: YouTube sectionName: Y
+12-02 04:54:10.505  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: TMoble sectionName: T
+12-02 04:54:10.505  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Safety sectionName: S
+12-02 04:54:10.505  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Files sectionName: F
+12-02 04:54:10.506  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Glasses sectionName: G
+12-02 04:54:10.506  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Google sectionName: G
+12-02 04:54:10.506  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Headroom sectionName: H
+12-02 04:54:10.506  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: subject_app sectionName: S
+12-02 04:54:10.507  1376  1449 D LoaderTask: loadAllApps finished
+12-02 04:54:10.507  1376  1449 D LoaderTask: bindAllApps finished
+12-02 04:54:10.507  1376  1376 D AllAppsStore: setApps: apps.length=22
+12-02 04:54:10.507  1376  1376 D AllAppsStore: notifyUpdate: notifying listeners
+12-02 04:54:10.507  1376  1376 D AllAppsStore: setApps: apps.length=22
+12-02 04:54:10.507  1376  1376 D AllAppsStore: notifyUpdate: notifying listeners
+12-02 04:54:10.507  1376  1449 D LoaderTask: update AllApps icon cache finished
+12-02 04:54:10.507  1376  1449 D LoaderTask: saving all shortcuts in icon cache
+12-02 04:54:10.507  1376  1449 D LoaderTask: step 2 loading AllApps complete
+12-02 04:54:10.508  1376  1376 D ActivityAllAppsContainerView: onAppsUpdated; number of apps: 22
+12-02 04:54:10.508  1376  1376 D ActivityAllAppsContainerView: rebindAdapters: force: false
+12-02 04:54:10.508  1376  1376 D ActivityAllAppsContainerView: rebindAdapters: Not needed.
+12-02 04:54:10.508  1376  1376 D StatsLog: LAUNCHER_ALLAPPS_COUNT
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: Clearing FastScrollerSections.
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: Adding apps with sections. HasPrivateApps: false
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: C with appInfoTitle: Calendar
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Drive
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: F with appInfoTitle: Files
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: G with appInfoTitle: Glasses
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: H with appInfoTitle: Headroom
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: M with appInfoTitle: Maps
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: P with appInfoTitle: Phone
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: S with appInfoTitle: Safety
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: T with appInfoTitle: TMoble
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: Y with appInfoTitle: YouTube
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: Adding FastScrollSection duplicate to scroll to the bottom.
+12-02 04:54:10.508  1376  1449 D LoaderTask: loadDeepShortcuts finished
+12-02 04:54:10.508  1376  1449 D LoaderTask: saving deep shortcuts in icon cache
+12-02 04:54:10.508  1376  1449 D LoaderTask: step 3 loading all shortcuts complete
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: Clearing FastScrollerSections.
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: Adding apps with sections. HasPrivateApps: false
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: C with appInfoTitle: Calendar
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Drive
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: F with appInfoTitle: Files
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: G with appInfoTitle: Glasses
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: H with appInfoTitle: Headroom
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: M with appInfoTitle: Maps
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: P with appInfoTitle: Phone
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: S with appInfoTitle: Safety
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: T with appInfoTitle: TMoble
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: Y with appInfoTitle: YouTube
+12-02 04:54:10.508  1376  1376 D AlphabeticalAppsList: Adding FastScrollSection duplicate to scroll to the bottom.
+12-02 04:54:10.509  3002  3002 I AiAiEcho: SearchContextManagerImpl::setSearchContext resultTypes=[139867] extras=[Bundle[{launcher.maxInlineIcons=3, dynamic_ranking_m3_enabled=true, qs_tiles_asi_enabled=true, allowlist_enabled=false, one_search_enabled=true, system_clock=true, version_code=12, gms_play_query_lower_bound=2, gms_play_query_upper_bound=20, recent_search_block_enabled=true, gms_play_feature_supported=true, launcher.gridSize=6, showhiddentargets_enabled=false, ose_info=1}]] sessionId=[com.google.android.apps.nexuslauncher:2049853b-f91e-4cc1-93cd-1deed5949591,0]
+12-02 04:54:10.510   645  2027 W ApplicationInfo: Large ApplicationInfo parcel: size=19220 package=com.google.android.googlequicksearchbox sharedLibs=3 resDirs=2 overlayPaths=2
+12-02 04:54:10.510   645  2027 W ParceledListSlice: Element #27 is 20388 bytes.
+12-02 04:54:10.510   645  2027 W ApplicationInfo: Large ApplicationInfo parcel: size=19220 package=com.google.android.googlequicksearchbox sharedLibs=3 resDirs=2 overlayPaths=2
+12-02 04:54:10.510   645  2027 W ParceledListSlice: Element #28 is 20568 bytes.
+12-02 04:54:10.510   645  2027 W ApplicationInfo: Large ApplicationInfo parcel: size=19220 package=com.google.android.googlequicksearchbox sharedLibs=3 resDirs=2 overlayPaths=2
+12-02 04:54:10.510   645  2027 W ParceledListSlice: Element #29 is 20780 bytes.
+12-02 04:54:10.510   645  2027 W ApplicationInfo: Large ApplicationInfo parcel: size=19220 package=com.google.android.googlequicksearchbox sharedLibs=3 resDirs=2 overlayPaths=2
+12-02 04:54:10.510   645  2027 W ParceledListSlice: Element #30 is 20292 bytes.
+12-02 04:54:10.510   645  2027 W ParceledListSlice: Overly large reply size: 82052
+12-02 04:54:10.510  1376  1447 D SearchTargetUtil: queryLength=0 size=1
+12-02 04:54:10.510  1376  1447 D SearchTargetUtil: layoutType=icon_row resultType=4096 packageName=
+12-02 04:54:10.576  1376  1449 I Surface : Creating surface for consumer unnamed-1376-351 with slotExpansion=1 for 64 slots
+12-02 04:54:10.580  1376  1449 E ConsumerBase: [ImageReader-184x184f1u2816m2-1376-332] abandonLocked: ConsumerBase is abandoned!
+12-02 04:54:10.582  1376  1449 I Surface : Creating surface for consumer unnamed-1376-352 with slotExpansion=1 for 64 slots
+12-02 04:54:10.587  1376  1449 E ConsumerBase: [ImageReader-184x184f1u2816m2-1376-333] abandonLocked: ConsumerBase is abandoned!
+12-02 04:54:10.589  1376  1449 I Surface : Creating surface for consumer unnamed-1376-353 with slotExpansion=1 for 64 slots
+12-02 04:54:10.594  1376  1449 E ConsumerBase: [ImageReader-184x184f1u2816m2-1376-334] abandonLocked: ConsumerBase is abandoned!
+12-02 04:54:10.596  1376  1449 I Surface : Creating surface for consumer unnamed-1376-354 with slotExpansion=1 for 64 slots
+12-02 04:54:10.600  1376  1449 E ConsumerBase: [ImageReader-184x184f1u2816m2-1376-335] abandonLocked: ConsumerBase is abandoned!
+12-02 04:54:10.602  1376  1449 I Surface : Creating surface for consumer unnamed-1376-355 with slotExpansion=1 for 64 slots
+12-02 04:54:10.606  1376  1449 E ConsumerBase: [ImageReader-184x184f1u2816m2-1376-336] abandonLocked: ConsumerBase is abandoned!
+12-02 04:54:10.610  1376  1449 W ApplicationInfo: Large ApplicationInfo parcel: size=19220 package=com.google.android.googlequicksearchbox sharedLibs=3 resDirs=2 overlayPaths=2
+12-02 04:54:10.611  1376  1449 W ApplicationInfo: Large ApplicationInfo parcel: size=19220 package=com.google.android.googlequicksearchbox sharedLibs=3 resDirs=2 overlayPaths=2
+12-02 04:54:10.612  1376  1449 W ApplicationInfo: Large ApplicationInfo parcel: size=19220 package=com.google.android.googlequicksearchbox sharedLibs=3 resDirs=2 overlayPaths=2
+12-02 04:54:10.614  1376  1449 W ApplicationInfo: Large ApplicationInfo parcel: size=19220 package=com.google.android.googlequicksearchbox sharedLibs=3 resDirs=2 overlayPaths=2
+12-02 04:54:10.680  1376  1449 I Surface : Creating surface for consumer unnamed-1376-356 with slotExpansion=1 for 64 slots
+12-02 04:54:10.684  1376  1449 E ConsumerBase: [ImageReader-184x184f1u2816m2-1376-337] abandonLocked: ConsumerBase is abandoned!
+12-02 04:54:10.810  1376  1449 D LoaderTask: load widgets finished
+12-02 04:54:10.811  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Settings sectionName: S
+12-02 04:54:10.811  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Photos sectionName: P
+12-02 04:54:10.811  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Battery sectionName: B
+12-02 04:54:10.811  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Chrome sectionName: C
+12-02 04:54:10.811  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Gmail sectionName: G
+12-02 04:54:10.811  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Drive sectionName: D
+12-02 04:54:10.812  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Clock sectionName: C
+12-02 04:54:10.812  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Contacts sectionName: C
+12-02 04:54:10.812  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Calendar sectionName: C
+12-02 04:54:10.812  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Maps sectionName: M
+12-02 04:54:10.812  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: YouTube Music sectionName: Y
+12-02 04:54:10.812  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: YouTube sectionName: Y
+12-02 04:54:10.812  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Google sectionName: G
+12-02 04:54:10.813  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Android System Intelligence sectionName: A
+12-02 04:54:10.813  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Digital Wellbeing sectionName: D
+12-02 04:54:10.813  1376  1449 D AlphabeticIndexCompat: computeSectionName: cs: Conversations sectionName: C
+12-02 04:54:10.813  1376  1449 D LoaderTask: bindWidgets finished
+12-02 04:54:10.813  1376  1449 D LoaderTask: saving all widgets in icon cache
+12-02 04:54:10.813  1376  1449 D LoaderTask: finish icon update
+12-02 04:54:10.813  1376  1449 D QuickstepModelDelegate: Successfully registered for launcher snapshot logging!
+12-02 04:54:10.813  1376  1449 E Launcher.Model: Loader task completed, name: [addCallbacksAndLoad], mIsCommitted=true
+12-02 04:54:10.829  1376  1376 D b/387844520: getOutlineOffsetX: measured width = 0, mNormalizedIconSize = 147, last updated width = 0
+12-02 04:54:10.829  1376  1376 D b/387844520: getOutlineOffsetX: measured width = 0, mNormalizedIconSize = 147, last updated width = 0
+12-02 04:54:10.829  1376  1376 D b/387844520: getOutlineOffsetX: measured width = 0, mNormalizedIconSize = 147, last updated width = 0
+12-02 04:54:10.859  1376  1449 I Surface : Creating surface for consumer unnamed-1376-357 with slotExpansion=1 for 64 slots
+12-02 04:54:10.863  1376  1449 E ConsumerBase: [ImageReader-184x184f1u2816m2-1376-338] abandonLocked: ConsumerBase is abandoned!
+12-02 04:54:10.948   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:54:11.066   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:54:11.161   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:54:11.282   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:54:11.376   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:54:11.479   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:54:11.704   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:54:11.739   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:54:11.837   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:54:11.882 31747 31747 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1325 android.content.ContextWrapper.sendBroadcast:508 android.content.ContextWrapper.sendBroadcast:508 com.android.settings.fuelgauge.batteryusage.BootBroadcastReceiver.$r8$lambda$NYbzklSftprvatAlISPsV0wCKqc:86 com.android.settings.fuelgauge.batteryusage.BootBroadcastReceiver$$ExternalSyntheticLambda0.run:0 
+12-02 04:54:11.893 31747 31747 D BootBroadcastReceiver: refresh periodic job from action=com.android.settings.battery.action.PERIODIC_JOB_RECHECK
+12-02 04:54:11.895 31747 31766 D PeriodicJobManager: schedule next alarm job at Dec 02, 2026, 05:00:00
+12-02 04:54:11.960   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:54:12.059   491   580 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+12-02 04:54:12.123  1376  1449 I Surface : Creating surface for consumer unnamed-1376-358 with slotExpansion=1 for 64 slots
+12-02 04:54:12.126  1376  1449 E ConsumerBase: [ImageReader-184x184f1u2816m2-1376-339] abandonLocked: ConsumerBase is abandoned!
+12-02 04:54:12.187  1376  1449 I Surface : Creating surface for consumer unnamed-1376-359 with slotExpansion=1 for 64 slots
+12-02 04:54:12.191  1376  1449 E ConsumerBase: [ImageReader-184x184f1u2816m2-1376-340] abandonLocked: ConsumerBase is abandoned!
+12-02 04:54:12.358  1376  1449 I Surface : Creating surface for consumer unnamed-1376-360 with slotExpansion=1 for 64 slots
+12-02 04:54:12.362  1376  1449 E ConsumerBase: [ImageReader-184x184f1u2816m2-1376-341] abandonLocked: ConsumerBase is abandoned!
+12-02 04:54:12.429  1376  1449 I Surface : Creating surface for consumer unnamed-1376-361 with slotExpansion=1 for 64 slots
+12-02 04:54:12.432  1376  1449 E ConsumerBase: [ImageReader-184x184f1u2816m2-1376-342] abandonLocked: ConsumerBase is abandoned!
+12-02 04:54:12.636  1376  1449 I Surface : Creating surface for consumer unnamed-1376-362 with slotExpansion=1 for 64 slots
+12-02 04:54:12.640  1376  1449 E ConsumerBase: [ImageReader-184x184f1u2816m2-1376-343] abandonLocked: ConsumerBase is abandoned!
+12-02 04:54:13.250  1299  1299 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-02 04:54:13.288   645  1015 I AdbWifiNetworkMonitor: Wi-Fi network available
+12-02 04:54:13.288   645   985 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-02 04:54:13.288   645  1015 I AdbWifiNetworkMonitor: Received the same Wi-Fi SSID. Ignoring.
+12-02 04:54:13.291   645   991 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:54:13.291   645   991 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 04:54:13.294   645   991 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 0]
+12-02 04:54:13.294  6750 31620 I NearbyMediums: Wifi changed new SSID: "AndroidWifi"
+12-02 04:54:13.294  6750 31620 I NearbyMediums: WifiLanConnectivityInfo is not changed, skip notify.
+12-02 04:54:13.295  6750  6782 I NullBinder: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl, calling uid: 1000, calling pid: 0
+12-02 04:54:13.295  6750  6782 W libbinder.Binder: Large reply transaction of 1056768 bytes, interface descriptor , function: UNKNOWN_FUNCTION_NAME, code: 1, flags: 17
+12-02 04:54:13.797  6750 31620 I NearbySharing: Network state changed: NetworkState(isRestricted=false, isOnline=true, isCongested=false, isMetered=false, isWifiConnected=true)
+12-02 04:54:13.842  1243  1372 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+12-02 04:54:13.842  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-02 04:54:13.842  1243  1372 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-02 04:54:13.842  1243  1372 V SatelliteController: satelliteConfigParser is not ready
+12-02 04:54:13.842  1243  1372 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-02 04:54:13.843  1243  1372 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-02 04:54:13.843  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-02 04:54:13.843  1243  1372 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-02 04:54:13.843  1243  1372 V SatelliteController: satelliteConfigParser is not ready
+12-02 04:54:13.843  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-02 04:54:13.843  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-02 04:54:13.843  1243  1372 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-02 04:54:13.843  1243  1372 V SatelliteController: satelliteConfigParser is not ready
+12-02 04:54:13.843  1243  1372 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-02 04:54:13.843  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+12-02 04:54:13.843  1243  1372 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-02 04:54:13.843  1243  1372 V SatelliteController: satelliteConfigParser is not ready
+12-02 04:54:13.843  1243  1372 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-02 04:54:13.843  1243  1372 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+12-02 04:54:13.843  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+12-02 04:54:13.843  1243  1372 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-02 04:54:13.843  1243  1372 V SatelliteController: satelliteConfigParser is not ready
+12-02 04:54:13.843  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectTypeViaConfigUpdater: return null (satelliteConfig is null)
+12-02 04:54:13.843  1243  1372 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-02 04:54:13.843  1243  1372 D TelephonyConfigUpdateInstallReceiver: getConfigParser: domain=satellite
+12-02 04:54:13.843  1243  1372 V SatelliteController: satelliteConfigParser is not ready
+12-02 04:54:13.843  1243  1372 D SatelliteController: isSatelliteAttachSupportedViaConfigupdater: return null (satelliteConfig is null)
+12-02 04:54:14.249  1846  1846 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:logcat -d -b main,system,crash,events -v threadtime -T '12-02 04:54:09.000''

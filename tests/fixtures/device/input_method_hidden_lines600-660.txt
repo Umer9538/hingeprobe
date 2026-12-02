@@ -1,0 +1,61 @@
+      #64 TYPE_HIDE - STATUS_CANCEL - system_server:cf19fe3a (0ms):
+        startTime=2026-12-02 04:38:39.898 (timestamp=1513464) ORIGIN_SERVER
+        reason=IME_REQUESTED_CHANGED_LISTENER PHASE_SERVER_SHOULD_HIDE
+        userId=-10000 displayId=0
+        requestWindowName=not set
+  UserId=0
+    mBindingController:
+      mSelectedImeId=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+      mCurrentSubtype=android.view.inputmethod.InputMethodSubtype@5f09455b
+      mCurSeq=22
+      mCurImeId=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+      mBackgroundConnection=com.android.server.inputmethod.InputMethodBindingController$BackgroundConnection@71f09f7
+      mMainConnection=com.android.server.inputmethod.InputMethodBindingController$MainConnection@abbe615
+      mVisibleConnection=null
+      mCurToken=android.os.Binder@8e29782
+      mCurDisplayId=0
+      mActive=true
+      mCurHostInputToken=android.os.BinderProxy@dcb7388
+      mCurImeIntent=Intent { act=android.view.InputMethod xflg=0x4 cmp=com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME (has extras) }
+      mCurIme=com.android.server.inputmethod.IInputMethodInvoker@243988f
+      mImeWindowVis=0
+      mBackDisposition=0
+      mSelectedDisplayId=0
+      mDeviceId=0
+      mSupportsStylusHw=true
+      mSupportsConnectionlessStylusHw=true
+    mCurClient=ClientState{563c424 mUid=10229 mPid=15306 mSelfReportedDisplayId=0}
+    mFocusedWindowPerceptible={android.os.BinderProxy@d39625b=true, android.os.BinderProxy@e6c4d48=true, android.os.BinderProxy@aedffdb=true, null=true, android.os.BinderProxy@41693=true, android.os.BinderProxy@a35e709=true, android.os.BinderProxy@88b535d=true}
+    mImeBindingState:
+      mFocusedWindow=android.os.BinderProxy@e6c4d48
+      mFocusedWindowSoftInputMode=STATE_UNSPECIFIED|ADJUST_RESIZE
+      mFocusedWindowClient=ClientState{563c424 mUid=10229 mPid=15306 mSelfReportedDisplayId=0}
+    mBoundToMethod=true
+    mEnabledSession=SessionState{uid=10229 pid=15306 ime=169e7e3 session=48d3142 channel=ClientState{563c424 mUid=10229 mPid=15306 mSelfReportedDisplayId=0} userId=0}
+    mVisibilityStateComputer:
+      mImeHiddenByDisplayPolicy=false
+      mInputShown=false
+      mLastImeTargetWindow=android.os.BinderProxy@e6c4d48
+    mInFullscreenMode=false
+    mEnabledA11ySessions={}
+    Input Methods:
+      InputMethod #0:
+        mId=com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService mSettingsActivityName=com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.ui.VoiceImeSettingsActivity mLanguageSettingsActivityName=null mIsVrOnly=false mIsVirtualDeviceOnly=false mSupportsSwitchingToNextInputMethod=false mInlineSuggestionsEnabled=false mSupportsInlineSuggestionsWithTouchExploration=false mSuppressesSpellChecker=false mShowInInputMethodPicker=true mSupportsStylusHandwriting=false mSupportsConnectionlessStylusHandwriting=false mStylusHandwritingSettingsActivityAttr=null
+        mIsDefaultResId=0x0
+        Service:
+          priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+          ServiceInfo:
+            name=com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService
+            packageName=com.google.android.tts
+            labelRes=0x7f140345 nonLocalizedLabel=null icon=0x0 banner=0x0
+            enabled=true exported=true directBootAware=false
+            permission=android.permission.BIND_INPUT_METHOD
+            flags=0x0
+            ApplicationInfo:
+              name=com.google.android.apps.speech.tts.googletts.GoogleTTSRoot_Application
+              packageName=com.google.android.tts
+              labelRes=0x7f14002d nonLocalizedLabel=null icon=0x7f110000 banner=0x0
+              className=com.google.android.apps.speech.tts.googletts.GoogleTTSRoot_Application
+              processName=com.google.android.tts
+              taskAffinity=null
+              uid=10166 flags=0x24cbbe45 privateFlags=0x8c081100 theme=0x7f1502c1
