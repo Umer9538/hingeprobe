@@ -40,7 +40,7 @@ the tool writes them into `after_state.txt`:
   the emulator, folded, landscape.
 - `activity_markor_unfolded_cutout.txt`: the third-party app Markor
   2026.10.0 on the emulator, unfolded.
-- `activity_fossify_notes_folded.txt` and
+- `activity_fossify_notes_folded.txt`, `ui/fossify_notes_folded.xml` and
   `screens/fossify_notes_folded_mostly_white.png`: the third-party app
   Fossify Notes 1.7.0 on the emulator after the fold step.
 

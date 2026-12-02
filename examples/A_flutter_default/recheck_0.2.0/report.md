@@ -78,7 +78,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - device states: 0=CLOSED, 1=HALF_OPENED, 2=OPENED, 3=REAR_DISPLAY_MODE
 - APK `subject_a.apk`, 15487486 bytes, sha256 `3565ce847ff929f4b706f3fa45406db4dc1f97eb168f4ef85aa12f5462a24834`
 - activity `dev.hingeprobe.subject_app/.MainActivity`, version 1.0.0
-- run started 2026-12-02T10:51:20Z, took 200.2 s
+- run started 2026-12-02T16:19:49Z, took 247.6 s
 
 ## Step details
 
@@ -89,7 +89,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell am force-stop dev.hingeprobe.subject_app`
 - command: `adb -s emulator-5554 shell am start -W -n dev.hingeprobe.subject_app/.MainActivity --windowingMode 1`
 - transition: **exercised**
-- device check: activity state is RESUMED, pid 21990
+- device check: activity state is RESUMED, pid 22296
 - seeding: text not possible (no editable text field is exposed through accessibility (uiautomator saw 13 nodes)); scroll not possible (no scrollable container with readable items is exposed through accessibility)
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -102,7 +102,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell wm user-rotation lock 1`
 - transition: **exercised**
 - device check: display rotation 0 -> 1, wanted 1
-- process: pass, same process (pid 21990), no crash or ANR logged
+- process: pass, same process (pid 22296), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2152x2076 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -117,7 +117,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell wm user-rotation lock 0`
 - transition: **exercised**
 - device check: display rotation 1 -> 0, wanted 0
-- process: pass, same process (pid 21990), no crash or ANR logged
+- process: pass, same process (pid 22296), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -132,7 +132,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 emu fold`
 - transition: **exercised**
 - device check: device state is CLOSED, wanted CLOSED; display natural size (2076, 2152) -> (1080, 2424)
-- process: pass, same process (pid 21990), no crash or ANR logged
+- process: pass, same process (pid 22296), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 1080x2424 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -148,7 +148,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell wm user-rotation lock 1`
 - transition: **exercised**
 - device check: display rotation 0 -> 1, wanted 1
-- process: pass, same process (pid 21990), no crash or ANR logged
+- process: pass, same process (pid 22296), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2424x1080 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -163,7 +163,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell wm user-rotation lock 0`
 - transition: **exercised**
 - device check: display rotation 1 -> 0, wanted 0
-- process: pass, same process (pid 21990), no crash or ANR logged
+- process: pass, same process (pid 22296), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 1080x2424 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -178,7 +178,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 emu unfold`
 - transition: **exercised**
 - device check: device state is OPENED, wanted OPENED; display natural size (1080, 2424) -> (2076, 2152)
-- process: pass, same process (pid 21990), no crash or ANR logged
+- process: pass, same process (pid 22296), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -193,7 +193,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 emu posture 2`
 - transition: **exercised**
 - device check: device state is HALF_OPENED, wanted HALF_OPENED; display natural size (2076, 2152) -> (2076, 2152)
-- process: pass, same process (pid 21990), no crash or ANR logged
+- process: pass, same process (pid 22296), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -208,7 +208,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 emu unfold`
 - transition: **exercised**
 - device check: device state is OPENED, wanted OPENED; display natural size (2076, 2152) -> (2076, 2152)
-- process: pass, same process (pid 21990), no crash or ANR logged
+- process: pass, same process (pid 22296), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -223,7 +223,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell wm user-rotation lock 3`
 - transition: **exercised**
 - device check: display rotation 0 -> 3, wanted 3
-- process: pass, same process (pid 21990), no crash or ANR logged
+- process: pass, same process (pid 22296), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2152x2076 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -238,7 +238,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 emu fold`
 - transition: **exercised**
 - device check: device state is CLOSED, wanted CLOSED; display natural size (2076, 2152) -> (1080, 2424)
-- process: pass, same process (pid 21990), no crash or ANR logged
+- process: pass, same process (pid 22296), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 1080x2424 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -254,7 +254,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 emu unfold`
 - transition: **exercised**
 - device check: device state is OPENED, wanted OPENED; display natural size (1080, 2424) -> (2076, 2152)
-- process: pass, same process (pid 21990), no crash or ANR logged
+- process: pass, same process (pid 22296), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -269,7 +269,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell wm user-rotation lock 1`
 - transition: **exercised**
 - device check: display rotation 0 -> 1, wanted 1
-- process: pass, same process (pid 21990), no crash or ANR logged
+- process: pass, same process (pid 22296), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2152x2076 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -284,7 +284,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell wm density 448`
 - transition: **exercised**
 - device check: display density 390 -> 448, wanted 448
-- process: pass, same process (pid 21990), no crash or ANR logged
+- process: pass, same process (pid 22296), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -299,7 +299,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell wm density reset`
 - transition: **exercised**
 - device check: display density 448 -> 390, wanted 390
-- process: pass, same process (pid 21990), no crash or ANR logged
+- process: pass, same process (pid 22296), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -311,10 +311,10 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 
 - tests: `T-Multi-Window_Functionality`
 - expected transition: app in a multi-window task smaller than the display
-- command: `adb -s emulator-5554 shell dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage 168 1`
+- command: `adb -s emulator-5554 shell dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage 218 1`
 - transition: **exercised**
 - device check: windowing mode is multi-window, bounds (1048, 0, 2076, 2152)
-- process: pass, same process (pid 21990), no crash or ANR logged
+- process: pass, same process (pid 22296), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 1028x2152 fill the window
 - orientation lock: pass, no orientation lock: app follows the display
@@ -340,10 +340,10 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 
 - tests: `T-Multi-Window_Functionality`
 - expected transition: task bounds 40% x 70% of the display
-- command: `adb -s emulator-5554 shell am task resize 169 103 215 934 1721`
+- command: `adb -s emulator-5554 shell am task resize 219 103 215 934 1721`
 - transition: **exercised**
 - device check: task bounds are (103, 215, 934, 1721), wanted (103, 215, 934, 1721)
-- process: pass, same process (pid 25178), no crash or ANR logged
+- process: pass, same process (pid 25482), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 831x1506 fill the window
 - orientation lock: pass, no orientation lock: app follows the display
@@ -355,10 +355,10 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 
 - tests: `T-Multi-Window_Functionality`
 - expected transition: task bounds 90% x 45% of the display
-- command: `adb -s emulator-5554 shell am task resize 169 103 215 1972 1183`
+- command: `adb -s emulator-5554 shell am task resize 219 103 215 1972 1183`
 - transition: **exercised**
 - device check: task bounds are (103, 215, 1972, 1183), wanted (103, 215, 1972, 1183)
-- process: pass, same process (pid 25178), no crash or ANR logged
+- process: pass, same process (pid 25482), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 1869x968 fill the window
 - orientation lock: pass, no orientation lock: app follows the display
@@ -373,7 +373,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell wm user-rotation lock 1`
 - transition: **exercised**
 - device check: display rotation 0 -> 1, wanted 1
-- process: pass, same process (pid 25178), no crash or ANR logged
+- process: pass, same process (pid 25482), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 1869x968 fill the window
 - orientation lock: pass, no orientation lock: app follows the display
@@ -388,7 +388,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell wm user-rotation lock 0`
 - transition: **exercised**
 - device check: display rotation 1 -> 0, wanted 0
-- process: pass, same process (pid 25178), no crash or ANR logged
+- process: pass, same process (pid 25482), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 1869x968 fill the window
 - orientation lock: pass, no orientation lock: app follows the display
@@ -403,7 +403,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell am start -n com.android.settings/.Settings --windowingMode 5`
 - transition: **exercised**
 - device check: focused app is com.android.settings/.Settings; this app is RESUMED, visible=True, mode freeform
-- process: pass, same process (pid 25178), no crash or ANR logged
+- process: pass, same process (pid 25482), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 1869x968 fill the window
 - orientation lock: pass, no orientation lock: app follows the display

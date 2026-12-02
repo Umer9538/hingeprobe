@@ -195,14 +195,17 @@ Only `fail` changes the exit code.
   `cannot-judge`, because a plain centred design looks the same.
 - `cannot-judge` also when the Activity has `reportedDrawn=false`, or when the
   screenshot is one flat colour or nearly so (side runs covering 90% of the
-  width): the system gave the app the full area, but nothing shows that the
-  app is using it.
+  width, or top and bottom runs covering 90% of the height) **and** the UI
+  tree shows no labelled element of the app: the system gave the app the full
+  area, but nothing shows that the app is using it.
 - False positives: none known for the bounds check. An app that is legitimately
   not resizable (a game) is still reported as letterboxed.
-- `cannot-judge` where a `pass` was due: a correctly drawn screen that is
-  almost one colour. Third-party example T1 (a white note page with one line
-  of text) gets "screenshot is (almost) one flat colour" in 4 of its 22 steps,
-  and subject D in 2.
+- A screenshot that is almost one colour is only held against the app when
+  the UI tree shows no labelled element of it (or there is no UI tree). The
+  first rule looked at the picture alone and answered `cannot-judge` for a
+  correctly drawn white note page (third-party example T1, 4 of 22 steps) and
+  for subject D in 2 steps. Possible wrong `pass` from the new rule: an app
+  whose views exist and are labelled but which paints nothing.
 - False negatives: an app that fills its window but draws its own content in a
   narrow column gets `cannot-judge` at best. Stretched or clipped layouts are
   not detected at all. The `mInSizeCompatModeForBounds` path has not been seen
@@ -318,6 +321,9 @@ judge Tier 3.
 
 ## 4. Known gaps in the matrix
 
+- A system dialog over the app, such as "System UI isn't responding", is not
+  detected either. It happened once on an overloaded host; that run answered
+  `cannot-judge` for state on every step and was thrown away.
 - Nothing on screen is dismissed. An app's own first-run dialog stays open for
   the whole run and only what is in front is tested (third-party example T3).
   A system overlay that is not an Activity, such as the "Viewing full screen"

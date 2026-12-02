@@ -2,15 +2,15 @@
 
 > **Evidence, not a verdict.** Google has not published how it will judge Tier 3. This report is evidence from running Google's published test steps on an emulator. It is not a verdict and cannot tell you whether Google Play will accept the app.
 
-**Result:** 15 fail, 88 pass, 2 cannot-judge across 22 steps (22 exercised, 0 blocked by the app, 0 not exercised). Exit code 1.
+**Result:** 15 fail, 90 pass, 0 cannot-judge across 22 steps (22 exercised, 0 blocked by the app, 0 not exercised). Exit code 1.
 
 ## Results by Google Tier 3 test ID
 
 | Test ID | Result | Per check (pass / fail / cannot-judge) | Steps not exercised |
 |---|---|---|---|
-| `T-Config_Orientation`<br>Fills the display or window in every orientation and fold state (no letterbox) | pass | letterbox: pass (6 / 0 / 1)<br>orientation lock: pass (7 / 0 / 0) | 0 |
+| `T-Config_Orientation`<br>Fills the display or window in every orientation and fold state (no letterbox) | pass | letterbox: pass (7 / 0 / 0)<br>orientation lock: pass (7 / 0 / 0) | 0 |
 | `T-Config_State`<br>Keeps state (typed text, scroll position) and the process across rotate / fold / unfold | **FAIL** | state continuity: **FAIL** (2 / 6 / 0)<br>process: pass (8 / 0 / 0) | 0 |
-| `T-Config_Combinations`<br>Same checks across combinations (rotate then fold, resize then rotate) | **FAIL** | letterbox: pass (5 / 0 / 1)<br>orientation lock: pass (6 / 0 / 0)<br>state continuity: **FAIL** (2 / 4 / 0)<br>process: pass (6 / 0 / 0) | 0 |
+| `T-Config_Combinations`<br>Same checks across combinations (rotate then fold, resize then rotate) | **FAIL** | letterbox: pass (6 / 0 / 0)<br>orientation lock: pass (6 / 0 / 0)<br>state continuity: **FAIL** (2 / 4 / 0)<br>process: pass (6 / 0 / 0) | 0 |
 | `T-Multi-Window_Functionality`<br>Works in split-screen and freeform windows at several sizes | **FAIL** | letterbox: pass (7 / 0 / 0)<br>orientation lock: pass (7 / 0 / 0)<br>state continuity: **FAIL** (3 / 3 / 0)<br>process: pass (6 / 0 / 0) | 0 |
 | `X-Density_Change`<br>hingeprobe extra, not a Google test ID: display density change | **FAIL** | letterbox: pass (2 / 0 / 0)<br>orientation lock: pass (2 / 0 / 0)<br>state continuity: **FAIL** (0 / 2 / 0)<br>process: pass (2 / 0 / 0) | 0 |
 
@@ -22,17 +22,17 @@ A test ID is `pass` only when every check listed for it passed on at least one s
 - step `02-rotate-back-to-portrait-unfolded`, state continuity: state lost: typed text and scroll position
 - step `03-fold`, state continuity: state lost: typed text and scroll position
 - step `04-rotate-to-landscape-folded`, state continuity: state lost: typed text and scroll position
-- step `05-rotate-back-to-portrait-folded`, state continuity: state lost: typed text
-- step `06-unfold`, state continuity: state lost: typed text
-- step `09-combination-rotate-then-fold`, state continuity: state lost: typed text
-- step `10-combination-fold-while-rotated`, state continuity: state lost: typed text
-- step `11-combination-unfold-while-rotated`, state continuity: state lost: typed text
-- step `12-combination-rotate-after-unfolding`, state continuity: state lost: typed text
-- step `15-enter-split-screen-app-gets-one-half`, state continuity: state lost: typed text
+- step `05-rotate-back-to-portrait-folded`, state continuity: state lost: typed text and scroll position
+- step `06-unfold`, state continuity: state lost: typed text and scroll position
+- step `09-combination-rotate-then-fold`, state continuity: state lost: typed text and scroll position
+- step `10-combination-fold-while-rotated`, state continuity: state lost: typed text and scroll position
+- step `11-combination-unfold-while-rotated`, state continuity: state lost: typed text and scroll position
+- step `12-combination-rotate-after-unfolding`, state continuity: state lost: typed text and scroll position
+- step `15-enter-split-screen-app-gets-one-half`, state continuity: state lost: typed text and scroll position
 - step `17-freeform-resize-to-a-narrow-window`, state continuity: state lost: typed text and scroll position
 - step `18-freeform-resize-to-a-wide-window`, state continuity: state lost: typed text and scroll position
-- step `13-extra-display-density-change`, state continuity: state lost: typed text
-- step `14-extra-display-density-reset`, state continuity: state lost: typed text
+- step `13-extra-display-density-change`, state continuity: state lost: typed text and scroll position
+- step `14-extra-display-density-reset`, state continuity: state lost: typed text and scroll position
 
 ### Worth a look (not counted as failures)
 
@@ -65,7 +65,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 | # | Step | Tests | Transition | Device after | App bounds | Process | Recreated | Letterbox | Orientation lock | State continuity |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 0 | Launch (baseline) | Config_Orientation | verified | OPENED, 2076x2152, rot 0 | 2076x2152 fullscreen | - | - | pass | pass | - |
-| 1 | Rotate to landscape (unfolded) | Config_Orientation, Config_State | verified | OPENED, 2152x2076, rot 1 | 2152x2076 fullscreen | pass | no | cannot-judge | pass | **FAIL** |
+| 1 | Rotate to landscape (unfolded) | Config_Orientation, Config_State | verified | OPENED, 2152x2076, rot 1 | 2152x2076 fullscreen | pass | no | pass | pass | **FAIL** |
 | 2 | Rotate back to portrait (unfolded) | Config_Orientation, Config_State | verified | OPENED, 2076x2152, rot 0 | 2076x2152 fullscreen | pass | no | pass | pass | **FAIL** |
 | 3 | Fold | Config_Orientation, Config_State | verified | CLOSED, 1080x2424, rot 0 | 1080x2424 fullscreen | pass | no | pass | pass | **FAIL** |
 | 4 | Rotate to landscape (folded) | Config_Orientation, Config_State | verified | CLOSED, 2424x1080, rot 1 | 2424x1080 fullscreen | pass | no | pass | pass | **FAIL** |
@@ -76,7 +76,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 | 9 | Combination: rotate, then fold | Config_Combinations | verified | OPENED, 2152x2076, rot 3 | 2152x2076 fullscreen | pass | no | pass | pass | **FAIL** |
 | 10 | Combination: fold while rotated | Config_Combinations | verified | CLOSED, 1080x2424, rot 0 | 1080x2424 fullscreen | pass | no | pass | pass | **FAIL** |
 | 11 | Combination: unfold while rotated | Config_Combinations | verified | OPENED, 2076x2152, rot 0 | 2076x2152 fullscreen | pass | no | pass | pass | **FAIL** |
-| 12 | Combination: rotate after unfolding | Config_Combinations | verified | OPENED, 2152x2076, rot 1 | 2152x2076 fullscreen | pass | no | cannot-judge | pass | **FAIL** |
+| 12 | Combination: rotate after unfolding | Config_Combinations | verified | OPENED, 2152x2076, rot 1 | 2152x2076 fullscreen | pass | no | pass | pass | **FAIL** |
 | 13 | Extra: display density change | X-Density_Change | verified | OPENED, 2076x2152, rot 0 | 2076x2152 fullscreen | pass | no | pass | pass | **FAIL** |
 | 14 | Extra: display density reset | X-Density_Change | verified | OPENED, 2076x2152, rot 0 | 2076x2152 fullscreen | pass | no | pass | pass | **FAIL** |
 | 15 | Enter split-screen (app gets one half) | Multi-Window_Functionality | verified | OPENED, 2076x2152, rot 0 | 1028x2152 multi-window | pass | no | pass | pass | **FAIL** |
@@ -96,7 +96,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - device states: 0=CLOSED, 1=HALF_OPENED, 2=OPENED, 3=REAR_DISPLAY_MODE
 - APK `subject_d.apk`, 16667158 bytes, sha256 `d5360502865292581b9a95de1c26831cabf1619337ae7351ac6d4160b8ab4fb3`
 - activity `dev.hingeprobe.subject_app/.MainActivity`, version 1.0.0
-- run started 2026-12-02T10:54:40Z, took 431.4 s
+- run started 2026-12-02T16:08:56Z, took 652.7 s
 
 ## Step details
 
@@ -107,7 +107,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell am force-stop dev.hingeprobe.subject_app`
 - command: `adb -s emulator-5554 shell am start -W -n dev.hingeprobe.subject_app/.MainActivity --windowingMode 1`
 - transition: **exercised**
-- device check: activity state is RESUMED, pid 26600
+- device check: activity state is RESUMED, pid 15637
 - seeding: text typed `hp48213` and read it back; scroll scrolled the list
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -120,9 +120,9 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell wm user-rotation lock 1`
 - transition: **exercised**
 - device check: display rotation 0 -> 1, wanted 1
-- process: pass, same process (pid 26600), no crash or ANR logged
+- process: pass, same process (pid 15637), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
-- letterbox: cannot-judge, bounds fill the display but the screenshot is (almost) one flat colour; the app may not be showing anything
+- letterbox: pass, app bounds 2152x2076 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
 - state continuity: **FAIL**, state lost: typed text and scroll position
   - typed text: fail (typed text is gone; the field now reads ''); scroll: fail (list is back at the top)
@@ -137,7 +137,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell wm user-rotation lock 0`
 - transition: **exercised**
 - device check: display rotation 1 -> 0, wanted 0
-- process: pass, same process (pid 26600), no crash or ANR logged
+- process: pass, same process (pid 15637), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -154,7 +154,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 emu fold`
 - transition: **exercised**
 - device check: device state is CLOSED, wanted CLOSED; display natural size (2076, 2152) -> (1080, 2424)
-- process: pass, same process (pid 26600), no crash or ANR logged
+- process: pass, same process (pid 15637), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 1080x2424 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -172,7 +172,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell wm user-rotation lock 1`
 - transition: **exercised**
 - device check: display rotation 0 -> 1, wanted 1
-- process: pass, same process (pid 26600), no crash or ANR logged
+- process: pass, same process (pid 15637), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2424x1080 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -189,13 +189,14 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell wm user-rotation lock 0`
 - transition: **exercised**
 - device check: display rotation 1 -> 0, wanted 0
-- process: pass, same process (pid 26600), no crash or ANR logged
+- process: pass, same process (pid 15637), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 1080x2424 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
-- state continuity: **FAIL**, state lost: typed text
-  - typed text: fail (typed text is gone; the field now reads ''); scroll: pass (items seen before the step are still visible)
+- state continuity: **FAIL**, state lost: typed text and scroll position
+  - typed text: fail (typed text is gone; the field now reads ''); scroll: fail (list is back at the top)
 - note: typed the token again for the next step
+- note: scrolled the list again for the next step
 - evidence: [logcat](steps/05-rotate-back-to-portrait-folded/logcat_filtered.txt), [screenshot](steps/05-rotate-back-to-portrait-folded/after_screenshot.png), [state](steps/05-rotate-back-to-portrait-folded/after_state.txt), [ui](steps/05-rotate-back-to-portrait-folded/after_ui.xml)
 
 ### 6. Unfold
@@ -205,13 +206,14 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 emu unfold`
 - transition: **exercised**
 - device check: device state is OPENED, wanted OPENED; display natural size (1080, 2424) -> (2076, 2152)
-- process: pass, same process (pid 26600), no crash or ANR logged
+- process: pass, same process (pid 15637), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
-- state continuity: **FAIL**, state lost: typed text
-  - typed text: fail (typed text is gone; the field now reads ''); scroll: cannot-judge (none of the earlier items is visible; position unknown)
+- state continuity: **FAIL**, state lost: typed text and scroll position
+  - typed text: fail (typed text is gone; the field now reads ''); scroll: fail (list is back at the top)
 - note: typed the token again for the next step
+- note: scrolled the list again for the next step
 - evidence: [logcat](steps/06-unfold/logcat_filtered.txt), [screenshot](steps/06-unfold/after_screenshot.png), [state](steps/06-unfold/after_state.txt), [ui](steps/06-unfold/after_ui.xml)
 
 ### 7. Half-open (tabletop posture)
@@ -221,12 +223,12 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 emu posture 2`
 - transition: **exercised**
 - device check: device state is HALF_OPENED, wanted HALF_OPENED; display natural size (2076, 2152) -> (2076, 2152)
-- process: pass, same process (pid 26600), no crash or ANR logged
+- process: pass, same process (pid 15637), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
-- state continuity: pass, kept: typed text
-  - typed text: pass (typed text is still in a text field); scroll: cannot-judge (none of the earlier items is visible; position unknown)
+- state continuity: pass, kept: typed text and scroll position
+  - typed text: pass (typed text is still in a text field); scroll: pass (items seen before the step are still visible)
 - evidence: [logcat](steps/07-half-open-tabletop-posture/logcat_filtered.txt), [screenshot](steps/07-half-open-tabletop-posture/after_screenshot.png), [state](steps/07-half-open-tabletop-posture/after_state.txt), [ui](steps/07-half-open-tabletop-posture/after_ui.xml)
 
 ### 8. Fully open again
@@ -236,12 +238,12 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 emu unfold`
 - transition: **exercised**
 - device check: device state is OPENED, wanted OPENED; display natural size (2076, 2152) -> (2076, 2152)
-- process: pass, same process (pid 26600), no crash or ANR logged
+- process: pass, same process (pid 15637), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
-- state continuity: pass, kept: typed text
-  - typed text: pass (typed text is still in a text field); scroll: cannot-judge (none of the earlier items is visible; position unknown)
+- state continuity: pass, kept: typed text and scroll position
+  - typed text: pass (typed text is still in a text field); scroll: pass (items seen before the step are still visible)
 - evidence: [logcat](steps/08-fully-open-again/logcat_filtered.txt), [screenshot](steps/08-fully-open-again/after_screenshot.png), [state](steps/08-fully-open-again/after_state.txt), [ui](steps/08-fully-open-again/after_ui.xml)
 
 ### 9. Combination: rotate, then fold
@@ -251,13 +253,14 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell wm user-rotation lock 3`
 - transition: **exercised**
 - device check: display rotation 0 -> 3, wanted 3
-- process: pass, same process (pid 26600), no crash or ANR logged
+- process: pass, same process (pid 15637), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2152x2076 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
-- state continuity: **FAIL**, state lost: typed text
-  - typed text: fail (typed text is gone; the field now reads ''); scroll: cannot-judge (none of the earlier items is visible; position unknown)
+- state continuity: **FAIL**, state lost: typed text and scroll position
+  - typed text: fail (typed text is gone; the field now reads ''); scroll: fail (list is back at the top)
 - note: typed the token again for the next step
+- note: scrolled the list again for the next step
 - evidence: [logcat](steps/09-combination-rotate-then-fold/logcat_filtered.txt), [screenshot](steps/09-combination-rotate-then-fold/after_screenshot.png), [state](steps/09-combination-rotate-then-fold/after_state.txt), [ui](steps/09-combination-rotate-then-fold/after_ui.xml)
 
 ### 10. Combination: fold while rotated
@@ -267,14 +270,15 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 emu fold`
 - transition: **exercised**
 - device check: device state is CLOSED, wanted CLOSED; display natural size (2076, 2152) -> (1080, 2424)
-- process: pass, same process (pid 26600), no crash or ANR logged
+- process: pass, same process (pid 15637), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 1080x2424 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
-- state continuity: **FAIL**, state lost: typed text
-  - typed text: fail (typed text is gone; the field now reads ''); scroll: pass (items seen before the step are still visible)
+- state continuity: **FAIL**, state lost: typed text and scroll position
+  - typed text: fail (typed text is gone; the field now reads ''); scroll: fail (list is back at the top)
 - note: device was awake with the lock screen showing after the transition; sent KEYCODE_WAKEUP and `wm dismiss-keyguard` before observing the app
 - note: typed the token again for the next step
+- note: scrolled the list again for the next step
 - evidence: [logcat](steps/10-combination-fold-while-rotated/logcat_filtered.txt), [screenshot](steps/10-combination-fold-while-rotated/after_screenshot.png), [state](steps/10-combination-fold-while-rotated/after_state.txt), [ui](steps/10-combination-fold-while-rotated/after_ui.xml)
 
 ### 11. Combination: unfold while rotated
@@ -284,13 +288,14 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 emu unfold`
 - transition: **exercised**
 - device check: device state is OPENED, wanted OPENED; display natural size (1080, 2424) -> (2076, 2152)
-- process: pass, same process (pid 26600), no crash or ANR logged
+- process: pass, same process (pid 15637), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
-- state continuity: **FAIL**, state lost: typed text
-  - typed text: fail (typed text is gone; the field now reads ''); scroll: cannot-judge (none of the earlier items is visible; position unknown)
+- state continuity: **FAIL**, state lost: typed text and scroll position
+  - typed text: fail (typed text is gone; the field now reads ''); scroll: fail (list is back at the top)
 - note: typed the token again for the next step
+- note: scrolled the list again for the next step
 - evidence: [logcat](steps/11-combination-unfold-while-rotated/logcat_filtered.txt), [screenshot](steps/11-combination-unfold-while-rotated/after_screenshot.png), [state](steps/11-combination-unfold-while-rotated/after_state.txt), [ui](steps/11-combination-unfold-while-rotated/after_ui.xml)
 
 ### 12. Combination: rotate after unfolding
@@ -300,13 +305,14 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell wm user-rotation lock 1`
 - transition: **exercised**
 - device check: display rotation 0 -> 1, wanted 1
-- process: pass, same process (pid 26600), no crash or ANR logged
+- process: pass, same process (pid 15637), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
-- letterbox: cannot-judge, bounds fill the display but the screenshot is (almost) one flat colour; the app may not be showing anything
+- letterbox: pass, app bounds 2152x2076 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
-- state continuity: **FAIL**, state lost: typed text
-  - typed text: fail (typed text is gone; the field now reads ''); scroll: cannot-judge (none of the earlier items is visible; position unknown)
+- state continuity: **FAIL**, state lost: typed text and scroll position
+  - typed text: fail (typed text is gone; the field now reads ''); scroll: fail (list is back at the top)
 - note: typed the token again for the next step
+- note: scrolled the list again for the next step
 - evidence: [logcat](steps/12-combination-rotate-after-unfolding/logcat_filtered.txt), [screenshot](steps/12-combination-rotate-after-unfolding/after_screenshot.png), [state](steps/12-combination-rotate-after-unfolding/after_state.txt), [ui](steps/12-combination-rotate-after-unfolding/after_ui.xml)
 
 ### 13. Extra: display density change
@@ -316,13 +322,14 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell wm density 448`
 - transition: **exercised**
 - device check: display density 390 -> 448, wanted 448
-- process: pass, same process (pid 26600), no crash or ANR logged
+- process: pass, same process (pid 15637), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
-- state continuity: **FAIL**, state lost: typed text
-  - typed text: fail (typed text is gone; the field now reads ''); scroll: cannot-judge (none of the earlier items is visible; position unknown)
+- state continuity: **FAIL**, state lost: typed text and scroll position
+  - typed text: fail (typed text is gone; the field now reads ''); scroll: fail (list is back at the top)
 - note: typed the token again for the next step
+- note: scrolled the list again for the next step
 - evidence: [logcat](steps/13-extra-display-density-change/logcat_filtered.txt), [screenshot](steps/13-extra-display-density-change/after_screenshot.png), [state](steps/13-extra-display-density-change/after_state.txt), [ui](steps/13-extra-display-density-change/after_ui.xml)
 
 ### 14. Extra: display density reset
@@ -332,29 +339,31 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell wm density reset`
 - transition: **exercised**
 - device check: display density 448 -> 390, wanted 390
-- process: pass, same process (pid 26600), no crash or ANR logged
+- process: pass, same process (pid 15637), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
-- state continuity: **FAIL**, state lost: typed text
-  - typed text: fail (typed text is gone; the field now reads ''); scroll: cannot-judge (none of the earlier items is visible; position unknown)
+- state continuity: **FAIL**, state lost: typed text and scroll position
+  - typed text: fail (typed text is gone; the field now reads ''); scroll: fail (list is back at the top)
 - note: typed the token again for the next step
+- note: scrolled the list again for the next step
 - evidence: [logcat](steps/14-extra-display-density-reset/logcat_filtered.txt), [screenshot](steps/14-extra-display-density-reset/after_screenshot.png), [state](steps/14-extra-display-density-reset/after_state.txt), [ui](steps/14-extra-display-density-reset/after_ui.xml)
 
 ### 15. Enter split-screen (app gets one half)
 
 - tests: `T-Multi-Window_Functionality`
 - expected transition: app in a multi-window task smaller than the display
-- command: `adb -s emulator-5554 shell dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage 171 1`
+- command: `adb -s emulator-5554 shell dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage 215 1`
 - transition: **exercised**
 - device check: windowing mode is multi-window, bounds (1048, 0, 2076, 2152)
-- process: pass, same process (pid 26600), no crash or ANR logged
+- process: pass, same process (pid 15637), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 1028x2152 fill the window
 - orientation lock: pass, no orientation lock: app follows the display
-- state continuity: **FAIL**, state lost: typed text
-  - typed text: fail (typed text is gone; the field now reads ''); scroll: cannot-judge (none of the earlier items is visible; position unknown)
+- state continuity: **FAIL**, state lost: typed text and scroll position
+  - typed text: fail (typed text is gone; the field now reads ''); scroll: fail (list is back at the top)
 - note: typed the token again for the next step
+- note: scrolled the list again for the next step
 - evidence: [logcat](steps/15-enter-split-screen-app-gets-one-half/logcat_filtered.txt), [screenshot](steps/15-enter-split-screen-app-gets-one-half/after_screenshot.png), [state](steps/15-enter-split-screen-app-gets-one-half/after_state.txt), [ui](steps/15-enter-split-screen-app-gets-one-half/after_ui.xml)
 
 ### 16. Relaunch in a freeform window
@@ -375,10 +384,10 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 
 - tests: `T-Multi-Window_Functionality`
 - expected transition: task bounds 40% x 70% of the display
-- command: `adb -s emulator-5554 shell am task resize 172 103 215 934 1721`
+- command: `adb -s emulator-5554 shell am task resize 216 103 215 934 1721`
 - transition: **exercised**
 - device check: task bounds are (103, 215, 934, 1721), wanted (103, 215, 934, 1721)
-- process: pass, same process (pid 30861), no crash or ANR logged
+- process: pass, same process (pid 20491), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 831x1506 fill the window
 - orientation lock: pass, no orientation lock: app follows the display
@@ -392,10 +401,10 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 
 - tests: `T-Multi-Window_Functionality`
 - expected transition: task bounds 90% x 45% of the display
-- command: `adb -s emulator-5554 shell am task resize 172 103 215 1972 1183`
+- command: `adb -s emulator-5554 shell am task resize 216 103 215 1972 1183`
 - transition: **exercised**
 - device check: task bounds are (103, 215, 1972, 1183), wanted (103, 215, 1972, 1183)
-- process: pass, same process (pid 30861), no crash or ANR logged
+- process: pass, same process (pid 20491), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 1869x968 fill the window
 - orientation lock: pass, no orientation lock: app follows the display
@@ -412,7 +421,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell wm user-rotation lock 1`
 - transition: **exercised**
 - device check: display rotation 0 -> 1, wanted 1
-- process: pass, same process (pid 30861), no crash or ANR logged
+- process: pass, same process (pid 20491), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 1869x968 fill the window
 - orientation lock: pass, no orientation lock: app follows the display
@@ -427,7 +436,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell wm user-rotation lock 0`
 - transition: **exercised**
 - device check: display rotation 1 -> 0, wanted 0
-- process: pass, same process (pid 30861), no crash or ANR logged
+- process: pass, same process (pid 20491), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 1869x968 fill the window
 - orientation lock: pass, no orientation lock: app follows the display
@@ -442,7 +451,7 @@ pass: manifest declares no orientation, resizability or aspect-ratio restriction
 - command: `adb -s emulator-5554 shell am start -n com.android.settings/.Settings --windowingMode 5`
 - transition: **exercised**
 - device check: focused app is com.android.settings/.Settings; this app is RESUMED, visible=True, mode freeform
-- process: pass, same process (pid 30861), no crash or ANR logged
+- process: pass, same process (pid 20491), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 1869x968 fill the window
 - orientation lock: pass, no orientation lock: app follows the display

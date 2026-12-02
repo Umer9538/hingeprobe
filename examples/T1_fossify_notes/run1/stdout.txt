@@ -5,7 +5,7 @@ hingeprobe 0.2.0: org.fossify.notes
   T-Multi-Window_Functionality   pass          (letterbox pass, orientation lock pass, state continuity pass, process pass)
   X-Density_Change               pass          (letterbox pass, orientation lock pass, state continuity pass, process pass)
   static cross-check               cannot-judge
-  total: 0 fail, 89 pass, 16 cannot-judge; steps 22 exercised, 0 blocked by app, 0 not exercised
+  total: 0 fail, 93 pass, 12 cannot-judge; steps 22 exercised, 0 blocked by app, 0 not exercised
   note: the Activity was recreated in steps 3, 4, 5, 6, 10, 11, 13, 14, 15, 17, 18 (allowed by Android; check state continuity there)
   note: the device slept or locked in steps 3, 10 and was woken before observing, so the app also went through stop/start there
   This is evidence, not a verdict: Google has not published how it judges Tier 3.

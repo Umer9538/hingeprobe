@@ -55,7 +55,7 @@ open hingeprobe-out/report.md
 
 `pipx install .` should work the same way but was not tried. The package is not on PyPI.
 
-A run took 3 to 12 minutes for the apps in `examples/`. You can also pass the package name of an app that is already installed
+A run took 3 to 12 minutes for the apps in `examples/` on an idle host (up to 18 on a loaded one or over wireless adb). You can also pass the package name of an app that is already installed
 (`hingeprobe run com.example.app`); the manifest check is then skipped, and the report cannot say whether an
 orientation lock comes from the manifest or from code.
 
@@ -150,7 +150,7 @@ extracts of run 1. The APKs are not committed. The table is generated from the J
 | [F](examples/F_headroom_example/run1/report.md) | `headroom` example app of another project of the same author, debug APK built 4 Oct 2026. It turned out to be an integration-test build that waits for the Flutter test host and never starts its UI | 0 fail / 63 pass / 42 cannot-judge, exit 0 | 0 fail / 63 pass / 42 cannot-judge, exit 0 | none | 22 / 0 / 0 | yes |
 | [S](examples/S_flutter_manifest_restrictions/run1/report.md) | A with `screenOrientation=portrait`, `resizeableActivity=false`, `maxAspectRatio=1.8` in the manifest | 0 fail / 75 pass / 22 cannot-judge, exit 0 | 0 fail / 75 pass / 22 cannot-judge, exit 0 | none | 20 / 1 / 1 | yes |
 | [S (strict)](examples/S_strict/run1/report.md) | Same APK as S, run with `--strict` | 3 fail / 75 pass / 19 cannot-judge, exit 1 | 3 fail / 75 pass / 19 cannot-judge, exit 1 | `T-Config_Orientation`, `T-Config_Combinations` | 20 / 1 / 1 | yes |
-| [T1](examples/T1_fossify_notes/run1/report.md) | Fossify Notes 1.7.0 (`org.fossify.notes`), Android Views, targetSdk 36; third-party release APK | 0 fail / 89 pass / 16 cannot-judge, exit 0 | 0 fail / 89 pass / 16 cannot-judge, exit 0 | none | 22 / 0 / 0 | yes |
+| [T1](examples/T1_fossify_notes/run1/report.md) | Fossify Notes 1.7.0 (`org.fossify.notes`), Android Views, targetSdk 36; third-party release APK | 0 fail / 93 pass / 12 cannot-judge, exit 0 | 0 fail / 93 pass / 12 cannot-judge, exit 0 | none | 22 / 0 / 0 | yes |
 | [T2](examples/T2_unitto/run1/report.md) | Unitto 76 (`com.sadellie.unitto`), Jetpack Compose, targetSdk 36; third-party release APK | 0 fail / 70 pass / 35 cannot-judge, exit 0 | 0 fail / 70 pass / 35 cannot-judge, exit 0 | none | 22 / 0 / 0 | yes |
 | [T3](examples/T3_obtainium/run1/report.md) | Obtainium 1.7.5 (`dev.imranr.obtainium`), Flutter, targetSdk 36; third-party release APK | 0 fail / 85 pass / 20 cannot-judge, exit 0 | 0 fail / 85 pass / 20 cannot-judge, exit 0 | none | 22 / 0 / 0 | yes |
 | [T4](examples/T4_localsend/run1/report.md) | LocalSend 1.19.0 (`org.localsend.localsend_app`), Flutter, targetSdk 37; third-party release APK | 0 fail / 85 pass / 20 cannot-judge, exit 0 | 0 fail / 85 pass / 20 cannot-judge, exit 0 | none | 22 / 0 / 0 | yes |
@@ -164,7 +164,7 @@ JSON for both runs ("holds" or "DOES NOT HOLD" is its output, not hand-written):
 - Pixel 8 (Android 17, version 0.2.0, `--allow-physical --skip density`), subject C: 11 steps exercised and 11 not (6 fold or posture steps: the phone has no fold states; 2 skipped; the narrow freeform resize: the window stayed wider than asked; 2 rotations in freeform: the display did not turn). No check fails, and state continuity passes on all 9 steps where it is judged: holds
 - Pixel 8, subject D: the same 11 steps exercised. State continuity fails on the 8 steps that change the app's size (1, 2, 4, 5, 9, 12, 15, 18) and passes when a second app takes focus (21); nothing else fails. On steps 12 and 15 the fail rests on the scroll position alone: the token typed again after step 9 could not be read back, so the text part is cannot-judge there: holds
 - A, run once more with version 0.2.0 (`recheck_0.2.0/`): every check on every step gives the same result as in run 1: holds
-- D, run once more with version 0.2.0 (`recheck_0.2.0/`): every check on every step gives the same result as in run 1: holds
+- D, run once more with version 0.2.0 (`recheck_0.2.0/`): every check on every step gives the same result as in run 1, except the letterbox check on steps 1 and 12: `cannot-judge` ("almost one flat colour") in run 1, `pass` now: holds
 - A (clean app): no check fails: run 1 holds, run 2 holds
 - A: state continuity is cannot-judge on every step (no text field, no list): run 1 holds, run 2 holds
 - A: every one of the 22 steps was exercised: run 1 holds, run 2 holds
@@ -186,6 +186,7 @@ JSON for both runs ("holds" or "DOES NOT HOLD" is its output, not hand-written):
 - S: on the inner display the restrictions have no effect; on the folded cover display the app is letterboxed (reported, not counted as a fail without --strict): run 1 holds, run 2 holds
 - S with --strict: the same cover-display letterbox is counted as a fail on every folded step, and the blocked rotation as an orientation-lock fail: run 1 holds, run 2 holds
 - T1 (Fossify Notes): all 22 steps were exercised, no check failed, and the same process was alive after every step: run 1 holds, run 2 holds
+- T1: the app's bounds equal the display or its window on every step (letterbox check passes on all 22): run 1 holds, run 2 holds
 - T2 (Unitto): all 22 steps were exercised, no check failed, and the same process was alive after every step: run 1 holds, run 2 holds
 - T2: the app's bounds equal the display or its window on every step (letterbox check passes on all 22): run 1 holds, run 2 holds
 - T3 (Obtainium): all 22 steps were exercised, no check failed, and the same process was alive after every step: run 1 holds, run 2 holds
@@ -194,7 +195,7 @@ JSON for both runs ("holds" or "DOES NOT HOLD" is its output, not hand-written):
 - T4: the app's bounds equal the display or its window on every step (letterbox check passes on all 22): run 1 holds, run 2 holds
 - T5 (Markor): all 22 steps were exercised, no check failed, and the same process was alive after every step: run 1 holds, run 2 holds
 - T5: the app's bounds equal the display or its window on every step (letterbox check passes on all 22): run 1 holds, run 2 holds
-- T1: the letterbox check passes on 18 steps and answers cannot-judge on steps 3, 5, 9 and 10. There the bounds fill the display, but the screenshot of the white note page counts as "(almost) one flat colour". The app is drawn correctly in those pictures; this is a weak spot of the check: run 1 holds, run 2 holds
+- T1: in steps 3, 5, 9 and 10 the screenshot of the white note page counts as "nearly blank" in the bar scan; the letterbox check still passes there because the UI tree has labelled elements of the app: run 1 holds, run 2 holds
 - T1: the typed token was read back from the note field (found by its resource id) after every step where state continuity was judged: run 1 holds, run 2 holds
 - T2: the token could not be read back from the calculator field, so state continuity is cannot-judge on every step (the screenshots show the digits kept; the tool cannot see that): run 1 holds, run 2 holds
 - T3: no text field or list was exposed on the first screen (the app's welcome dialog is open), so state continuity is cannot-judge on every step: run 1 holds, run 2 holds
@@ -211,9 +212,11 @@ They are not statements about whether an app meets Google's rule.
 
 - No check failed on any of the five. The run 1 screenshots of all five were looked at by hand, step by step;
   no step was found where a check answered `pass` or `fail` against what the picture shows.
-- In four steps of Fossify Notes the letterbox check answered `cannot-judge` although the app fills the
-  display and is drawn correctly: its white page with one line of text counts as "(almost) one flat colour".
-  That is a weak spot of the screenshot scan and is not fixed in this version.
+- Fossify Notes changed one rule. Its white page with one line of text counts as "(almost) one flat colour"
+  in the screenshot scan, and the letterbox check first answered `cannot-judge` in four steps where the app
+  fills the display and is drawn correctly. Now a nearly blank picture is only held against an app when the UI
+  tree shows no labelled element of it. Fossify Notes and subject D were run again with that rule; the four
+  steps (and two of D) are `pass`, nothing else changed.
 - Only one of the five (Fossify Notes, whose first screen is a text field) gave the state check something to
   look at. For the other four it answered `cannot-judge` on every step: a calculator field whose text is not
   readable through accessibility, a welcome dialog, a screen with no input whose animation keeps `uiautomator`

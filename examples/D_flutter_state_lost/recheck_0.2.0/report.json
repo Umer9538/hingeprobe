@@ -4,9 +4,9 @@
   "name": "hingeprobe",
   "version": "0.2.0"
  },
- "started_at": "2026-12-02T10:54:40Z",
- "finished_at": "2026-12-02T11:01:51Z",
- "duration_seconds": 431.4,
+ "started_at": "2026-12-02T16:08:56Z",
+ "finished_at": "2026-12-02T16:19:49Z",
+ "duration_seconds": 652.7,
  "options": {
   "settle_seconds": 1.5,
   "strict": false,
@@ -98,9 +98,9 @@
  },
  "summary": {
   "oracle_results": {
-   "pass": 88,
+   "pass": 90,
    "fail": 15,
-   "cannot_judge": 2
+   "cannot_judge": 0
   },
   "steps_total": 22,
   "steps_exercised": 22,
@@ -118,15 +118,15 @@
   "T-Config_Orientation": {
    "title": "Fills the display or window in every orientation and fold state (no letterbox)",
    "status": "pass",
-   "pass": 13,
+   "pass": 14,
    "fail": 0,
-   "cannot_judge": 1,
+   "cannot_judge": 0,
    "by_oracle": {
     "letterbox": {
      "status": "pass",
-     "pass": 6,
+     "pass": 7,
      "fail": 0,
-     "cannot_judge": 1
+     "cannot_judge": 0
     },
     "orientation_lock": {
      "status": "pass",
@@ -202,27 +202,27 @@
     {
      "step": "05-rotate-back-to-portrait-folded",
      "oracle": "state_continuity",
-     "summary": "state lost: typed text"
+     "summary": "state lost: typed text and scroll position"
     },
     {
      "step": "06-unfold",
      "oracle": "state_continuity",
-     "summary": "state lost: typed text"
+     "summary": "state lost: typed text and scroll position"
     }
    ]
   },
   "T-Config_Combinations": {
    "title": "Same checks across combinations (rotate then fold, resize then rotate)",
    "status": "fail",
-   "pass": 19,
+   "pass": 20,
    "fail": 4,
-   "cannot_judge": 1,
+   "cannot_judge": 0,
    "by_oracle": {
     "letterbox": {
      "status": "pass",
-     "pass": 5,
+     "pass": 6,
      "fail": 0,
-     "cannot_judge": 1
+     "cannot_judge": 0
     },
     "orientation_lock": {
      "status": "pass",
@@ -256,22 +256,22 @@
     {
      "step": "09-combination-rotate-then-fold",
      "oracle": "state_continuity",
-     "summary": "state lost: typed text"
+     "summary": "state lost: typed text and scroll position"
     },
     {
      "step": "10-combination-fold-while-rotated",
      "oracle": "state_continuity",
-     "summary": "state lost: typed text"
+     "summary": "state lost: typed text and scroll position"
     },
     {
      "step": "11-combination-unfold-while-rotated",
      "oracle": "state_continuity",
-     "summary": "state lost: typed text"
+     "summary": "state lost: typed text and scroll position"
     },
     {
      "step": "12-combination-rotate-after-unfolding",
      "oracle": "state_continuity",
-     "summary": "state lost: typed text"
+     "summary": "state lost: typed text and scroll position"
     }
    ]
   },
@@ -321,7 +321,7 @@
     {
      "step": "15-enter-split-screen-app-gets-one-half",
      "oracle": "state_continuity",
-     "summary": "state lost: typed text"
+     "summary": "state lost: typed text and scroll position"
     },
     {
      "step": "17-freeform-resize-to-a-narrow-window",
@@ -376,12 +376,12 @@
     {
      "step": "13-extra-display-density-change",
      "oracle": "state_continuity",
-     "summary": "state lost: typed text"
+     "summary": "state lost: typed text and scroll position"
     },
     {
      "step": "14-extra-display-density-reset",
      "oracle": "state_continuity",
-     "summary": "state lost: typed text"
+     "summary": "state lost: typed text and scroll position"
     }
    ]
   }
@@ -510,7 +510,7 @@
     "adb -s emulator-5554 shell am start -W -n dev.hingeprobe.subject_app/.MainActivity --windowingMode 1"
    ],
    "verified": true,
-   "verification": "activity state is RESUMED, pid 26600",
+   "verification": "activity state is RESUMED, pid 15637",
    "status": "exercised",
    "reason": null,
    "observed_before": null,
@@ -530,11 +530,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -682,7 +682,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 14
      }
     },
     "orientation_lock": {
@@ -726,14 +727,14 @@
     "scroll_ok": true,
     "scroll_reason": null,
     "anchors": [
-     "Row 18",
-     "Row 19",
-     "Row 20",
      "Row 21",
      "Row 22",
      "Row 23",
      "Row 24",
-     "Row 25"
+     "Row 25",
+     "Row 26",
+     "Row 27",
+     "Row 28"
     ]
    }
   },
@@ -769,11 +770,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -828,11 +829,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -919,8 +920,8 @@
    },
    "oracles": {
     "letterbox": {
-     "status": "cannot-judge",
-     "summary": "bounds fill the display but the screenshot is (almost) one flat colour; the app may not be showing anything",
+     "status": "pass",
+     "summary": "app bounds 2152x2076 fill the display",
      "evidence": {
       "activity_bounds": [
        0,
@@ -980,7 +981,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 13
      }
     },
     "orientation_lock": {
@@ -1012,10 +1014,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 26600), no crash or ANR logged",
+     "summary": "same process (pid 15637), no crash or ANR logged",
      "evidence": {
-      "pid_before": 26600,
-      "pid_after": 26600,
+      "pid_before": 15637,
+      "pid_after": 15637,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -1027,8 +1029,8 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "107875026",
-      "record_after": "107875026",
+      "record_before": "122563243",
+      "record_after": "122563243",
       "events": [],
       "recreated": false
      }
@@ -1041,14 +1043,14 @@
       "text": "typed text is gone; the field now reads ''",
       "scroll": "list is back at the top",
       "anchors_before": [
-       "Row 18",
-       "Row 19",
-       "Row 20",
        "Row 21",
        "Row 22",
        "Row 23",
        "Row 24",
-       "Row 25"
+       "Row 25",
+       "Row 26",
+       "Row 27",
+       "Row 28"
       ],
       "fields_before": 1,
       "fields_after": 1,
@@ -1115,11 +1117,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -1174,11 +1176,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -1326,7 +1328,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 14
      }
     },
     "orientation_lock": {
@@ -1358,10 +1361,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 26600), no crash or ANR logged",
+     "summary": "same process (pid 15637), no crash or ANR logged",
      "evidence": {
-      "pid_before": 26600,
-      "pid_after": 26600,
+      "pid_before": 15637,
+      "pid_after": 15637,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -1373,8 +1376,8 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "107875026",
-      "record_after": "107875026",
+      "record_before": "122563243",
+      "record_after": "122563243",
       "events": [],
       "recreated": false
      }
@@ -1387,14 +1390,14 @@
       "text": "typed text is gone; the field now reads ''",
       "scroll": "list is back at the top",
       "anchors_before": [
+       "Row 17",
+       "Row 18",
+       "Row 19",
        "Row 20",
        "Row 21",
        "Row 22",
        "Row 23",
-       "Row 24",
-       "Row 25",
-       "Row 26",
-       "Row 27"
+       "Row 24"
       ],
       "fields_before": 1,
       "fields_after": 1,
@@ -1461,11 +1464,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -1520,11 +1523,11 @@
      "id": 0,
      "name": "CLOSED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -1672,7 +1675,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 16
      }
     },
     "orientation_lock": {
@@ -1704,10 +1708,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 26600), no crash or ANR logged",
+     "summary": "same process (pid 15637), no crash or ANR logged",
      "evidence": {
-      "pid_before": 26600,
-      "pid_after": 26600,
+      "pid_before": 15637,
+      "pid_after": 15637,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -1719,8 +1723,8 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "107875026",
-      "record_after": "107875026",
+      "record_before": "122563243",
+      "record_after": "122563243",
       "events": [],
       "recreated": false
      }
@@ -1815,11 +1819,11 @@
      "id": 0,
      "name": "CLOSED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -1874,11 +1878,11 @@
      "id": 0,
      "name": "CLOSED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -2026,7 +2030,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 6
      }
     },
     "orientation_lock": {
@@ -2058,10 +2063,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 26600), no crash or ANR logged",
+     "summary": "same process (pid 15637), no crash or ANR logged",
      "evidence": {
-      "pid_before": 26600,
-      "pid_after": 26600,
+      "pid_before": 15637,
+      "pid_after": 15637,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -2073,8 +2078,8 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "107875026",
-      "record_after": "107875026",
+      "record_before": "122563243",
+      "record_after": "122563243",
       "events": [],
       "recreated": false
      }
@@ -2087,14 +2092,14 @@
       "text": "typed text is gone; the field now reads ''",
       "scroll": "list is back at the top",
       "anchors_before": [
-       "Row 21",
-       "Row 22",
-       "Row 23",
-       "Row 24",
-       "Row 25",
-       "Row 26",
-       "Row 27",
-       "Row 28"
+       "Row 13",
+       "Row 14",
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20"
       ],
       "fields_before": 1,
       "fields_after": 1,
@@ -2158,11 +2163,11 @@
      "id": 0,
      "name": "CLOSED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -2217,11 +2222,11 @@
      "id": 0,
      "name": "CLOSED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -2369,7 +2374,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 16
      }
     },
     "orientation_lock": {
@@ -2401,10 +2407,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 26600), no crash or ANR logged",
+     "summary": "same process (pid 15637), no crash or ANR logged",
      "evidence": {
-      "pid_before": 26600,
-      "pid_after": 26600,
+      "pid_before": 15637,
+      "pid_after": 15637,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -2416,25 +2422,25 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "107875026",
-      "record_after": "107875026",
+      "record_before": "122563243",
+      "record_after": "122563243",
       "events": [],
       "recreated": false
      }
     },
     "state_continuity": {
      "status": "fail",
-     "summary": "state lost: typed text",
+     "summary": "state lost: typed text and scroll position",
      "evidence": {
       "token": "hp48213",
       "text": "typed text is gone; the field now reads ''",
-      "scroll": "items seen before the step are still visible",
+      "scroll": "list is back at the top",
       "anchors_before": [
-       "Row 13",
-       "Row 14",
        "Row 15",
        "Row 16",
-       "Row 17"
+       "Row 17",
+       "Row 18",
+       "Row 19"
       ],
       "fields_before": 1,
       "fields_after": 1,
@@ -2449,12 +2455,13 @@
        "Row 7"
       ],
       "text_status": "fail",
-      "scroll_status": "pass"
+      "scroll_status": "fail"
      }
     }
    },
    "notes": [
-    "typed the token again for the next step"
+    "typed the token again for the next step",
+    "scrolled the list again for the next step"
    ],
    "evidence": {
     "ui": "steps/05-rotate-back-to-portrait-folded/after_ui.xml",
@@ -2500,11 +2507,11 @@
      "id": 0,
      "name": "CLOSED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -2559,11 +2566,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -2711,7 +2718,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 14
      }
     },
     "orientation_lock": {
@@ -2743,10 +2751,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 26600), no crash or ANR logged",
+     "summary": "same process (pid 15637), no crash or ANR logged",
      "evidence": {
-      "pid_before": 26600,
-      "pid_after": 26600,
+      "pid_before": 15637,
+      "pid_after": 15637,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -2758,22 +2766,28 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "107875026",
-      "record_after": "107875026",
+      "record_before": "122563243",
+      "record_after": "122563243",
       "events": [],
       "recreated": false
      }
     },
     "state_continuity": {
      "status": "fail",
-     "summary": "state lost: typed text",
+     "summary": "state lost: typed text and scroll position",
      "evidence": {
       "token": "hp48213",
       "text": "typed text is gone; the field now reads ''",
-      "scroll": "none of the earlier items is visible; position unknown",
+      "scroll": "list is back at the top",
       "anchors_before": [
        "Row 13",
-       "Row 14"
+       "Row 14",
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20"
       ],
       "fields_before": 1,
       "fields_after": 1,
@@ -2788,12 +2802,13 @@
        "Row 7"
       ],
       "text_status": "fail",
-      "scroll_status": "cannot-judge"
+      "scroll_status": "fail"
      }
     }
    },
    "notes": [
-    "typed the token again for the next step"
+    "typed the token again for the next step",
+    "scrolled the list again for the next step"
    ],
    "evidence": {
     "ui": "steps/06-unfold/after_ui.xml",
@@ -2838,11 +2853,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -2897,11 +2912,11 @@
      "id": 1,
      "name": "HALF_OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -2951,24 +2966,16 @@
      "command": "adb exec-out screencap -d 4619827259835644672",
      "bars": {
       "blank": false,
-      "left": 0.0193,
-      "right": 0.0173,
+      "left": 0.0,
+      "right": 0.0,
       "top": 0.0836,
-      "bottom": 0.1022,
-      "left_colour": [
-       254,
-       247,
-       255
-      ],
-      "right_colour": [
-       254,
-       247,
-       255
-      ],
+      "bottom": 0.1171,
+      "left_colour": null,
+      "right_colour": null,
       "top_colour": [
-       254,
-       247,
-       255
+       232,
+       225,
+       240
       ],
       "bottom_colour": [
        254,
@@ -3019,24 +3026,16 @@
       "size_compat_flag": null,
       "screenshot_bars": {
        "blank": false,
-       "left": 0.0193,
-       "right": 0.0173,
+       "left": 0.0,
+       "right": 0.0,
        "top": 0.0836,
-       "bottom": 0.1022,
-       "left_colour": [
-        254,
-        247,
-        255
-       ],
-       "right_colour": [
-        254,
-        247,
-        255
-       ],
+       "bottom": 0.1171,
+       "left_colour": null,
+       "right_colour": null,
        "top_colour": [
-        254,
-        247,
-        255
+        232,
+        225,
+        240
        ],
        "bottom_colour": [
         254,
@@ -3049,7 +3048,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 15
      }
     },
     "orientation_lock": {
@@ -3081,10 +3081,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 26600), no crash or ANR logged",
+     "summary": "same process (pid 15637), no crash or ANR logged",
      "evidence": {
-      "pid_before": 26600,
-      "pid_after": 26600,
+      "pid_before": 15637,
+      "pid_after": 15637,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -3096,37 +3096,43 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "107875026",
-      "record_after": "107875026",
+      "record_before": "122563243",
+      "record_after": "122563243",
       "events": [],
       "recreated": false
      }
     },
     "state_continuity": {
      "status": "pass",
-     "summary": "kept: typed text",
+     "summary": "kept: typed text and scroll position",
      "evidence": {
       "token": "hp48213",
       "text": "typed text is still in a text field",
-      "scroll": "none of the earlier items is visible; position unknown",
+      "scroll": "items seen before the step are still visible",
       "anchors_before": [
-       "Row 13",
-       "Row 14"
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22",
+       "Row 23",
+       "Row 24",
+       "Row 25"
       ],
       "fields_before": 1,
       "fields_after": 1,
       "visible_after": [
-       "Row 0",
-       "Row 1",
-       "Row 2",
-       "Row 3",
-       "Row 4",
-       "Row 5",
-       "Row 6",
-       "Row 7"
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22",
+       "Row 23",
+       "Row 24",
+       "Row 25"
       ],
       "text_status": "pass",
-      "scroll_status": "cannot-judge"
+      "scroll_status": "pass"
      }
     }
    },
@@ -3174,11 +3180,11 @@
      "id": 1,
      "name": "HALF_OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -3233,11 +3239,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -3287,24 +3293,16 @@
      "command": "adb exec-out screencap -d 4619827259835644672",
      "bars": {
       "blank": false,
-      "left": 0.0193,
-      "right": 0.0173,
+      "left": 0.0,
+      "right": 0.0,
       "top": 0.0836,
-      "bottom": 0.1022,
-      "left_colour": [
-       254,
-       247,
-       255
-      ],
-      "right_colour": [
-       254,
-       247,
-       255
-      ],
+      "bottom": 0.1171,
+      "left_colour": null,
+      "right_colour": null,
       "top_colour": [
-       254,
-       247,
-       255
+       232,
+       225,
+       240
       ],
       "bottom_colour": [
        254,
@@ -3355,24 +3353,16 @@
       "size_compat_flag": null,
       "screenshot_bars": {
        "blank": false,
-       "left": 0.0193,
-       "right": 0.0173,
+       "left": 0.0,
+       "right": 0.0,
        "top": 0.0836,
-       "bottom": 0.1022,
-       "left_colour": [
-        254,
-        247,
-        255
-       ],
-       "right_colour": [
-        254,
-        247,
-        255
-       ],
+       "bottom": 0.1171,
+       "left_colour": null,
+       "right_colour": null,
        "top_colour": [
-        254,
-        247,
-        255
+        232,
+        225,
+        240
        ],
        "bottom_colour": [
         254,
@@ -3385,7 +3375,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 15
      }
     },
     "orientation_lock": {
@@ -3417,10 +3408,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 26600), no crash or ANR logged",
+     "summary": "same process (pid 15637), no crash or ANR logged",
      "evidence": {
-      "pid_before": 26600,
-      "pid_after": 26600,
+      "pid_before": 15637,
+      "pid_after": 15637,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -3432,37 +3423,43 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "107875026",
-      "record_after": "107875026",
+      "record_before": "122563243",
+      "record_after": "122563243",
       "events": [],
       "recreated": false
      }
     },
     "state_continuity": {
      "status": "pass",
-     "summary": "kept: typed text",
+     "summary": "kept: typed text and scroll position",
      "evidence": {
       "token": "hp48213",
       "text": "typed text is still in a text field",
-      "scroll": "none of the earlier items is visible; position unknown",
+      "scroll": "items seen before the step are still visible",
       "anchors_before": [
-       "Row 13",
-       "Row 14"
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22",
+       "Row 23",
+       "Row 24",
+       "Row 25"
       ],
       "fields_before": 1,
       "fields_after": 1,
       "visible_after": [
-       "Row 0",
-       "Row 1",
-       "Row 2",
-       "Row 3",
-       "Row 4",
-       "Row 5",
-       "Row 6",
-       "Row 7"
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22",
+       "Row 23",
+       "Row 24",
+       "Row 25"
       ],
       "text_status": "pass",
-      "scroll_status": "cannot-judge"
+      "scroll_status": "pass"
      }
     }
    },
@@ -3510,11 +3507,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -3569,11 +3566,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -3713,7 +3710,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 13
      }
     },
     "orientation_lock": {
@@ -3745,10 +3743,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 26600), no crash or ANR logged",
+     "summary": "same process (pid 15637), no crash or ANR logged",
      "evidence": {
-      "pid_before": 26600,
-      "pid_after": 26600,
+      "pid_before": 15637,
+      "pid_after": 15637,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -3760,22 +3758,28 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "107875026",
-      "record_after": "107875026",
+      "record_before": "122563243",
+      "record_after": "122563243",
       "events": [],
       "recreated": false
      }
     },
     "state_continuity": {
      "status": "fail",
-     "summary": "state lost: typed text",
+     "summary": "state lost: typed text and scroll position",
      "evidence": {
       "token": "hp48213",
       "text": "typed text is gone; the field now reads ''",
-      "scroll": "none of the earlier items is visible; position unknown",
+      "scroll": "list is back at the top",
       "anchors_before": [
-       "Row 13",
-       "Row 14"
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22",
+       "Row 23",
+       "Row 24",
+       "Row 25"
       ],
       "fields_before": 1,
       "fields_after": 1,
@@ -3790,12 +3794,13 @@
        "Row 7"
       ],
       "text_status": "fail",
-      "scroll_status": "cannot-judge"
+      "scroll_status": "fail"
      }
     }
    },
    "notes": [
-    "typed the token again for the next step"
+    "typed the token again for the next step",
+    "scrolled the list again for the next step"
    ],
    "evidence": {
     "ui": "steps/09-combination-rotate-then-fold/after_ui.xml",
@@ -3840,11 +3845,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -3899,11 +3904,11 @@
      "id": 0,
      "name": "CLOSED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -4051,7 +4056,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 16
      }
     },
     "orientation_lock": {
@@ -4083,10 +4089,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 26600), no crash or ANR logged",
+     "summary": "same process (pid 15637), no crash or ANR logged",
      "evidence": {
-      "pid_before": 26600,
-      "pid_after": 26600,
+      "pid_before": 15637,
+      "pid_after": 15637,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -4098,22 +4104,28 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "107875026",
-      "record_after": "107875026",
+      "record_before": "122563243",
+      "record_after": "122563243",
       "events": [],
       "recreated": false
      }
     },
     "state_continuity": {
      "status": "fail",
-     "summary": "state lost: typed text",
+     "summary": "state lost: typed text and scroll position",
      "evidence": {
       "token": "hp48213",
       "text": "typed text is gone; the field now reads ''",
-      "scroll": "items seen before the step are still visible",
+      "scroll": "list is back at the top",
       "anchors_before": [
-       "Row 13",
-       "Row 14"
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22",
+       "Row 23",
+       "Row 24"
       ],
       "fields_before": 1,
       "fields_after": 1,
@@ -4128,13 +4140,14 @@
        "Row 7"
       ],
       "text_status": "fail",
-      "scroll_status": "pass"
+      "scroll_status": "fail"
      }
     }
    },
    "notes": [
     "device was awake with the lock screen showing after the transition; sent KEYCODE_WAKEUP and `wm dismiss-keyguard` before observing the app",
-    "typed the token again for the next step"
+    "typed the token again for the next step",
+    "scrolled the list again for the next step"
    ],
    "evidence": {
     "ui": "steps/10-combination-fold-while-rotated/after_ui.xml",
@@ -4186,11 +4199,11 @@
      "id": 0,
      "name": "CLOSED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -4245,11 +4258,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -4397,7 +4410,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 14
      }
     },
     "orientation_lock": {
@@ -4429,10 +4443,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 26600), no crash or ANR logged",
+     "summary": "same process (pid 15637), no crash or ANR logged",
      "evidence": {
-      "pid_before": 26600,
-      "pid_after": 26600,
+      "pid_before": 15637,
+      "pid_after": 15637,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -4444,22 +4458,28 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "107875026",
-      "record_after": "107875026",
+      "record_before": "122563243",
+      "record_after": "122563243",
       "events": [],
       "recreated": false
      }
     },
     "state_continuity": {
      "status": "fail",
-     "summary": "state lost: typed text",
+     "summary": "state lost: typed text and scroll position",
      "evidence": {
       "token": "hp48213",
       "text": "typed text is gone; the field now reads ''",
-      "scroll": "none of the earlier items is visible; position unknown",
+      "scroll": "list is back at the top",
       "anchors_before": [
        "Row 13",
-       "Row 14"
+       "Row 14",
+       "Row 15",
+       "Row 16",
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20"
       ],
       "fields_before": 1,
       "fields_after": 1,
@@ -4474,12 +4494,13 @@
        "Row 7"
       ],
       "text_status": "fail",
-      "scroll_status": "cannot-judge"
+      "scroll_status": "fail"
      }
     }
    },
    "notes": [
-    "typed the token again for the next step"
+    "typed the token again for the next step",
+    "scrolled the list again for the next step"
    ],
    "evidence": {
     "ui": "steps/11-combination-unfold-while-rotated/after_ui.xml",
@@ -4524,11 +4545,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -4583,11 +4604,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -4674,8 +4695,8 @@
    },
    "oracles": {
     "letterbox": {
-     "status": "cannot-judge",
-     "summary": "bounds fill the display but the screenshot is (almost) one flat colour; the app may not be showing anything",
+     "status": "pass",
+     "summary": "app bounds 2152x2076 fill the display",
      "evidence": {
       "activity_bounds": [
        0,
@@ -4735,7 +4756,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 13
      }
     },
     "orientation_lock": {
@@ -4767,10 +4789,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 26600), no crash or ANR logged",
+     "summary": "same process (pid 15637), no crash or ANR logged",
      "evidence": {
-      "pid_before": 26600,
-      "pid_after": 26600,
+      "pid_before": 15637,
+      "pid_after": 15637,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -4782,22 +4804,28 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "107875026",
-      "record_after": "107875026",
+      "record_before": "122563243",
+      "record_after": "122563243",
       "events": [],
       "recreated": false
      }
     },
     "state_continuity": {
      "status": "fail",
-     "summary": "state lost: typed text",
+     "summary": "state lost: typed text and scroll position",
      "evidence": {
       "token": "hp48213",
       "text": "typed text is gone; the field now reads ''",
-      "scroll": "none of the earlier items is visible; position unknown",
+      "scroll": "list is back at the top",
       "anchors_before": [
-       "Row 13",
-       "Row 14"
+       "Row 21",
+       "Row 22",
+       "Row 23",
+       "Row 24",
+       "Row 25",
+       "Row 26",
+       "Row 27",
+       "Row 28"
       ],
       "fields_before": 1,
       "fields_after": 1,
@@ -4812,12 +4840,13 @@
        "Row 7"
       ],
       "text_status": "fail",
-      "scroll_status": "cannot-judge"
+      "scroll_status": "fail"
      }
     }
    },
    "notes": [
-    "typed the token again for the next step"
+    "typed the token again for the next step",
+    "scrolled the list again for the next step"
    ],
    "evidence": {
     "ui": "steps/12-combination-rotate-after-unfolding/after_ui.xml",
@@ -4862,11 +4891,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -4921,11 +4950,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -5073,7 +5102,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 12
      }
     },
     "orientation_lock": {
@@ -5105,10 +5135,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 26600), no crash or ANR logged",
+     "summary": "same process (pid 15637), no crash or ANR logged",
      "evidence": {
-      "pid_before": 26600,
-      "pid_after": 26600,
+      "pid_before": 15637,
+      "pid_after": 15637,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -5120,22 +5150,28 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "107875026",
-      "record_after": "107875026",
+      "record_before": "122563243",
+      "record_after": "122563243",
       "events": [],
       "recreated": false
      }
     },
     "state_continuity": {
      "status": "fail",
-     "summary": "state lost: typed text",
+     "summary": "state lost: typed text and scroll position",
      "evidence": {
       "token": "hp48213",
       "text": "typed text is gone; the field now reads ''",
-      "scroll": "none of the earlier items is visible; position unknown",
+      "scroll": "list is back at the top",
       "anchors_before": [
-       "Row 13",
-       "Row 14"
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22",
+       "Row 23",
+       "Row 24"
       ],
       "fields_before": 1,
       "fields_after": 1,
@@ -5150,12 +5186,13 @@
        "Row 7"
       ],
       "text_status": "fail",
-      "scroll_status": "cannot-judge"
+      "scroll_status": "fail"
      }
     }
    },
    "notes": [
-    "typed the token again for the next step"
+    "typed the token again for the next step",
+    "scrolled the list again for the next step"
    ],
    "evidence": {
     "ui": "steps/13-extra-display-density-change/after_ui.xml",
@@ -5200,11 +5237,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -5259,11 +5296,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -5411,7 +5448,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 14
      }
     },
     "orientation_lock": {
@@ -5443,10 +5481,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 26600), no crash or ANR logged",
+     "summary": "same process (pid 15637), no crash or ANR logged",
      "evidence": {
-      "pid_before": 26600,
-      "pid_after": 26600,
+      "pid_before": 15637,
+      "pid_after": 15637,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -5458,22 +5496,28 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "107875026",
-      "record_after": "107875026",
+      "record_before": "122563243",
+      "record_after": "122563243",
       "events": [],
       "recreated": false
      }
     },
     "state_continuity": {
      "status": "fail",
-     "summary": "state lost: typed text",
+     "summary": "state lost: typed text and scroll position",
      "evidence": {
       "token": "hp48213",
       "text": "typed text is gone; the field now reads ''",
-      "scroll": "none of the earlier items is visible; position unknown",
+      "scroll": "list is back at the top",
       "anchors_before": [
-       "Row 13",
-       "Row 14"
+       "Row 17",
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22",
+       "Row 23",
+       "Row 24"
       ],
       "fields_before": 1,
       "fields_after": 1,
@@ -5488,12 +5532,13 @@
        "Row 7"
       ],
       "text_status": "fail",
-      "scroll_status": "cannot-judge"
+      "scroll_status": "fail"
      }
     }
    },
    "notes": [
-    "typed the token again for the next step"
+    "typed the token again for the next step",
+    "scrolled the list again for the next step"
    ],
    "evidence": {
     "ui": "steps/14-extra-display-density-reset/after_ui.xml",
@@ -5517,7 +5562,7 @@
    ],
    "expected_transition": "app in a multi-window task smaller than the display",
    "commands": [
-    "adb -s emulator-5554 shell dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage 171 1"
+    "adb -s emulator-5554 shell dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage 215 1"
    ],
    "verified": true,
    "status": "exercised",
@@ -5538,11 +5583,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -5597,11 +5642,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       1048,
@@ -5764,10 +5809,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 26600), no crash or ANR logged",
+     "summary": "same process (pid 15637), no crash or ANR logged",
      "evidence": {
-      "pid_before": 26600,
-      "pid_after": 26600,
+      "pid_before": 15637,
+      "pid_after": 15637,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -5779,22 +5824,28 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "107875026",
-      "record_after": "107875026",
+      "record_before": "122563243",
+      "record_after": "122563243",
       "events": [],
       "recreated": false
      }
     },
     "state_continuity": {
      "status": "fail",
-     "summary": "state lost: typed text",
+     "summary": "state lost: typed text and scroll position",
      "evidence": {
       "token": "hp48213",
       "text": "typed text is gone; the field now reads ''",
-      "scroll": "none of the earlier items is visible; position unknown",
+      "scroll": "list is back at the top",
       "anchors_before": [
-       "Row 13",
-       "Row 14"
+       "Row 18",
+       "Row 19",
+       "Row 20",
+       "Row 21",
+       "Row 22",
+       "Row 23",
+       "Row 24",
+       "Row 25"
       ],
       "fields_before": 1,
       "fields_after": 1,
@@ -5809,12 +5860,13 @@
        "Row 7"
       ],
       "text_status": "fail",
-      "scroll_status": "cannot-judge"
+      "scroll_status": "fail"
      }
     }
    },
    "notes": [
-    "typed the token again for the next step"
+    "typed the token again for the next step",
+    "scrolled the list again for the next step"
    ],
    "evidence": {
     "ui": "steps/15-enter-split-screen-app-gets-one-half/after_ui.xml",
@@ -5861,11 +5913,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 26600,
+    "pid": 15637,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "107875026",
-     "task_id": 171,
+     "record_id": "122563243",
+     "task_id": 215,
      "state": "RESUMED",
      "bounds": [
       1048,
@@ -5920,11 +5972,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 30861,
+    "pid": 20491,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "153095398",
-     "task_id": 172,
+     "record_id": "183086878",
+     "task_id": 216,
      "state": "RESUMED",
      "bounds": [
       536,
@@ -6102,7 +6154,7 @@
    ],
    "expected_transition": "task bounds 40% x 70% of the display",
    "commands": [
-    "adb -s emulator-5554 shell am task resize 172 103 215 934 1721"
+    "adb -s emulator-5554 shell am task resize 216 103 215 934 1721"
    ],
    "verified": true,
    "status": "exercised",
@@ -6123,11 +6175,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 30861,
+    "pid": 20491,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "153095398",
-     "task_id": 172,
+     "record_id": "183086878",
+     "task_id": 216,
      "state": "RESUMED",
      "bounds": [
       536,
@@ -6182,11 +6234,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 30861,
+    "pid": 20491,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "153095398",
-     "task_id": 172,
+     "record_id": "183086878",
+     "task_id": 216,
      "state": "RESUMED",
      "bounds": [
       103,
@@ -6333,10 +6385,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 30861), no crash or ANR logged",
+     "summary": "same process (pid 20491), no crash or ANR logged",
      "evidence": {
-      "pid_before": 30861,
-      "pid_after": 30861,
+      "pid_before": 20491,
+      "pid_after": 20491,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -6348,8 +6400,8 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "153095398",
-      "record_after": "153095398",
+      "record_before": "183086878",
+      "record_after": "183086878",
       "events": [],
       "recreated": false
      }
@@ -6414,7 +6466,7 @@
    ],
    "expected_transition": "task bounds 90% x 45% of the display",
    "commands": [
-    "adb -s emulator-5554 shell am task resize 172 103 215 1972 1183"
+    "adb -s emulator-5554 shell am task resize 216 103 215 1972 1183"
    ],
    "verified": true,
    "status": "exercised",
@@ -6435,11 +6487,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 30861,
+    "pid": 20491,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "153095398",
-     "task_id": 172,
+     "record_id": "183086878",
+     "task_id": 216,
      "state": "RESUMED",
      "bounds": [
       103,
@@ -6494,11 +6546,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 30861,
+    "pid": 20491,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "153095398",
-     "task_id": 172,
+     "record_id": "183086878",
+     "task_id": 216,
      "state": "RESUMED",
      "bounds": [
       103,
@@ -6645,10 +6697,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 30861), no crash or ANR logged",
+     "summary": "same process (pid 20491), no crash or ANR logged",
      "evidence": {
-      "pid_before": 30861,
-      "pid_after": 30861,
+      "pid_before": 20491,
+      "pid_after": 20491,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -6660,8 +6712,8 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "153095398",
-      "record_after": "153095398",
+      "record_before": "183086878",
+      "record_after": "183086878",
       "events": [],
       "recreated": false
      }
@@ -6745,11 +6797,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 30861,
+    "pid": 20491,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "153095398",
-     "task_id": 172,
+     "record_id": "183086878",
+     "task_id": 216,
      "state": "RESUMED",
      "bounds": [
       103,
@@ -6804,11 +6856,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 30861,
+    "pid": 20491,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "153095398",
-     "task_id": 172,
+     "record_id": "183086878",
+     "task_id": 216,
      "state": "RESUMED",
      "bounds": [
       103,
@@ -6955,10 +7007,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 30861), no crash or ANR logged",
+     "summary": "same process (pid 20491), no crash or ANR logged",
      "evidence": {
-      "pid_before": 30861,
-      "pid_after": 30861,
+      "pid_before": 20491,
+      "pid_after": 20491,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -6970,8 +7022,8 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "153095398",
-      "record_after": "153095398",
+      "record_before": "183086878",
+      "record_after": "183086878",
       "events": [],
       "recreated": false
      }
@@ -6984,20 +7036,20 @@
       "text": "typed text is still in a text field",
       "scroll": "items seen before the step are still visible",
       "anchors_before": [
+       "Row 12",
        "Row 13",
        "Row 14",
        "Row 15",
-       "Row 16",
-       "Row 17"
+       "Row 16"
       ],
       "fields_before": 1,
       "fields_after": 1,
       "visible_after": [
+       "Row 12",
        "Row 13",
        "Row 14",
        "Row 15",
-       "Row 16",
-       "Row 17"
+       "Row 16"
       ],
       "text_status": "pass",
       "scroll_status": "pass"
@@ -7049,11 +7101,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 30861,
+    "pid": 20491,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "153095398",
-     "task_id": 172,
+     "record_id": "183086878",
+     "task_id": 216,
      "state": "RESUMED",
      "bounds": [
       103,
@@ -7108,11 +7160,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 30861,
+    "pid": 20491,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "153095398",
-     "task_id": 172,
+     "record_id": "183086878",
+     "task_id": 216,
      "state": "RESUMED",
      "bounds": [
       103,
@@ -7259,10 +7311,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 30861), no crash or ANR logged",
+     "summary": "same process (pid 20491), no crash or ANR logged",
      "evidence": {
-      "pid_before": 30861,
-      "pid_after": 30861,
+      "pid_before": 20491,
+      "pid_after": 20491,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -7274,8 +7326,8 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "153095398",
-      "record_after": "153095398",
+      "record_before": "183086878",
+      "record_after": "183086878",
       "events": [],
       "recreated": false
      }
@@ -7288,20 +7340,20 @@
       "text": "typed text is still in a text field",
       "scroll": "items seen before the step are still visible",
       "anchors_before": [
+       "Row 12",
        "Row 13",
        "Row 14",
        "Row 15",
-       "Row 16",
-       "Row 17"
+       "Row 16"
       ],
       "fields_before": 1,
       "fields_after": 1,
       "visible_after": [
+       "Row 12",
        "Row 13",
        "Row 14",
        "Row 15",
-       "Row 16",
-       "Row 17"
+       "Row 16"
       ],
       "text_status": "pass",
       "scroll_status": "pass"
@@ -7353,11 +7405,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 30861,
+    "pid": 20491,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "153095398",
-     "task_id": 172,
+     "record_id": "183086878",
+     "task_id": 216,
      "state": "RESUMED",
      "bounds": [
       103,
@@ -7412,11 +7464,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 30861,
+    "pid": 20491,
     "activity": {
      "component": "dev.hingeprobe.subject_app/.MainActivity",
-     "record_id": "153095398",
-     "task_id": 172,
+     "record_id": "183086878",
+     "task_id": 216,
      "state": "RESUMED",
      "bounds": [
       103,
@@ -7563,10 +7615,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 30861), no crash or ANR logged",
+     "summary": "same process (pid 20491), no crash or ANR logged",
      "evidence": {
-      "pid_before": 30861,
-      "pid_after": 30861,
+      "pid_before": 20491,
+      "pid_after": 20491,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -7578,8 +7630,8 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "153095398",
-      "record_after": "153095398",
+      "record_before": "183086878",
+      "record_after": "183086878",
       "events": [],
       "recreated": false
      }
@@ -7592,20 +7644,20 @@
       "text": "typed text is still in a text field",
       "scroll": "items seen before the step are still visible",
       "anchors_before": [
+       "Row 12",
        "Row 13",
        "Row 14",
        "Row 15",
-       "Row 16",
-       "Row 17"
+       "Row 16"
       ],
       "fields_before": 1,
       "fields_after": 1,
       "visible_after": [
+       "Row 12",
        "Row 13",
        "Row 14",
        "Row 15",
-       "Row 16",
-       "Row 17"
+       "Row 16"
       ],
       "text_status": "pass",
       "scroll_status": "pass"
@@ -7632,267 +7684,377 @@
   {
    "command": "adb -s emulator-5554 shell cmd device_state print-states",
    "exit_code": 0,
-   "seconds": 0.029
+   "seconds": 0.218
   },
   {
    "command": "adb -s emulator-5554 install -r -t -g subject_d.apk",
    "exit_code": 0,
-   "seconds": 0.214
+   "seconds": 0.666
   },
   {
    "command": "adb -s emulator-5554 shell pm path dev.hingeprobe.subject_app",
    "exit_code": 0,
-   "seconds": 0.051
+   "seconds": 0.115
   },
   {
    "command": "adb -s emulator-5554 shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER dev.hingeprobe.subject_app",
    "exit_code": 0,
-   "seconds": 0.066
+   "seconds": 0.173
   },
   {
    "command": "adb -s emulator-5554 shell dumpsys package dev.hingeprobe.subject_app",
    "exit_code": 0,
-   "seconds": 0.063
+   "seconds": 0.084
   },
   {
    "command": "adb -s emulator-5554 shell input keyevent KEYCODE_WAKEUP",
    "exit_code": 0,
-   "seconds": 0.06
+   "seconds": 0.117
   },
   {
    "command": "adb -s emulator-5554 shell wm dismiss-keyguard",
    "exit_code": 0,
-   "seconds": 0.037
+   "seconds": 0.076
   },
   {
    "command": "adb -s emulator-5554 shell settings get system accelerometer_rotation",
    "exit_code": 0,
-   "seconds": 0.033
+   "seconds": 0.082
   },
   {
    "command": "adb -s emulator-5554 shell settings get system user_rotation",
    "exit_code": 0,
-   "seconds": 0.121
+   "seconds": 0.083
   },
   {
    "command": "adb -s emulator-5554 shell settings get global enable_freeform_support",
    "exit_code": 0,
-   "seconds": 0.079
+   "seconds": 0.093
   },
   {
    "command": "adb -s emulator-5554 shell settings get global stay_on_while_plugged_in",
    "exit_code": 0,
-   "seconds": 0.066
+   "seconds": 0.096
   },
   {
    "command": "adb -s emulator-5554 shell svc power stayon true",
    "exit_code": 0,
-   "seconds": 1.068
+   "seconds": 1.155
   },
   {
    "command": "adb -s emulator-5554 shell logcat -c",
    "exit_code": 0,
-   "seconds": 0.134
+   "seconds": 0.13
   },
   {
    "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
    "exit_code": 0,
-   "seconds": 0.029
+   "seconds": 0.038
   },
   {
    "command": "adb -s emulator-5554 shell am force-stop dev.hingeprobe.subject_app",
    "exit_code": 0,
-   "seconds": 0.037
+   "seconds": 0.076
   },
   {
    "command": "adb -s emulator-5554 shell am start -W -n dev.hingeprobe.subject_app/.MainActivity --windowingMode 1",
    "exit_code": 0,
-   "seconds": 2.301
+   "seconds": 3.863
   },
   {
    "command": "adb -s emulator-5554 shell input tap 1038 380",
    "exit_code": 0,
-   "seconds": 0.035
+   "seconds": 0.059
   },
   {
    "command": "adb -s emulator-5554 shell input text hp48213",
    "exit_code": 0,
-   "seconds": 1.498
+   "seconds": 2.105
   },
   {
    "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
    "exit_code": 0,
-   "seconds": 0.048
+   "seconds": 0.172
   },
   {
    "command": "adb -s emulator-5554 shell input swipe 1038 1819 1038 820 400",
    "exit_code": 0,
-   "seconds": 0.478
+   "seconds": 0.504
   },
   {
    "command": "adb -s emulator-5554 shell input swipe 1038 1819 1038 820 400",
    "exit_code": 0,
-   "seconds": 0.543
+   "seconds": 0.506
   },
   {
    "command": "adb -s emulator-5554 shell wm user-rotation lock 1",
-   "exit_code": 0,
-   "seconds": 0.03
-  },
-  {
-   "command": "adb -s emulator-5554 shell input tap 1076 380",
-   "exit_code": 0,
-   "seconds": 0.037
-  },
-  {
-   "command": "adb -s emulator-5554 shell input text hp48213",
-   "exit_code": 0,
-   "seconds": 1.755
-  },
-  {
-   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
-   "exit_code": 0,
-   "seconds": 0.035
-  },
-  {
-   "command": "adb -s emulator-5554 shell input swipe 1076 1758 1076 804 400",
-   "exit_code": 0,
-   "seconds": 0.461
-  },
-  {
-   "command": "adb -s emulator-5554 shell input swipe 1076 1758 1076 804 400",
-   "exit_code": 0,
-   "seconds": 0.458
-  },
-  {
-   "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
-   "exit_code": 0,
-   "seconds": 0.028
-  },
-  {
-   "command": "adb -s emulator-5554 shell input tap 1038 380",
-   "exit_code": 0,
-   "seconds": 0.035
-  },
-  {
-   "command": "adb -s emulator-5554 shell input text hp48213",
-   "exit_code": 0,
-   "seconds": 0.751
-  },
-  {
-   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
-   "exit_code": 0,
-   "seconds": 0.034
-  },
-  {
-   "command": "adb -s emulator-5554 shell input swipe 1038 1819 1038 820 400",
-   "exit_code": 0,
-   "seconds": 0.469
-  },
-  {
-   "command": "adb -s emulator-5554 shell input swipe 1038 1819 1038 820 400",
-   "exit_code": 0,
-   "seconds": 0.433
-  },
-  {
-   "command": "adb -s emulator-5554 emu fold",
-   "exit_code": 0,
-   "seconds": 0.018
-  },
-  {
-   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_WAKEUP",
-   "exit_code": 0,
-   "seconds": 0.031
-  },
-  {
-   "command": "adb -s emulator-5554 shell wm dismiss-keyguard",
-   "exit_code": 0,
-   "seconds": 0.031
-  },
-  {
-   "command": "adb -s emulator-5554 shell input tap 540 396",
-   "exit_code": 0,
-   "seconds": 0.037
-  },
-  {
-   "command": "adb -s emulator-5554 shell input text hp48213",
-   "exit_code": 0,
-   "seconds": 1.342
-  },
-  {
-   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
-   "exit_code": 0,
-   "seconds": 0.035
-  },
-  {
-   "command": "adb -s emulator-5554 shell input swipe 540 2039 540 887 400",
-   "exit_code": 0,
-   "seconds": 0.558
-  },
-  {
-   "command": "adb -s emulator-5554 shell input swipe 540 2039 540 887 400",
-   "exit_code": 0,
-   "seconds": 0.467
-  },
-  {
-   "command": "adb -s emulator-5554 shell wm user-rotation lock 1",
-   "exit_code": 0,
-   "seconds": 0.034
-  },
-  {
-   "command": "adb -s emulator-5554 shell input tap 1212 371",
-   "exit_code": 0,
-   "seconds": 0.035
-  },
-  {
-   "command": "adb -s emulator-5554 shell input text hp48213",
-   "exit_code": 0,
-   "seconds": 0.373
-  },
-  {
-   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
    "exit_code": 0,
    "seconds": 0.033
   },
   {
-   "command": "adb -s emulator-5554 shell input swipe 1212 959 1212 598 400",
+   "command": "adb -s emulator-5554 shell input tap 1076 380",
    "exit_code": 0,
-   "seconds": 0.474
+   "seconds": 0.044
   },
   {
-   "command": "adb -s emulator-5554 shell input swipe 1212 959 1212 598 400",
+   "command": "adb -s emulator-5554 shell input text hp48213",
    "exit_code": 0,
-   "seconds": 0.441
+   "seconds": 2.38
   },
   {
-   "command": "adb -s emulator-5554 shell input swipe 1212 959 1212 598 400",
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
    "exit_code": 0,
-   "seconds": 0.475
+   "seconds": 0.049
   },
   {
-   "command": "adb -s emulator-5554 shell input swipe 1212 959 1212 598 400",
+   "command": "adb -s emulator-5554 shell input swipe 1076 1758 1076 804 400",
+   "exit_code": 0,
+   "seconds": 0.5
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1076 1758 1076 804 400",
    "exit_code": 0,
    "seconds": 0.483
   },
   {
    "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
    "exit_code": 0,
-   "seconds": 0.028
+   "seconds": 0.129
+  },
+  {
+   "command": "adb -s emulator-5554 shell input tap 1038 380",
+   "exit_code": 0,
+   "seconds": 0.05
+  },
+  {
+   "command": "adb -s emulator-5554 shell input text hp48213",
+   "exit_code": 0,
+   "seconds": 2.571
+  },
+  {
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
+   "exit_code": 0,
+   "seconds": 0.288
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1038 1819 1038 820 400",
+   "exit_code": 0,
+   "seconds": 0.506
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1038 1819 1038 820 400",
+   "exit_code": 0,
+   "seconds": 0.443
+  },
+  {
+   "command": "adb -s emulator-5554 emu fold",
+   "exit_code": 0,
+   "seconds": 0.071
+  },
+  {
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_WAKEUP",
+   "exit_code": 0,
+   "seconds": 0.797
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm dismiss-keyguard",
+   "exit_code": 0,
+   "seconds": 0.869
   },
   {
    "command": "adb -s emulator-5554 shell input tap 540 396",
+   "exit_code": 0,
+   "seconds": 0.049
+  },
+  {
+   "command": "adb -s emulator-5554 shell input text hp48213",
+   "exit_code": 0,
+   "seconds": 0.656
+  },
+  {
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
+   "exit_code": 0,
+   "seconds": 0.037
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 540 2039 540 887 400",
+   "exit_code": 0,
+   "seconds": 0.451
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 1",
+   "exit_code": 0,
+   "seconds": 0.038
+  },
+  {
+   "command": "adb -s emulator-5554 shell input tap 1212 371",
+   "exit_code": 0,
+   "seconds": 0.053
+  },
+  {
+   "command": "adb -s emulator-5554 shell input text hp48213",
+   "exit_code": 0,
+   "seconds": 2.681
+  },
+  {
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
+   "exit_code": 0,
+   "seconds": 0.154
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1212 959 1212 598 400",
+   "exit_code": 0,
+   "seconds": 0.608
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1212 959 1212 598 400",
+   "exit_code": 0,
+   "seconds": 0.509
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1212 959 1212 598 400",
+   "exit_code": 0,
+   "seconds": 0.484
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1212 959 1212 598 400",
+   "exit_code": 0,
+   "seconds": 1.276
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1212 959 1212 598 400",
+   "exit_code": 0,
+   "seconds": 1.501
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
+   "exit_code": 0,
+   "seconds": 0.034
+  },
+  {
+   "command": "adb -s emulator-5554 shell input tap 540 396",
+   "exit_code": 0,
+   "seconds": 0.054
+  },
+  {
+   "command": "adb -s emulator-5554 shell input text hp48213",
+   "exit_code": 0,
+   "seconds": 0.665
+  },
+  {
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
+   "exit_code": 0,
+   "seconds": 0.034
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 540 2039 540 887 400",
+   "exit_code": 0,
+   "seconds": 0.472
+  },
+  {
+   "command": "adb -s emulator-5554 emu unfold",
+   "exit_code": 0,
+   "seconds": 0.02
+  },
+  {
+   "command": "adb -s emulator-5554 shell input tap 1038 380",
    "exit_code": 0,
    "seconds": 0.036
   },
   {
    "command": "adb -s emulator-5554 shell input text hp48213",
    "exit_code": 0,
-   "seconds": 0.727
+   "seconds": 1.24
   },
   {
    "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
    "exit_code": 0,
    "seconds": 0.034
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1038 1819 1038 820 400",
+   "exit_code": 0,
+   "seconds": 0.435
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1038 1819 1038 820 400",
+   "exit_code": 0,
+   "seconds": 0.458
+  },
+  {
+   "command": "adb -s emulator-5554 emu posture 2",
+   "exit_code": 0,
+   "seconds": 0.016
+  },
+  {
+   "command": "adb -s emulator-5554 emu unfold",
+   "exit_code": 0,
+   "seconds": 0.016
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 3",
+   "exit_code": 0,
+   "seconds": 0.037
+  },
+  {
+   "command": "adb -s emulator-5554 shell input tap 1076 332",
+   "exit_code": 0,
+   "seconds": 0.043
+  },
+  {
+   "command": "adb -s emulator-5554 shell input text hp48213",
+   "exit_code": 0,
+   "seconds": 4.162
+  },
+  {
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
+   "exit_code": 0,
+   "seconds": 0.132
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1076 1748 1076 766 400",
+   "exit_code": 0,
+   "seconds": 0.52
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1076 1748 1076 766 400",
+   "exit_code": 0,
+   "seconds": 0.547
+  },
+  {
+   "command": "adb -s emulator-5554 emu fold",
+   "exit_code": 0,
+   "seconds": 0.017
+  },
+  {
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_WAKEUP",
+   "exit_code": 0,
+   "seconds": 0.029
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm dismiss-keyguard",
+   "exit_code": 0,
+   "seconds": 0.028
+  },
+  {
+   "command": "adb -s emulator-5554 shell input tap 540 396",
+   "exit_code": 0,
+   "seconds": 0.051
+  },
+  {
+   "command": "adb -s emulator-5554 shell input text hp48213",
+   "exit_code": 0,
+   "seconds": 0.356
+  },
+  {
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
+   "exit_code": 0,
+   "seconds": 0.036
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 540 2039 540 887 400",
+   "exit_code": 0,
+   "seconds": 0.456
   },
   {
    "command": "adb -s emulator-5554 emu unfold",
@@ -7902,152 +8064,102 @@
   {
    "command": "adb -s emulator-5554 shell input tap 1038 380",
    "exit_code": 0,
-   "seconds": 0.037
+   "seconds": 0.038
   },
   {
    "command": "adb -s emulator-5554 shell input text hp48213",
    "exit_code": 0,
-   "seconds": 1.579
+   "seconds": 1.415
   },
   {
    "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
    "exit_code": 0,
-   "seconds": 0.034
+   "seconds": 0.052
   },
   {
-   "command": "adb -s emulator-5554 emu posture 2",
+   "command": "adb -s emulator-5554 shell input swipe 1038 1819 1038 820 400",
    "exit_code": 0,
-   "seconds": 0.018
+   "seconds": 0.446
   },
   {
-   "command": "adb -s emulator-5554 emu unfold",
+   "command": "adb -s emulator-5554 shell input swipe 1038 1819 1038 820 400",
    "exit_code": 0,
-   "seconds": 0.04
-  },
-  {
-   "command": "adb -s emulator-5554 shell wm user-rotation lock 3",
-   "exit_code": 0,
-   "seconds": 0.027
-  },
-  {
-   "command": "adb -s emulator-5554 shell input tap 1076 332",
-   "exit_code": 0,
-   "seconds": 0.033
-  },
-  {
-   "command": "adb -s emulator-5554 shell input text hp48213",
-   "exit_code": 0,
-   "seconds": 1.613
-  },
-  {
-   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
-   "exit_code": 0,
-   "seconds": 0.032
-  },
-  {
-   "command": "adb -s emulator-5554 emu fold",
-   "exit_code": 0,
-   "seconds": 0.017
-  },
-  {
-   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_WAKEUP",
-   "exit_code": 0,
-   "seconds": 0.028
-  },
-  {
-   "command": "adb -s emulator-5554 shell wm dismiss-keyguard",
-   "exit_code": 0,
-   "seconds": 0.028
-  },
-  {
-   "command": "adb -s emulator-5554 shell input tap 540 396",
-   "exit_code": 0,
-   "seconds": 0.035
-  },
-  {
-   "command": "adb -s emulator-5554 shell input text hp48213",
-   "exit_code": 0,
-   "seconds": 0.913
-  },
-  {
-   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
-   "exit_code": 0,
-   "seconds": 0.034
-  },
-  {
-   "command": "adb -s emulator-5554 emu unfold",
-   "exit_code": 0,
-   "seconds": 0.017
-  },
-  {
-   "command": "adb -s emulator-5554 shell input tap 1038 380",
-   "exit_code": 0,
-   "seconds": 0.036
-  },
-  {
-   "command": "adb -s emulator-5554 shell input text hp48213",
-   "exit_code": 0,
-   "seconds": 1.588
-  },
-  {
-   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
-   "exit_code": 0,
-   "seconds": 0.034
+   "seconds": 0.471
   },
   {
    "command": "adb -s emulator-5554 shell wm user-rotation lock 1",
    "exit_code": 0,
-   "seconds": 0.027
+   "seconds": 0.031
   },
   {
    "command": "adb -s emulator-5554 shell input tap 1076 380",
    "exit_code": 0,
-   "seconds": 0.034
+   "seconds": 0.038
   },
   {
    "command": "adb -s emulator-5554 shell input text hp48213",
    "exit_code": 0,
-   "seconds": 1.561
+   "seconds": 2.305
   },
   {
    "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
    "exit_code": 0,
-   "seconds": 0.032
+   "seconds": 0.047
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1076 1758 1076 804 400",
+   "exit_code": 0,
+   "seconds": 0.472
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1076 1758 1076 804 400",
+   "exit_code": 0,
+   "seconds": 0.528
   },
   {
    "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
    "exit_code": 0,
-   "seconds": 0.029
+   "seconds": 0.037
   },
   {
    "command": "adb -s emulator-5554 shell wm density 448",
    "exit_code": 0,
-   "seconds": 0.087
+   "seconds": 0.138
   },
   {
    "command": "adb -s emulator-5554 shell wm density",
    "exit_code": 0,
-   "seconds": 0.031
+   "seconds": 0.028
   },
   {
    "command": "adb -s emulator-5554 shell input tap 1038 426",
    "exit_code": 0,
-   "seconds": 0.034
+   "seconds": 0.039
   },
   {
    "command": "adb -s emulator-5554 shell input text hp48213",
    "exit_code": 0,
-   "seconds": 1.471
+   "seconds": 0.83
   },
   {
    "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
    "exit_code": 0,
-   "seconds": 0.034
+   "seconds": 0.049
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1038 1831 1038 869 400",
+   "exit_code": 0,
+   "seconds": 0.52
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1038 1831 1038 869 400",
+   "exit_code": 0,
+   "seconds": 0.459
   },
   {
    "command": "adb -s emulator-5554 shell wm density reset",
    "exit_code": 0,
-   "seconds": 0.162
+   "seconds": 0.208
   },
   {
    "command": "adb -s emulator-5554 shell wm density",
@@ -8057,212 +8169,232 @@
   {
    "command": "adb -s emulator-5554 shell input tap 1038 380",
    "exit_code": 0,
-   "seconds": 0.036
+   "seconds": 0.05
   },
   {
    "command": "adb -s emulator-5554 shell input text hp48213",
    "exit_code": 0,
-   "seconds": 1.045
+   "seconds": 1.79
   },
   {
    "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
    "exit_code": 0,
-   "seconds": 0.033
+   "seconds": 0.047
   },
   {
-   "command": "adb -s emulator-5554 shell dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage 171 1",
-   "exit_code": 0,
-   "seconds": 0.237
-  },
-  {
-   "command": "adb -s emulator-5554 shell input tap 1562 380",
-   "exit_code": 0,
-   "seconds": 0.037
-  },
-  {
-   "command": "adb -s emulator-5554 shell input text hp48213",
-   "exit_code": 0,
-   "seconds": 0.321
-  },
-  {
-   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
-   "exit_code": 0,
-   "seconds": 0.032
-  },
-  {
-   "command": "adb -s emulator-5554 shell settings put global enable_freeform_support 1",
-   "exit_code": 0,
-   "seconds": 0.027
-  },
-  {
-   "command": "adb -s emulator-5554 shell am force-stop dev.hingeprobe.subject_app",
-   "exit_code": 0,
-   "seconds": 0.077
-  },
-  {
-   "command": "adb -s emulator-5554 shell am start -W -n dev.hingeprobe.subject_app/.MainActivity --windowingMode 5",
-   "exit_code": 0,
-   "seconds": 2.048
-  },
-  {
-   "command": "adb -s emulator-5554 shell input tap 1038 457",
-   "exit_code": 0,
-   "seconds": 0.035
-  },
-  {
-   "command": "adb -s emulator-5554 shell input text hp48213",
-   "exit_code": 0,
-   "seconds": 0.219
-  },
-  {
-   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
-   "exit_code": 0,
-   "seconds": 0.031
-  },
-  {
-   "command": "adb -s emulator-5554 shell input swipe 1038 1710 1038 850 400",
-   "exit_code": 0,
-   "seconds": 0.481
-  },
-  {
-   "command": "adb -s emulator-5554 shell input swipe 1038 1710 1038 850 400",
-   "exit_code": 0,
-   "seconds": 0.436
-  },
-  {
-   "command": "adb -s emulator-5554 shell am task resize 172 103 215 934 1721",
-   "exit_code": 0,
-   "seconds": 0.054
-  },
-  {
-   "command": "adb -s emulator-5554 shell input tap 518 459",
-   "exit_code": 0,
-   "seconds": 0.032
-  },
-  {
-   "command": "adb -s emulator-5554 shell input text hp48213",
-   "exit_code": 0,
-   "seconds": 0.28
-  },
-  {
-   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
-   "exit_code": 0,
-   "seconds": 0.03
-  },
-  {
-   "command": "adb -s emulator-5554 shell input swipe 518 1490 518 797 400",
-   "exit_code": 0,
-   "seconds": 0.45
-  },
-  {
-   "command": "adb -s emulator-5554 shell input swipe 518 1490 518 797 400",
-   "exit_code": 0,
-   "seconds": 0.448
-  },
-  {
-   "command": "adb -s emulator-5554 shell am task resize 172 103 215 1972 1183",
-   "exit_code": 0,
-   "seconds": 0.043
-  },
-  {
-   "command": "adb -s emulator-5554 shell input tap 1037 459",
-   "exit_code": 0,
-   "seconds": 0.032
-  },
-  {
-   "command": "adb -s emulator-5554 shell input text hp48213",
-   "exit_code": 0,
-   "seconds": 0.153
-  },
-  {
-   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
-   "exit_code": 0,
-   "seconds": 0.031
-  },
-  {
-   "command": "adb -s emulator-5554 shell input swipe 1037 1059 1037 689 400",
-   "exit_code": 0,
-   "seconds": 0.438
-  },
-  {
-   "command": "adb -s emulator-5554 shell input swipe 1037 1059 1037 689 400",
-   "exit_code": 0,
-   "seconds": 0.454
-  },
-  {
-   "command": "adb -s emulator-5554 shell input swipe 1037 1059 1037 689 400",
-   "exit_code": 0,
-   "seconds": 0.493
-  },
-  {
-   "command": "adb -s emulator-5554 shell input swipe 1037 1059 1037 689 400",
+   "command": "adb -s emulator-5554 shell input swipe 1038 1819 1038 820 400",
    "exit_code": 0,
    "seconds": 0.444
   },
   {
-   "command": "adb -s emulator-5554 shell wm user-rotation lock 1",
+   "command": "adb -s emulator-5554 shell input swipe 1038 1819 1038 820 400",
    "exit_code": 0,
-   "seconds": 0.027
+   "seconds": 0.572
   },
   {
-   "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
+   "command": "adb -s emulator-5554 shell dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage 215 1",
    "exit_code": 0,
-   "seconds": 0.029
+   "seconds": 1.966
   },
   {
-   "command": "adb -s emulator-5554 shell am start -n com.android.settings/.Settings --windowingMode 5",
+   "command": "adb -s emulator-5554 shell input tap 1562 380",
    "exit_code": 0,
-   "seconds": 0.187
+   "seconds": 0.052
+  },
+  {
+   "command": "adb -s emulator-5554 shell input text hp48213",
+   "exit_code": 0,
+   "seconds": 0.358
+  },
+  {
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
+   "exit_code": 0,
+   "seconds": 0.05
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1562 1819 1562 820 400",
+   "exit_code": 0,
+   "seconds": 0.457
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1562 1819 1562 820 400",
+   "exit_code": 0,
+   "seconds": 0.456
+  },
+  {
+   "command": "adb -s emulator-5554 shell settings put global enable_freeform_support 1",
+   "exit_code": 0,
+   "seconds": 0.028
   },
   {
    "command": "adb -s emulator-5554 shell am force-stop dev.hingeprobe.subject_app",
    "exit_code": 0,
-   "seconds": 0.035
+   "seconds": 0.169
   },
   {
-   "command": "adb -s emulator-5554 shell am force-stop com.android.settings",
+   "command": "adb -s emulator-5554 shell am start -W -n dev.hingeprobe.subject_app/.MainActivity --windowingMode 5",
    "exit_code": 0,
-   "seconds": 0.19
+   "seconds": 2.8
   },
   {
-   "command": "adb -s emulator-5554 shell wm density reset",
+   "command": "adb -s emulator-5554 shell input tap 1038 457",
    "exit_code": 0,
-   "seconds": 0.352
+   "seconds": 0.042
+  },
+  {
+   "command": "adb -s emulator-5554 shell input text hp48213",
+   "exit_code": 0,
+   "seconds": 0.507
+  },
+  {
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
+   "exit_code": 0,
+   "seconds": 0.039
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1038 1710 1038 850 400",
+   "exit_code": 0,
+   "seconds": 0.493
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1038 1710 1038 850 400",
+   "exit_code": 0,
+   "seconds": 0.451
+  },
+  {
+   "command": "adb -s emulator-5554 shell am task resize 216 103 215 934 1721",
+   "exit_code": 0,
+   "seconds": 0.071
+  },
+  {
+   "command": "adb -s emulator-5554 shell input tap 518 459",
+   "exit_code": 0,
+   "seconds": 0.042
+  },
+  {
+   "command": "adb -s emulator-5554 shell input text hp48213",
+   "exit_code": 0,
+   "seconds": 1.795
+  },
+  {
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
+   "exit_code": 0,
+   "seconds": 0.056
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 518 1490 518 797 400",
+   "exit_code": 0,
+   "seconds": 0.482
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 518 1490 518 797 400",
+   "exit_code": 0,
+   "seconds": 0.509
+  },
+  {
+   "command": "adb -s emulator-5554 shell am task resize 216 103 215 1972 1183",
+   "exit_code": 0,
+   "seconds": 0.065
+  },
+  {
+   "command": "adb -s emulator-5554 shell input tap 1037 459",
+   "exit_code": 0,
+   "seconds": 0.039
+  },
+  {
+   "command": "adb -s emulator-5554 shell input text hp48213",
+   "exit_code": 0,
+   "seconds": 0.56
+  },
+  {
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
+   "exit_code": 0,
+   "seconds": 0.036
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1037 1059 1037 689 400",
+   "exit_code": 0,
+   "seconds": 0.449
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1037 1059 1037 689 400",
+   "exit_code": 0,
+   "seconds": 0.468
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1037 1059 1037 689 400",
+   "exit_code": 0,
+   "seconds": 0.609
+  },
+  {
+   "command": "adb -s emulator-5554 shell input swipe 1037 1059 1037 689 400",
+   "exit_code": 0,
+   "seconds": 0.537
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 1",
+   "exit_code": 0,
+   "seconds": 0.051
   },
   {
    "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
    "exit_code": 0,
-   "seconds": 0.086
+   "seconds": 0.031
+  },
+  {
+   "command": "adb -s emulator-5554 shell am start -n com.android.settings/.Settings --windowingMode 5",
+   "exit_code": 0,
+   "seconds": 0.259
+  },
+  {
+   "command": "adb -s emulator-5554 shell am force-stop dev.hingeprobe.subject_app",
+   "exit_code": 0,
+   "seconds": 0.047
+  },
+  {
+   "command": "adb -s emulator-5554 shell am force-stop com.android.settings",
+   "exit_code": 0,
+   "seconds": 0.612
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm density reset",
+   "exit_code": 0,
+   "seconds": 0.429
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
+   "exit_code": 0,
+   "seconds": 0.317
   },
   {
    "command": "adb -s emulator-5554 shell settings put global stay_on_while_plugged_in 0",
    "exit_code": 0,
-   "seconds": 0.096
+   "seconds": 0.066
   },
   {
    "command": "adb -s emulator-5554 shell settings delete global enable_freeform_support",
    "exit_code": 0,
-   "seconds": 0.06
+   "seconds": 0.113
   },
   {
    "command": "adb -s emulator-5554 shell settings put system user_rotation 0",
    "exit_code": 0,
-   "seconds": 0.059
+   "seconds": 0.033
   },
   {
    "command": "adb -s emulator-5554 shell settings put system accelerometer_rotation 1",
    "exit_code": 0,
-   "seconds": 0.099
+   "seconds": 0.033
   },
   {
    "command": "adb -s emulator-5554 shell rm -f /sdcard/hingeprobe_ui.xml",
    "exit_code": 0,
-   "seconds": 0.086
+   "seconds": 0.196
   },
   {
    "command": "adb -s emulator-5554 uninstall dev.hingeprobe.subject_app",
    "exit_code": 0,
-   "seconds": 0.145
+   "seconds": 0.158
   }
  ]
 }

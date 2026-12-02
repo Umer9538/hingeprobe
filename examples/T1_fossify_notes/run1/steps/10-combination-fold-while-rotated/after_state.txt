@@ -4,40 +4,40 @@ cur=(1080, 2424) init=(1080, 2424) density=390 rotation=0 user_rotation=0 (USER_
 $ cmd device_state print-state
 0 (CLOSED)
 $ pidof org.fossify.notes
-32657
+10818
 $ am stack list (task of the app)
-{'task_id': 174, 'label': 'org.fossify.notes/org.fossify.notes.activities.SplashActivity.Green', 'bounds': (0, 0, 1080, 2424), 'visible': True}
+{'task_id': 212, 'label': 'org.fossify.notes/org.fossify.notes.activities.SplashActivity.Green', 'bounds': (0, 0, 1080, 2424), 'visible': True}
 $ dumpsys window windows (main window of the app)
 {'title': 'org.fossify.notes/org.fossify.notes.activities.MainActivity', 'type': 'BASE_APPLICATION', 'parent_frame': (0, 0, 1080, 2424), 'frame': (0, 0, 1080, 2424)}
 $ dumpsys activity activities (ActivityRecord of the app)
-    * Hist  #0: ActivityRecord{176615007 u0 org.fossify.notes/.activities.MainActivity t174}
+    * Hist  #0: ActivityRecord{172265353 u0 org.fossify.notes/.activities.MainActivity t212}
       packageName=org.fossify.notes processName=org.fossify.notes
-      launchedFromUid=10239 launchedFromPackage=org.fossify.notes launchedFromFeature=null userId=0
-      app=ProcessRecord{ddb419e 32657:org.fossify.notes/u0a239}
+      launchedFromUid=10231 launchedFromPackage=org.fossify.notes launchedFromFeature=null userId=0
+      app=ProcessRecord{d94babb 10818:org.fossify.notes/u0a231}
       Intent { flg=0x10000000 xflg=0x4 cmp=org.fossify.notes/.activities.MainActivity }
-      rootOfTask=true task=Task{5dda8f0 #174 type=standard A=10239:org.fossify.notes}
-      taskAffinity=10239:org.fossify.notes
+      rootOfTask=true task=Task{c44a6fd #212 type=standard A=10231:org.fossify.notes}
+      taskAffinity=10231:org.fossify.notes
       mActivityComponent=org.fossify.notes/.activities.MainActivity
-      baseDir=/data/app/~~VnRMH86nyanD3eVdQ6uGWg==/org.fossify.notes-9ii8MP0EkSLToxKylbO_Pg==/base.apk
+      baseDir=/data/app/~~aO6j5s0cX9gZRaHJNou1AA==/org.fossify.notes-SRRhp8qqYhpHUgZiC3xt_g==/base.apk
       dataDir=/data/user/0/org.fossify.notes
       stateNotNeeded=false componentSpecified=true mActivityType=standard
       compat={390dpi} theme=0x7f12000d
       mLastReportedConfigurations:
-        mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw443dp w443dp h994dp 390dpi nrml long compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2424) mAppBounds=Rect(0, 0 - 1080, 2424) mMaxBounds=Rect(0, 0 - 1080, 2424) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.11679 fontWeightAdjustment=0}
+        mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw443dp w443dp h994dp 390dpi nrml long compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2424) mAppBounds=Rect(0, 0 - 1080, 2424) mMaxBounds=Rect(0, 0 - 1080, 2424) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.1609 fontWeightAdjustment=0}
         mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw443dp w443dp h994dp 390dpi nrml long compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2424) mAppBounds=Rect(0, 0 - 1080, 2424) mMaxBounds=Rect(0, 0 - 1080, 2424) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.17 fontWeightAdjustment=0}
       mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1080, 2424), taskFragmentBounds=Rect(0, 0 - 1080, 2424)}
       CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw443dp w443dp h994dp 390dpi nrml long compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2424) mAppBounds=Rect(0, 0 - 1080, 2424) mMaxBounds=Rect(0, 0 - 1080, 2424) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.17 fontWeightAdjustment=0}
       RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
       taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff106d1f
-        backgroundColor=fffef7ff statusBarColor=ff4b5d8b navigationBarColor=808080
+        backgroundColor=fffef7ff statusBarColor=ff4d5d8b navigationBarColor=808080
        backgroundColorFloating=ffffffff
-      launchFailed=false launchCount=0 lastLaunchTime=-1m36s482ms
+      launchFailed=false launchCount=0 lastLaunchTime=-3m4s149ms
       mHaveState=false mIcicle=null
       state=RESUMED finishing=false
       keysPaused=false inHistory=true idle=true
       occludesParent=true mNoDisplay=false immersive=false launchMode=2
       mActivityType=standard
-      windows=[Window{f88ae33 u0 org.fossify.notes/org.fossify.notes.activities.MainActivity}]
+      windows=[Window{6ea1c49 u0 org.fossify.notes/org.fossify.notes.activities.MainActivity}]
       windowType=2
       mOccludesParent=true
       overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
@@ -45,7 +45,7 @@ $ dumpsys activity activities (ActivityRecord of the app)
       mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
       mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true)
       startingData=null firstWindowDrawn=true
-      nowVisible=true lastVisibleTime=-3s212ms
+      nowVisible=true lastVisibleTime=-3s492ms
       resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
       mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
       supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA

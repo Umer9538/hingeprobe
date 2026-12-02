@@ -208,22 +208,22 @@ for _d, _name in zip(THIRD_PARTY, ("Fossify Notes", "Unitto", "Obtainium", "Loca
         return (r["summary"]["steps_exercised"] == 22 and r["summary"]["oracle_results"]["fail"] == 0
                 and all(oracle(s, "process") == "pass" for s in judged(r, "process")))
 
-    if _d != "T1_fossify_notes":
-        @claim(_d, "%s: the app's bounds equal the display or its window on every step (letterbox check "
-               "passes on all 22)" % _d.split("_")[0])
-        def _(r):
-            return len(steps_where(r, "letterbox", "pass")) == 22
+    @claim(_d, "%s: the app's bounds equal the display or its window on every step (letterbox check passes "
+           "on all 22)" % _d.split("_")[0])
+    def _(r):
+        return len(steps_where(r, "letterbox", "pass")) == 22
 
 
-@claim("T1_fossify_notes", "T1: the letterbox check passes on 18 steps and answers cannot-judge on steps 3, 5, 9 "
-       "and 10. There the bounds fill the display, but the screenshot of the white note page counts as "
-       "\"(almost) one flat colour\". The app is drawn correctly in those pictures; this is a weak spot of "
-       "the check")
+@claim("T1_fossify_notes", "T1: in steps 3, 5, 9 and 10 the screenshot of the white note page counts as "
+       "\"nearly blank\" in the bar scan; the letterbox check still passes there because the UI tree has "
+       "labelled elements of the app")
 def _(r):
-    cannot = steps_where(r, "letterbox", "cannot-judge")
-    return (cannot == [3, 5, 9, 10] and len(steps_where(r, "letterbox", "pass")) == 18
-            and all("one flat colour" in r["steps"][i]["oracles"]["letterbox"]["summary"] for i in cannot)
-            and all(r["steps"][i]["oracles"]["letterbox"]["evidence"]["fill_ratio"] == 1.0 for i in cannot))
+    for i in (3, 5, 9, 10):
+        ev = r["steps"][i]["oracles"]["letterbox"]["evidence"]
+        if not (ev["screenshot_bars"]["nearly_blank"] and ev["labelled_ui_nodes"] > 0
+                and r["steps"][i]["oracles"]["letterbox"]["status"] == "pass"):
+            return False
+    return True
 
 
 @claim("T1_fossify_notes", "T1: the typed token was read back from the note field (found by its resource id) "
@@ -272,8 +272,23 @@ def _(r):
 
 # Subjects that were run once more with a later version of the tool. The
 # committed run1/run2 were made with 0.1.0 and are kept as they were.
-RECHECKS = [("A_flutter_default", "A", "recheck_0.2.0", "0.2.0"),
-            ("D_flutter_state_lost", "D", "recheck_0.2.0", "0.2.0")]
+# The last element lists the differences that are expected: (step index,
+# check, status in run 1, status in the re-run).
+RECHECKS = [("A_flutter_default", "A", "recheck_0.2.0", "0.2.0", []),
+            ("D_flutter_state_lost", "D", "recheck_0.2.0", "0.2.0",
+             [(1, "letterbox", "cannot-judge", "pass"), (12, "letterbox", "cannot-judge", "pass")])]
+
+
+def status_differences(a, b):
+    out = []
+    for sa, sb in zip(a["steps"], b["steps"]):
+        if sa["status"] != sb["status"]:
+            out.append((sa["index"], "transition", sa["status"], sb["status"]))
+        for name in sorted(set(sa["oracles"]) | set(sb["oracles"])):
+            x, y = oracle(sa, name), oracle(sb, name)
+            if x != y:
+                out.append((sa["index"], name, x, y))
+    return out
 
 
 def signature(rep):
@@ -342,15 +357,21 @@ def main():
             ok = False
         bad += 0 if ok else 1
         print("- %s: %s" % (text, "holds" if ok else "DOES NOT HOLD"))
-    for subject_dir, subject, folder, version in RECHECKS:
+    for subject_dir, subject, folder, version, expected in RECHECKS:
         old, new = load(subject_dir, "run1"), load(subject_dir, folder)
         if new is None:
             continue
-        ok = (old is not None and new["tool"]["version"] == version and signature(old) == signature(new)
-              and old["summary"]["oracle_results"] == new["summary"]["oracle_results"])
+        ok = (old is not None and new["tool"]["version"] == version and len(old["steps"]) == len(new["steps"])
+              and status_differences(old, new) == expected)
         bad += 0 if ok else 1
-        print("- %s, run once more with version %s (`%s/`): every check on every step gives the same result "
-              "as in run 1: %s" % (subject, version, folder, "holds" if ok else "DOES NOT HOLD"))
+        if expected:
+            what = ("every check on every step gives the same result as in run 1, except the letterbox check "
+                    "on steps %s: `cannot-judge` (\"almost one flat colour\") in run 1, `pass` now"
+                    % " and ".join(str(e[0]) for e in expected))
+        else:
+            what = "every check on every step gives the same result as in run 1"
+        print("- %s, run once more with version %s (`%s/`): %s: %s"
+              % (subject, version, folder, what, "holds" if ok else "DOES NOT HOLD"))
     for subject_dir, text, fn in CHECKS:
         results = []
         for run in ("run1", "run2"):

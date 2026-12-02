@@ -2,15 +2,15 @@
 
 > **Evidence, not a verdict.** Google has not published how it will judge Tier 3. This report is evidence from running Google's published test steps on an emulator. It is not a verdict and cannot tell you whether Google Play will accept the app.
 
-**Result:** 0 fail, 89 pass, 16 cannot-judge across 22 steps (22 exercised, 0 blocked by the app, 0 not exercised). Exit code 0.
+**Result:** 0 fail, 93 pass, 12 cannot-judge across 22 steps (22 exercised, 0 blocked by the app, 0 not exercised). Exit code 0.
 
 ## Results by Google Tier 3 test ID
 
 | Test ID | Result | Per check (pass / fail / cannot-judge) | Steps not exercised |
 |---|---|---|---|
-| `T-Config_Orientation`<br>Fills the display or window in every orientation and fold state (no letterbox) | pass | letterbox: pass (5 / 0 / 2)<br>orientation lock: pass (7 / 0 / 0) | 0 |
+| `T-Config_Orientation`<br>Fills the display or window in every orientation and fold state (no letterbox) | pass | letterbox: pass (7 / 0 / 0)<br>orientation lock: pass (7 / 0 / 0) | 0 |
 | `T-Config_State`<br>Keeps state (typed text, scroll position) and the process across rotate / fold / unfold | pass | state continuity: pass (8 / 0 / 0)<br>process: pass (8 / 0 / 0) | 0 |
-| `T-Config_Combinations`<br>Same checks across combinations (rotate then fold, resize then rotate) | pass | letterbox: pass (4 / 0 / 2)<br>orientation lock: pass (6 / 0 / 0)<br>state continuity: pass (6 / 0 / 0)<br>process: pass (6 / 0 / 0) | 0 |
+| `T-Config_Combinations`<br>Same checks across combinations (rotate then fold, resize then rotate) | pass | letterbox: pass (6 / 0 / 0)<br>orientation lock: pass (6 / 0 / 0)<br>state continuity: pass (6 / 0 / 0)<br>process: pass (6 / 0 / 0) | 0 |
 | `T-Multi-Window_Functionality`<br>Works in split-screen and freeform windows at several sizes | pass | letterbox: pass (7 / 0 / 0)<br>orientation lock: pass (7 / 0 / 0)<br>state continuity: pass (6 / 0 / 0)<br>process: pass (6 / 0 / 0) | 0 |
 | `X-Density_Change`<br>hingeprobe extra, not a Google test ID: display density change | pass | letterbox: pass (2 / 0 / 0)<br>orientation lock: pass (2 / 0 / 0)<br>state continuity: pass (2 / 0 / 0)<br>process: pass (2 / 0 / 0) | 0 |
 
@@ -50,14 +50,14 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 | 0 | Launch (baseline) | Config_Orientation | verified | OPENED, 2076x2152, rot 0 | 2076x2152 fullscreen | - | - | pass | pass | - |
 | 1 | Rotate to landscape (unfolded) | Config_Orientation, Config_State | verified | OPENED, 2152x2076, rot 1 | 2152x2076 fullscreen | pass | no | pass | pass | pass |
 | 2 | Rotate back to portrait (unfolded) | Config_Orientation, Config_State | verified | OPENED, 2076x2152, rot 0 | 2076x2152 fullscreen | pass | no | pass | pass | pass |
-| 3 | Fold | Config_Orientation, Config_State | verified | CLOSED, 1080x2424, rot 0 | 1080x2424 fullscreen | pass | yes | cannot-judge | pass | pass |
+| 3 | Fold | Config_Orientation, Config_State | verified | CLOSED, 1080x2424, rot 0 | 1080x2424 fullscreen | pass | yes | pass | pass | pass |
 | 4 | Rotate to landscape (folded) | Config_Orientation, Config_State | verified | CLOSED, 2424x1080, rot 1 | 2424x1080 fullscreen | pass | yes | pass | pass | pass |
-| 5 | Rotate back to portrait (folded) | Config_Orientation, Config_State | verified | CLOSED, 1080x2424, rot 0 | 1080x2424 fullscreen | pass | yes | cannot-judge | pass | pass |
+| 5 | Rotate back to portrait (folded) | Config_Orientation, Config_State | verified | CLOSED, 1080x2424, rot 0 | 1080x2424 fullscreen | pass | yes | pass | pass | pass |
 | 6 | Unfold | Config_Orientation, Config_State | verified | OPENED, 2076x2152, rot 0 | 2076x2152 fullscreen | pass | yes | pass | pass | pass |
 | 7 | Half-open (tabletop posture) | Config_State | verified | HALF_OPENED, 2076x2152, rot 0 | 2076x2152 fullscreen | pass | no | pass | pass | pass |
 | 8 | Fully open again | Config_State | verified | OPENED, 2076x2152, rot 0 | 2076x2152 fullscreen | pass | no | pass | pass | pass |
-| 9 | Combination: rotate, then fold | Config_Combinations | verified | OPENED, 2152x2076, rot 3 | 2152x2076 fullscreen | pass | no | cannot-judge | pass | pass |
-| 10 | Combination: fold while rotated | Config_Combinations | verified | CLOSED, 1080x2424, rot 0 | 1080x2424 fullscreen | pass | yes | cannot-judge | pass | pass |
+| 9 | Combination: rotate, then fold | Config_Combinations | verified | OPENED, 2152x2076, rot 3 | 2152x2076 fullscreen | pass | no | pass | pass | pass |
+| 10 | Combination: fold while rotated | Config_Combinations | verified | CLOSED, 1080x2424, rot 0 | 1080x2424 fullscreen | pass | yes | pass | pass | pass |
 | 11 | Combination: unfold while rotated | Config_Combinations | verified | OPENED, 2076x2152, rot 0 | 2076x2152 fullscreen | pass | yes | pass | pass | pass |
 | 12 | Combination: rotate after unfolding | Config_Combinations | verified | OPENED, 2152x2076, rot 1 | 2152x2076 fullscreen | pass | no | pass | pass | pass |
 | 13 | Extra: display density change | X-Density_Change | verified | OPENED, 2076x2152, rot 0 | 2076x2152 fullscreen | pass | yes | pass | pass | pass |
@@ -79,7 +79,7 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 - device states: 0=CLOSED, 1=HALF_OPENED, 2=OPENED, 3=REAR_DISPLAY_MODE
 - APK `notes-13-foss-release.apk`, 9528948 bytes, sha256 `5a56e0e39cc488e1f3b947d3801006d3b7450ec73c67f03195c64c5fd3b6bced`
 - activity `org.fossify.notes/.activities.SplashActivity.Green`, version 1.7.0
-- run started 2026-12-02T11:01:52Z, took 206.4 s
+- run started 2026-12-02T16:02:53Z, took 362.1 s
 
 ## Step details
 
@@ -90,7 +90,7 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 - command: `adb -s emulator-5554 shell am force-stop org.fossify.notes`
 - command: `adb -s emulator-5554 shell am start -W -n org.fossify.notes/.activities.SplashActivity.Green --windowingMode 1`
 - transition: **exercised**
-- device check: activity state is RESUMED, pid 32657
+- device check: activity state is RESUMED, pid 10818
 - seeding: text typed `hp48213` and read it back; scroll not possible (no scrollable container with readable items is exposed through accessibility)
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -103,7 +103,7 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 - command: `adb -s emulator-5554 shell wm user-rotation lock 1`
 - transition: **exercised**
 - device check: display rotation 0 -> 1, wanted 1
-- process: pass, same process (pid 32657), no crash or ANR logged
+- process: pass, same process (pid 10818), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2152x2076 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -118,7 +118,7 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 - command: `adb -s emulator-5554 shell wm user-rotation lock 0`
 - transition: **exercised**
 - device check: display rotation 1 -> 0, wanted 0
-- process: pass, same process (pid 32657), no crash or ANR logged
+- process: pass, same process (pid 10818), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -133,9 +133,9 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 - command: `adb -s emulator-5554 emu fold`
 - transition: **exercised**
 - device check: device state is CLOSED, wanted CLOSED; display natural size (2076, 2152) -> (1080, 2424)
-- process: pass, same process (pid 32657), no crash or ANR logged
+- process: pass, same process (pid 10818), no crash or ANR logged
 - activity recreated: cannot-judge, Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity
-- letterbox: cannot-judge, bounds fill the display but the screenshot is (almost) one flat colour; the app may not be showing anything
+- letterbox: pass, app bounds 1080x2424 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
 - state continuity: pass, kept: typed text
   - typed text: pass (typed text is still in a text field); scroll: cannot-judge (no scrollable container with readable items is exposed through accessibility)
@@ -149,7 +149,7 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 - command: `adb -s emulator-5554 shell wm user-rotation lock 1`
 - transition: **exercised**
 - device check: display rotation 0 -> 1, wanted 1
-- process: pass, same process (pid 32657), no crash or ANR logged
+- process: pass, same process (pid 10818), no crash or ANR logged
 - activity recreated: cannot-judge, Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity
 - letterbox: pass, app bounds 2424x1080 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -164,9 +164,9 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 - command: `adb -s emulator-5554 shell wm user-rotation lock 0`
 - transition: **exercised**
 - device check: display rotation 1 -> 0, wanted 0
-- process: pass, same process (pid 32657), no crash or ANR logged
+- process: pass, same process (pid 10818), no crash or ANR logged
 - activity recreated: cannot-judge, Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity
-- letterbox: cannot-judge, bounds fill the display but the screenshot is (almost) one flat colour; the app may not be showing anything
+- letterbox: pass, app bounds 1080x2424 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
 - state continuity: pass, kept: typed text
   - typed text: pass (typed text is still in a text field); scroll: cannot-judge (no scrollable container with readable items is exposed through accessibility)
@@ -179,7 +179,7 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 - command: `adb -s emulator-5554 emu unfold`
 - transition: **exercised**
 - device check: device state is OPENED, wanted OPENED; display natural size (1080, 2424) -> (2076, 2152)
-- process: pass, same process (pid 32657), no crash or ANR logged
+- process: pass, same process (pid 10818), no crash or ANR logged
 - activity recreated: cannot-judge, Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -194,7 +194,7 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 - command: `adb -s emulator-5554 emu posture 2`
 - transition: **exercised**
 - device check: device state is HALF_OPENED, wanted HALF_OPENED; display natural size (2076, 2152) -> (2076, 2152)
-- process: pass, same process (pid 32657), no crash or ANR logged
+- process: pass, same process (pid 10818), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -209,7 +209,7 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 - command: `adb -s emulator-5554 emu unfold`
 - transition: **exercised**
 - device check: device state is OPENED, wanted OPENED; display natural size (2076, 2152) -> (2076, 2152)
-- process: pass, same process (pid 32657), no crash or ANR logged
+- process: pass, same process (pid 10818), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -224,9 +224,9 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 - command: `adb -s emulator-5554 shell wm user-rotation lock 3`
 - transition: **exercised**
 - device check: display rotation 0 -> 3, wanted 3
-- process: pass, same process (pid 32657), no crash or ANR logged
+- process: pass, same process (pid 10818), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
-- letterbox: cannot-judge, bounds fill the display but the screenshot is (almost) one flat colour; the app may not be showing anything
+- letterbox: pass, app bounds 2152x2076 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
 - state continuity: pass, kept: typed text
   - typed text: pass (typed text is still in a text field); scroll: cannot-judge (no scrollable container with readable items is exposed through accessibility)
@@ -239,9 +239,9 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 - command: `adb -s emulator-5554 emu fold`
 - transition: **exercised**
 - device check: device state is CLOSED, wanted CLOSED; display natural size (2076, 2152) -> (1080, 2424)
-- process: pass, same process (pid 32657), no crash or ANR logged
+- process: pass, same process (pid 10818), no crash or ANR logged
 - activity recreated: cannot-judge, Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity
-- letterbox: cannot-judge, bounds fill the display but the screenshot is (almost) one flat colour; the app may not be showing anything
+- letterbox: pass, app bounds 1080x2424 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
 - state continuity: pass, kept: typed text
   - typed text: pass (typed text is still in a text field); scroll: cannot-judge (no scrollable container with readable items is exposed through accessibility)
@@ -255,7 +255,7 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 - command: `adb -s emulator-5554 emu unfold`
 - transition: **exercised**
 - device check: device state is OPENED, wanted OPENED; display natural size (1080, 2424) -> (2076, 2152)
-- process: pass, same process (pid 32657), no crash or ANR logged
+- process: pass, same process (pid 10818), no crash or ANR logged
 - activity recreated: cannot-judge, Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -270,7 +270,7 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 - command: `adb -s emulator-5554 shell wm user-rotation lock 1`
 - transition: **exercised**
 - device check: display rotation 0 -> 1, wanted 1
-- process: pass, same process (pid 32657), no crash or ANR logged
+- process: pass, same process (pid 10818), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 2152x2076 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -285,7 +285,7 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 - command: `adb -s emulator-5554 shell wm density 448`
 - transition: **exercised**
 - device check: display density 390 -> 448, wanted 448
-- process: pass, same process (pid 32657), no crash or ANR logged
+- process: pass, same process (pid 10818), no crash or ANR logged
 - activity recreated: cannot-judge, Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -300,7 +300,7 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 - command: `adb -s emulator-5554 shell wm density reset`
 - transition: **exercised**
 - device check: display density 448 -> 390, wanted 390
-- process: pass, same process (pid 32657), no crash or ANR logged
+- process: pass, same process (pid 10818), no crash or ANR logged
 - activity recreated: cannot-judge, Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity
 - letterbox: pass, app bounds 2076x2152 fill the display
 - orientation lock: pass, no orientation lock: app follows the display
@@ -312,10 +312,10 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 
 - tests: `T-Multi-Window_Functionality`
 - expected transition: app in a multi-window task smaller than the display
-- command: `adb -s emulator-5554 shell dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage 174 1`
+- command: `adb -s emulator-5554 shell dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage 212 1`
 - transition: **exercised**
 - device check: windowing mode is multi-window, bounds (1048, 0, 2076, 2152)
-- process: pass, same process (pid 32657), no crash or ANR logged
+- process: pass, same process (pid 10818), no crash or ANR logged
 - activity recreated: cannot-judge, Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity
 - letterbox: pass, app bounds 1028x2152 fill the window
 - orientation lock: pass, no orientation lock: app follows the display
@@ -341,10 +341,10 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 
 - tests: `T-Multi-Window_Functionality`
 - expected transition: task bounds 40% x 70% of the display
-- command: `adb -s emulator-5554 shell am task resize 175 103 215 934 1721`
+- command: `adb -s emulator-5554 shell am task resize 213 103 215 934 1721`
 - transition: **exercised**
 - device check: task bounds are (103, 215, 934, 1721), wanted (103, 215, 934, 1721)
-- process: pass, same process (pid 5502), no crash or ANR logged
+- process: pass, same process (pid 14158), no crash or ANR logged
 - activity recreated: cannot-judge, Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity
 - letterbox: pass, app bounds 831x1506 fill the window
 - orientation lock: pass, no orientation lock: app follows the display
@@ -356,10 +356,10 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 
 - tests: `T-Multi-Window_Functionality`
 - expected transition: task bounds 90% x 45% of the display
-- command: `adb -s emulator-5554 shell am task resize 175 103 215 1972 1183`
+- command: `adb -s emulator-5554 shell am task resize 213 103 215 1972 1183`
 - transition: **exercised**
 - device check: task bounds are (103, 215, 1972, 1183), wanted (103, 215, 1972, 1183)
-- process: pass, same process (pid 5502), no crash or ANR logged
+- process: pass, same process (pid 14158), no crash or ANR logged
 - activity recreated: cannot-judge, Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity
 - letterbox: pass, app bounds 1869x968 fill the window
 - orientation lock: pass, no orientation lock: app follows the display
@@ -374,7 +374,7 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 - command: `adb -s emulator-5554 shell wm user-rotation lock 1`
 - transition: **exercised**
 - device check: display rotation 0 -> 1, wanted 1
-- process: pass, same process (pid 5502), no crash or ANR logged
+- process: pass, same process (pid 14158), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 1869x968 fill the window
 - orientation lock: pass, no orientation lock: app follows the display
@@ -389,7 +389,7 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 - command: `adb -s emulator-5554 shell wm user-rotation lock 0`
 - transition: **exercised**
 - device check: display rotation 1 -> 0, wanted 0
-- process: pass, same process (pid 5502), no crash or ANR logged
+- process: pass, same process (pid 14158), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 1869x968 fill the window
 - orientation lock: pass, no orientation lock: app follows the display
@@ -404,7 +404,7 @@ cannot-judge: manifest declares restrictions: WidgetConfigureActivity sets scree
 - command: `adb -s emulator-5554 shell am start -n com.android.settings/.Settings --windowingMode 5`
 - transition: **exercised**
 - device check: focused app is com.android.settings/.Settings; this app is RESUMED, visible=True, mode freeform
-- process: pass, same process (pid 5502), no crash or ANR logged
+- process: pass, same process (pid 14158), no crash or ANR logged
 - activity recreated: pass, Activity was not recreated (same ActivityRecord, no create/relaunch events)
 - letterbox: pass, app bounds 1869x968 fill the window
 - orientation lock: pass, no orientation lock: app follows the display

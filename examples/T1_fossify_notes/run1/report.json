@@ -4,9 +4,9 @@
   "name": "hingeprobe",
   "version": "0.2.0"
  },
- "started_at": "2026-12-02T11:01:52Z",
- "finished_at": "2026-12-02T11:05:18Z",
- "duration_seconds": 206.4,
+ "started_at": "2026-12-02T16:02:53Z",
+ "finished_at": "2026-12-02T16:08:55Z",
+ "duration_seconds": 362.1,
  "options": {
   "settle_seconds": 1.5,
   "strict": false,
@@ -432,9 +432,9 @@
  },
  "summary": {
   "oracle_results": {
-   "pass": 89,
+   "pass": 93,
    "fail": 0,
-   "cannot_judge": 16
+   "cannot_judge": 12
   },
   "steps_total": 22,
   "steps_exercised": 22,
@@ -447,15 +447,15 @@
   "T-Config_Orientation": {
    "title": "Fills the display or window in every orientation and fold state (no letterbox)",
    "status": "pass",
-   "pass": 12,
+   "pass": 14,
    "fail": 0,
-   "cannot_judge": 2,
+   "cannot_judge": 0,
    "by_oracle": {
     "letterbox": {
      "status": "pass",
-     "pass": 5,
+     "pass": 7,
      "fail": 0,
-     "cannot_judge": 2
+     "cannot_judge": 0
     },
     "orientation_lock": {
      "status": "pass",
@@ -512,15 +512,15 @@
   "T-Config_Combinations": {
    "title": "Same checks across combinations (rotate then fold, resize then rotate)",
    "status": "pass",
-   "pass": 22,
+   "pass": 24,
    "fail": 0,
-   "cannot_judge": 2,
+   "cannot_judge": 0,
    "by_oracle": {
     "letterbox": {
      "status": "pass",
-     "pass": 4,
+     "pass": 6,
      "fail": 0,
-     "cannot_judge": 2
+     "cannot_judge": 0
     },
     "orientation_lock": {
      "status": "pass",
@@ -751,7 +751,7 @@
     "adb -s emulator-5554 shell am start -W -n org.fossify.notes/.activities.SplashActivity.Green --windowingMode 1"
    ],
    "verified": true,
-   "verification": "activity state is RESUMED, pid 32657",
+   "verification": "activity state is RESUMED, pid 10818",
    "status": "exercised",
    "reason": null,
    "observed_before": null,
@@ -771,11 +771,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -825,18 +825,30 @@
      "command": "adb exec-out screencap -d 4619827259835644672",
      "bars": {
       "blank": false,
-      "left": 0.0,
-      "right": 0.0,
+      "left": 0.0212,
+      "right": 0.0328,
       "top": 0.0892,
-      "bottom": 0.0,
-      "left_colour": null,
-      "right_colour": null,
+      "bottom": 0.8253,
+      "left_colour": [
+       254,
+       251,
+       255
+      ],
+      "right_colour": [
+       254,
+       251,
+       255
+      ],
       "top_colour": [
        254,
        251,
        255
       ],
-      "bottom_colour": null,
+      "bottom_colour": [
+       254,
+       251,
+       255
+      ],
       "nearly_blank": false,
       "pillarbox_suspected": false,
       "letterbox_suspected": false
@@ -881,25 +893,38 @@
       "size_compat_flag": null,
       "screenshot_bars": {
        "blank": false,
-       "left": 0.0,
-       "right": 0.0,
+       "left": 0.0212,
+       "right": 0.0328,
        "top": 0.0892,
-       "bottom": 0.0,
-       "left_colour": null,
-       "right_colour": null,
+       "bottom": 0.8253,
+       "left_colour": [
+        254,
+        251,
+        255
+       ],
+       "right_colour": [
+        254,
+        251,
+        255
+       ],
        "top_colour": [
         254,
         251,
         255
        ],
-       "bottom_colour": null,
+       "bottom_colour": [
+        254,
+        251,
+        255
+       ],
        "nearly_blank": false,
        "pillarbox_suspected": false,
        "letterbox_suspected": false
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 6
      }
     },
     "orientation_lock": {
@@ -977,11 +1002,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -1036,11 +1061,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -1188,7 +1213,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 6
      }
     },
     "orientation_lock": {
@@ -1220,10 +1246,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 32657), no crash or ANR logged",
+     "summary": "same process (pid 10818), no crash or ANR logged",
      "evidence": {
-      "pid_before": 32657,
-      "pid_after": 32657,
+      "pid_before": 10818,
+      "pid_after": 10818,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -1235,8 +1261,8 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "176615007",
-      "record_after": "176615007",
+      "record_before": "172265353",
+      "record_after": "172265353",
       "events": [],
       "recreated": false
      }
@@ -1301,11 +1327,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -1360,11 +1386,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -1512,7 +1538,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 6
      }
     },
     "orientation_lock": {
@@ -1544,10 +1571,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 32657), no crash or ANR logged",
+     "summary": "same process (pid 10818), no crash or ANR logged",
      "evidence": {
-      "pid_before": 32657,
-      "pid_after": 32657,
+      "pid_before": 10818,
+      "pid_after": 10818,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -1559,8 +1586,8 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "176615007",
-      "record_after": "176615007",
+      "record_before": "172265353",
+      "record_after": "172265353",
       "events": [],
       "recreated": false
      }
@@ -1625,11 +1652,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -1684,11 +1711,11 @@
      "id": 0,
      "name": "CLOSED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -1775,8 +1802,8 @@
    },
    "oracles": {
     "letterbox": {
-     "status": "cannot-judge",
-     "summary": "bounds fill the display but the screenshot is (almost) one flat colour; the app may not be showing anything",
+     "status": "pass",
+     "summary": "app bounds 1080x2424 fill the display",
      "evidence": {
       "activity_bounds": [
        0,
@@ -1836,7 +1863,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 4
      }
     },
     "orientation_lock": {
@@ -1868,10 +1896,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 32657), no crash or ANR logged",
+     "summary": "same process (pid 10818), no crash or ANR logged",
      "evidence": {
-      "pid_before": 32657,
-      "pid_after": 32657,
+      "pid_before": 10818,
+      "pid_after": 10818,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -1883,23 +1911,23 @@
      "status": "cannot-judge",
      "summary": "Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity",
      "evidence": {
-      "record_before": "176615007",
-      "record_after": "176615007",
+      "record_before": "172265353",
+      "record_after": "172265353",
       "events": [
        {
-        "time": "12-02 16:02:21.504",
+        "time": "12-02 21:04:30.084",
         "tag": "wm_relaunch_resume_activity",
-        "message": "[0,176615007,174,org.fossify.notes/.activities.MainActivity,d00]"
+        "message": "[0,172265353,212,org.fossify.notes/.activities.MainActivity,d00]"
        },
        {
-        "time": "12-02 16:02:21.517",
+        "time": "12-02 21:04:30.610",
         "tag": "wm_on_destroy_called",
-        "message": "[176615007,org.fossify.notes.activities.MainActivity,performDestroy,10]"
+        "message": "[172265353,org.fossify.notes.activities.MainActivity,performDestroy,246]"
        },
        {
-        "time": "12-02 16:02:21.657",
+        "time": "12-02 21:04:32.164",
         "tag": "wm_on_create_called",
-        "message": "[176615007,org.fossify.notes.activities.MainActivity,performCreate,76]"
+        "message": "[172265353,org.fossify.notes.activities.MainActivity,performCreate,864]"
        }
       ],
       "recreated": true
@@ -1976,11 +2004,11 @@
      "id": 0,
      "name": "CLOSED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -2035,11 +2063,11 @@
      "id": 0,
      "name": "CLOSED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -2187,7 +2215,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 6
      }
     },
     "orientation_lock": {
@@ -2219,10 +2248,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 32657), no crash or ANR logged",
+     "summary": "same process (pid 10818), no crash or ANR logged",
      "evidence": {
-      "pid_before": 32657,
-      "pid_after": 32657,
+      "pid_before": 10818,
+      "pid_after": 10818,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -2234,23 +2263,23 @@
      "status": "cannot-judge",
      "summary": "Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity",
      "evidence": {
-      "record_before": "176615007",
-      "record_after": "176615007",
+      "record_before": "172265353",
+      "record_after": "172265353",
       "events": [
        {
-        "time": "12-02 16:02:30.333",
+        "time": "12-02 21:04:52.036",
         "tag": "wm_relaunch_resume_activity",
-        "message": "[0,176615007,174,org.fossify.notes/.activities.MainActivity,480]"
+        "message": "[0,172265353,212,org.fossify.notes/.activities.MainActivity,480]"
        },
        {
-        "time": "12-02 16:02:30.370",
+        "time": "12-02 21:04:52.103",
         "tag": "wm_on_destroy_called",
-        "message": "[176615007,org.fossify.notes.activities.MainActivity,performDestroy,0]"
+        "message": "[172265353,org.fossify.notes.activities.MainActivity,performDestroy,8]"
        },
        {
-        "time": "12-02 16:02:30.418",
+        "time": "12-02 21:04:52.397",
         "tag": "wm_on_create_called",
-        "message": "[176615007,org.fossify.notes.activities.MainActivity,performCreate,17]"
+        "message": "[172265353,org.fossify.notes.activities.MainActivity,performCreate,193]"
        }
       ],
       "recreated": true
@@ -2325,11 +2354,11 @@
      "id": 0,
      "name": "CLOSED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -2384,11 +2413,11 @@
      "id": 0,
      "name": "CLOSED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -2475,8 +2504,8 @@
    },
    "oracles": {
     "letterbox": {
-     "status": "cannot-judge",
-     "summary": "bounds fill the display but the screenshot is (almost) one flat colour; the app may not be showing anything",
+     "status": "pass",
+     "summary": "app bounds 1080x2424 fill the display",
      "evidence": {
       "activity_bounds": [
        0,
@@ -2536,7 +2565,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 4
      }
     },
     "orientation_lock": {
@@ -2568,10 +2598,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 32657), no crash or ANR logged",
+     "summary": "same process (pid 10818), no crash or ANR logged",
      "evidence": {
-      "pid_before": 32657,
-      "pid_after": 32657,
+      "pid_before": 10818,
+      "pid_after": 10818,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -2583,23 +2613,23 @@
      "status": "cannot-judge",
      "summary": "Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity",
      "evidence": {
-      "record_before": "176615007",
-      "record_after": "176615007",
+      "record_before": "172265353",
+      "record_after": "172265353",
       "events": [
        {
-        "time": "12-02 16:02:38.022",
+        "time": "12-02 21:05:09.414",
         "tag": "wm_relaunch_resume_activity",
-        "message": "[0,176615007,174,org.fossify.notes/.activities.MainActivity,480]"
+        "message": "[0,172265353,212,org.fossify.notes/.activities.MainActivity,480]"
        },
        {
-        "time": "12-02 16:02:38.029",
+        "time": "12-02 21:05:09.527",
         "tag": "wm_on_destroy_called",
-        "message": "[176615007,org.fossify.notes.activities.MainActivity,performDestroy,0]"
+        "message": "[172265353,org.fossify.notes.activities.MainActivity,performDestroy,4]"
        },
        {
-        "time": "12-02 16:02:38.082",
+        "time": "12-02 21:05:09.875",
         "tag": "wm_on_create_called",
-        "message": "[176615007,org.fossify.notes.activities.MainActivity,performCreate,28]"
+        "message": "[172265353,org.fossify.notes.activities.MainActivity,performCreate,162]"
        }
       ],
       "recreated": true
@@ -2674,11 +2704,11 @@
      "id": 0,
      "name": "CLOSED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -2733,11 +2763,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -2885,7 +2915,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 6
      }
     },
     "orientation_lock": {
@@ -2917,10 +2948,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 32657), no crash or ANR logged",
+     "summary": "same process (pid 10818), no crash or ANR logged",
      "evidence": {
-      "pid_before": 32657,
-      "pid_after": 32657,
+      "pid_before": 10818,
+      "pid_after": 10818,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -2932,23 +2963,23 @@
      "status": "cannot-judge",
      "summary": "Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity",
      "evidence": {
-      "record_before": "176615007",
-      "record_after": "176615007",
+      "record_before": "172265353",
+      "record_after": "172265353",
       "events": [
        {
-        "time": "12-02 16:02:45.649",
+        "time": "12-02 21:05:20.377",
         "tag": "wm_relaunch_resume_activity",
-        "message": "[0,176615007,174,org.fossify.notes/.activities.MainActivity,d00]"
+        "message": "[0,172265353,212,org.fossify.notes/.activities.MainActivity,d00]"
        },
        {
-        "time": "12-02 16:02:45.686",
+        "time": "12-02 21:05:20.409",
         "tag": "wm_on_destroy_called",
-        "message": "[176615007,org.fossify.notes.activities.MainActivity,performDestroy,18]"
+        "message": "[172265353,org.fossify.notes.activities.MainActivity,performDestroy,5]"
        },
        {
-        "time": "12-02 16:02:45.722",
+        "time": "12-02 21:05:20.680",
         "tag": "wm_on_create_called",
-        "message": "[176615007,org.fossify.notes.activities.MainActivity,performCreate,17]"
+        "message": "[172265353,org.fossify.notes.activities.MainActivity,performCreate,203]"
        }
       ],
       "recreated": true
@@ -3022,11 +3053,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -3081,11 +3112,11 @@
      "id": 1,
      "name": "HALF_OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -3233,7 +3264,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 6
      }
     },
     "orientation_lock": {
@@ -3265,10 +3297,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 32657), no crash or ANR logged",
+     "summary": "same process (pid 10818), no crash or ANR logged",
      "evidence": {
-      "pid_before": 32657,
-      "pid_after": 32657,
+      "pid_before": 10818,
+      "pid_after": 10818,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -3280,8 +3312,8 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "176615007",
-      "record_after": "176615007",
+      "record_before": "172265353",
+      "record_after": "172265353",
       "events": [],
       "recreated": false
      }
@@ -3345,11 +3377,11 @@
      "id": 1,
      "name": "HALF_OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -3404,11 +3436,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -3556,7 +3588,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 6
      }
     },
     "orientation_lock": {
@@ -3588,10 +3621,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 32657), no crash or ANR logged",
+     "summary": "same process (pid 10818), no crash or ANR logged",
      "evidence": {
-      "pid_before": 32657,
-      "pid_after": 32657,
+      "pid_before": 10818,
+      "pid_after": 10818,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -3603,8 +3636,8 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "176615007",
-      "record_after": "176615007",
+      "record_before": "172265353",
+      "record_after": "172265353",
       "events": [],
       "recreated": false
      }
@@ -3668,11 +3701,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -3727,11 +3760,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -3814,8 +3847,8 @@
    },
    "oracles": {
     "letterbox": {
-     "status": "cannot-judge",
-     "summary": "bounds fill the display but the screenshot is (almost) one flat colour; the app may not be showing anything",
+     "status": "pass",
+     "summary": "app bounds 2152x2076 fill the display",
      "evidence": {
       "activity_bounds": [
        0,
@@ -3871,7 +3904,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 6
      }
     },
     "orientation_lock": {
@@ -3903,10 +3937,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 32657), no crash or ANR logged",
+     "summary": "same process (pid 10818), no crash or ANR logged",
      "evidence": {
-      "pid_before": 32657,
-      "pid_after": 32657,
+      "pid_before": 10818,
+      "pid_after": 10818,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -3918,8 +3952,8 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "176615007",
-      "record_after": "176615007",
+      "record_before": "172265353",
+      "record_after": "172265353",
       "events": [],
       "recreated": false
      }
@@ -3983,11 +4017,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -4042,11 +4076,11 @@
      "id": 0,
      "name": "CLOSED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -4133,8 +4167,8 @@
    },
    "oracles": {
     "letterbox": {
-     "status": "cannot-judge",
-     "summary": "bounds fill the display but the screenshot is (almost) one flat colour; the app may not be showing anything",
+     "status": "pass",
+     "summary": "app bounds 1080x2424 fill the display",
      "evidence": {
       "activity_bounds": [
        0,
@@ -4194,7 +4228,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 4
      }
     },
     "orientation_lock": {
@@ -4226,10 +4261,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 32657), no crash or ANR logged",
+     "summary": "same process (pid 10818), no crash or ANR logged",
      "evidence": {
-      "pid_before": 32657,
-      "pid_after": 32657,
+      "pid_before": 10818,
+      "pid_after": 10818,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -4241,23 +4276,23 @@
      "status": "cannot-judge",
      "summary": "Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity",
      "evidence": {
-      "record_before": "176615007",
-      "record_after": "176615007",
+      "record_before": "172265353",
+      "record_after": "172265353",
       "events": [
        {
-        "time": "12-02 16:03:19.007",
+        "time": "12-02 21:06:11.310",
         "tag": "wm_relaunch_resume_activity",
-        "message": "[0,176615007,174,org.fossify.notes/.activities.MainActivity,d80]"
+        "message": "[0,172265353,212,org.fossify.notes/.activities.MainActivity,d80]"
        },
        {
-        "time": "12-02 16:03:19.018",
+        "time": "12-02 21:06:11.323",
         "tag": "wm_on_destroy_called",
-        "message": "[176615007,org.fossify.notes.activities.MainActivity,performDestroy,3]"
+        "message": "[172265353,org.fossify.notes.activities.MainActivity,performDestroy,2]"
        },
        {
-        "time": "12-02 16:03:19.096",
+        "time": "12-02 21:06:11.452",
         "tag": "wm_on_create_called",
-        "message": "[176615007,org.fossify.notes.activities.MainActivity,performCreate,38]"
+        "message": "[172265353,org.fossify.notes.activities.MainActivity,performCreate,72]"
        }
       ],
       "recreated": true
@@ -4333,11 +4368,11 @@
      "id": 0,
      "name": "CLOSED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -4392,11 +4427,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -4446,18 +4481,30 @@
      "command": "adb exec-out screencap -d 4619827259835644672",
      "bars": {
       "blank": false,
-      "left": 0.0,
-      "right": 0.0,
+      "left": 0.0212,
+      "right": 0.0328,
       "top": 0.0892,
-      "bottom": 0.0,
-      "left_colour": null,
-      "right_colour": null,
+      "bottom": 0.8253,
+      "left_colour": [
+       254,
+       251,
+       255
+      ],
+      "right_colour": [
+       254,
+       251,
+       255
+      ],
       "top_colour": [
        254,
        251,
        255
       ],
-      "bottom_colour": null,
+      "bottom_colour": [
+       254,
+       251,
+       255
+      ],
       "nearly_blank": false,
       "pillarbox_suspected": false,
       "letterbox_suspected": false
@@ -4502,25 +4549,38 @@
       "size_compat_flag": null,
       "screenshot_bars": {
        "blank": false,
-       "left": 0.0,
-       "right": 0.0,
+       "left": 0.0212,
+       "right": 0.0328,
        "top": 0.0892,
-       "bottom": 0.0,
-       "left_colour": null,
-       "right_colour": null,
+       "bottom": 0.8253,
+       "left_colour": [
+        254,
+        251,
+        255
+       ],
+       "right_colour": [
+        254,
+        251,
+        255
+       ],
        "top_colour": [
         254,
         251,
         255
        ],
-       "bottom_colour": null,
+       "bottom_colour": [
+        254,
+        251,
+        255
+       ],
        "nearly_blank": false,
        "pillarbox_suspected": false,
        "letterbox_suspected": false
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 6
      }
     },
     "orientation_lock": {
@@ -4552,10 +4612,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 32657), no crash or ANR logged",
+     "summary": "same process (pid 10818), no crash or ANR logged",
      "evidence": {
-      "pid_before": 32657,
-      "pid_after": 32657,
+      "pid_before": 10818,
+      "pid_after": 10818,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -4567,23 +4627,23 @@
      "status": "cannot-judge",
      "summary": "Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity",
      "evidence": {
-      "record_before": "176615007",
-      "record_after": "176615007",
+      "record_before": "172265353",
+      "record_after": "172265353",
       "events": [
        {
-        "time": "12-02 16:03:27.876",
+        "time": "12-02 21:06:21.995",
         "tag": "wm_relaunch_resume_activity",
-        "message": "[0,176615007,174,org.fossify.notes/.activities.MainActivity,d00]"
+        "message": "[0,172265353,212,org.fossify.notes/.activities.MainActivity,d00]"
        },
        {
-        "time": "12-02 16:03:27.882",
+        "time": "12-02 21:06:22.011",
         "tag": "wm_on_destroy_called",
-        "message": "[176615007,org.fossify.notes.activities.MainActivity,performDestroy,0]"
+        "message": "[172265353,org.fossify.notes.activities.MainActivity,performDestroy,4]"
        },
        {
-        "time": "12-02 16:03:27.930",
+        "time": "12-02 21:06:22.114",
         "tag": "wm_on_create_called",
-        "message": "[176615007,org.fossify.notes.activities.MainActivity,performCreate,18]"
+        "message": "[172265353,org.fossify.notes.activities.MainActivity,performCreate,47]"
        }
       ],
       "recreated": true
@@ -4657,11 +4717,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -4716,11 +4776,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -4770,18 +4830,30 @@
      "command": "adb exec-out screencap -d 4619827259835644672",
      "bars": {
       "blank": false,
-      "left": 0.0,
-      "right": 0.0,
+      "left": 0.0204,
+      "right": 0.0316,
       "top": 0.0925,
-      "bottom": 0.0,
-      "left_colour": null,
-      "right_colour": null,
+      "bottom": 0.8189,
+      "left_colour": [
+       254,
+       251,
+       255
+      ],
+      "right_colour": [
+       254,
+       251,
+       255
+      ],
       "top_colour": [
        254,
        251,
        255
       ],
-      "bottom_colour": null,
+      "bottom_colour": [
+       254,
+       251,
+       255
+      ],
       "nearly_blank": false,
       "pillarbox_suspected": false,
       "letterbox_suspected": false
@@ -4826,25 +4898,38 @@
       "size_compat_flag": null,
       "screenshot_bars": {
        "blank": false,
-       "left": 0.0,
-       "right": 0.0,
+       "left": 0.0204,
+       "right": 0.0316,
        "top": 0.0925,
-       "bottom": 0.0,
-       "left_colour": null,
-       "right_colour": null,
+       "bottom": 0.8189,
+       "left_colour": [
+        254,
+        251,
+        255
+       ],
+       "right_colour": [
+        254,
+        251,
+        255
+       ],
        "top_colour": [
         254,
         251,
         255
        ],
-       "bottom_colour": null,
+       "bottom_colour": [
+        254,
+        251,
+        255
+       ],
        "nearly_blank": false,
        "pillarbox_suspected": false,
        "letterbox_suspected": false
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 6
      }
     },
     "orientation_lock": {
@@ -4876,10 +4961,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 32657), no crash or ANR logged",
+     "summary": "same process (pid 10818), no crash or ANR logged",
      "evidence": {
-      "pid_before": 32657,
-      "pid_after": 32657,
+      "pid_before": 10818,
+      "pid_after": 10818,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -4891,8 +4976,8 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "176615007",
-      "record_after": "176615007",
+      "record_before": "172265353",
+      "record_after": "172265353",
       "events": [],
       "recreated": false
      }
@@ -4956,11 +5041,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -5015,11 +5100,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -5167,7 +5252,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 6
      }
     },
     "orientation_lock": {
@@ -5199,10 +5285,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 32657), no crash or ANR logged",
+     "summary": "same process (pid 10818), no crash or ANR logged",
      "evidence": {
-      "pid_before": 32657,
-      "pid_after": 32657,
+      "pid_before": 10818,
+      "pid_after": 10818,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -5214,23 +5300,23 @@
      "status": "cannot-judge",
      "summary": "Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity",
      "evidence": {
-      "record_before": "176615007",
-      "record_after": "176615007",
+      "record_before": "172265353",
+      "record_after": "172265353",
       "events": [
        {
-        "time": "12-02 16:03:48.774",
+        "time": "12-02 21:06:46.713",
         "tag": "wm_relaunch_resume_activity",
-        "message": "[0,176615007,174,org.fossify.notes/.activities.MainActivity,1000]"
+        "message": "[0,172265353,212,org.fossify.notes/.activities.MainActivity,1000]"
        },
        {
-        "time": "12-02 16:03:48.781",
+        "time": "12-02 21:06:46.726",
         "tag": "wm_on_destroy_called",
-        "message": "[176615007,org.fossify.notes.activities.MainActivity,performDestroy,3]"
+        "message": "[172265353,org.fossify.notes.activities.MainActivity,performDestroy,3]"
        },
        {
-        "time": "12-02 16:03:48.868",
+        "time": "12-02 21:06:46.853",
         "tag": "wm_on_create_called",
-        "message": "[176615007,org.fossify.notes.activities.MainActivity,performCreate,38]"
+        "message": "[172265353,org.fossify.notes.activities.MainActivity,performCreate,81]"
        }
       ],
       "recreated": true
@@ -5304,11 +5390,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -5363,11 +5449,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -5515,7 +5601,8 @@
       },
       "reported_drawn": true,
       "fill_ratio": 1.0,
-      "cutout_inset_only": false
+      "cutout_inset_only": false,
+      "labelled_ui_nodes": 6
      }
     },
     "orientation_lock": {
@@ -5547,10 +5634,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 32657), no crash or ANR logged",
+     "summary": "same process (pid 10818), no crash or ANR logged",
      "evidence": {
-      "pid_before": 32657,
-      "pid_after": 32657,
+      "pid_before": 10818,
+      "pid_after": 10818,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -5562,23 +5649,23 @@
      "status": "cannot-judge",
      "summary": "Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity",
      "evidence": {
-      "record_before": "176615007",
-      "record_after": "176615007",
+      "record_before": "172265353",
+      "record_after": "172265353",
       "events": [
        {
-        "time": "12-02 16:03:56.342",
+        "time": "12-02 21:06:56.232",
         "tag": "wm_relaunch_resume_activity",
-        "message": "[0,176615007,174,org.fossify.notes/.activities.MainActivity,1000]"
+        "message": "[0,172265353,212,org.fossify.notes/.activities.MainActivity,1000]"
        },
        {
-        "time": "12-02 16:03:56.347",
+        "time": "12-02 21:06:56.294",
         "tag": "wm_on_destroy_called",
-        "message": "[176615007,org.fossify.notes.activities.MainActivity,performDestroy,0]"
+        "message": "[172265353,org.fossify.notes.activities.MainActivity,performDestroy,15]"
        },
        {
-        "time": "12-02 16:03:56.416",
+        "time": "12-02 21:06:56.477",
         "tag": "wm_on_create_called",
-        "message": "[176615007,org.fossify.notes.activities.MainActivity,performCreate,23]"
+        "message": "[172265353,org.fossify.notes.activities.MainActivity,performCreate,88]"
        }
       ],
       "recreated": true
@@ -5631,7 +5718,7 @@
    ],
    "expected_transition": "app in a multi-window task smaller than the display",
    "commands": [
-    "adb -s emulator-5554 shell dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage 174 1"
+    "adb -s emulator-5554 shell dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage 212 1"
    ],
    "verified": true,
    "status": "exercised",
@@ -5652,11 +5739,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       0,
@@ -5711,11 +5798,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       1048,
@@ -5878,10 +5965,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 32657), no crash or ANR logged",
+     "summary": "same process (pid 10818), no crash or ANR logged",
      "evidence": {
-      "pid_before": 32657,
-      "pid_after": 32657,
+      "pid_before": 10818,
+      "pid_after": 10818,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -5893,23 +5980,23 @@
      "status": "cannot-judge",
      "summary": "Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity",
      "evidence": {
-      "record_before": "176615007",
-      "record_after": "176615007",
+      "record_before": "172265353",
+      "record_after": "172265353",
       "events": [
        {
-        "time": "12-02 16:04:04.371",
+        "time": "12-02 21:07:07.729",
         "tag": "wm_relaunch_resume_activity",
-        "message": "[0,176615007,174,org.fossify.notes/.activities.MainActivity,d00]"
+        "message": "[0,172265353,212,org.fossify.notes/.activities.MainActivity,d00]"
        },
        {
-        "time": "12-02 16:04:04.410",
+        "time": "12-02 21:07:07.891",
         "tag": "wm_on_destroy_called",
-        "message": "[176615007,org.fossify.notes.activities.MainActivity,performDestroy,10]"
+        "message": "[172265353,org.fossify.notes.activities.MainActivity,performDestroy,1]"
        },
        {
-        "time": "12-02 16:04:04.529",
+        "time": "12-02 21:07:07.985",
         "tag": "wm_on_create_called",
-        "message": "[176615007,org.fossify.notes.activities.MainActivity,performCreate,60]"
+        "message": "[172265353,org.fossify.notes.activities.MainActivity,performCreate,77]"
        }
       ],
       "recreated": true
@@ -5985,11 +6072,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 32657,
+    "pid": 10818,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "176615007",
-     "task_id": 174,
+     "record_id": "172265353",
+     "task_id": 212,
      "state": "RESUMED",
      "bounds": [
       1048,
@@ -6044,11 +6131,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 5502,
+    "pid": 14158,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "64026199",
-     "task_id": 175,
+     "record_id": "193072407",
+     "task_id": 213,
      "state": "RESUMED",
      "bounds": [
       536,
@@ -6230,7 +6317,7 @@
    ],
    "expected_transition": "task bounds 40% x 70% of the display",
    "commands": [
-    "adb -s emulator-5554 shell am task resize 175 103 215 934 1721"
+    "adb -s emulator-5554 shell am task resize 213 103 215 934 1721"
    ],
    "verified": true,
    "status": "exercised",
@@ -6251,11 +6338,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 5502,
+    "pid": 14158,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "64026199",
-     "task_id": 175,
+     "record_id": "193072407",
+     "task_id": 213,
      "state": "RESUMED",
      "bounds": [
       536,
@@ -6310,11 +6397,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 5502,
+    "pid": 14158,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "64026199",
-     "task_id": 175,
+     "record_id": "193072407",
+     "task_id": 213,
      "state": "RESUMED",
      "bounds": [
       103,
@@ -6461,10 +6548,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 5502), no crash or ANR logged",
+     "summary": "same process (pid 14158), no crash or ANR logged",
      "evidence": {
-      "pid_before": 5502,
-      "pid_after": 5502,
+      "pid_before": 14158,
+      "pid_after": 14158,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -6476,23 +6563,23 @@
      "status": "cannot-judge",
      "summary": "Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity",
      "evidence": {
-      "record_before": "64026199",
-      "record_after": "64026199",
+      "record_before": "193072407",
+      "record_after": "193072407",
       "events": [
        {
-        "time": "12-02 16:04:27.946",
+        "time": "12-02 21:07:39.075",
         "tag": "wm_relaunch_resume_activity",
-        "message": "[0,64026199,175,org.fossify.notes/.activities.MainActivity,400]"
+        "message": "[0,193072407,213,org.fossify.notes/.activities.MainActivity,400]"
        },
        {
-        "time": "12-02 16:04:27.949",
+        "time": "12-02 21:07:39.113",
         "tag": "wm_on_destroy_called",
-        "message": "[64026199,org.fossify.notes.activities.MainActivity,performDestroy,0]"
+        "message": "[193072407,org.fossify.notes.activities.MainActivity,performDestroy,3]"
        },
        {
-        "time": "12-02 16:04:28.095",
+        "time": "12-02 21:07:39.258",
         "tag": "wm_on_create_called",
-        "message": "[64026199,org.fossify.notes.activities.MainActivity,performCreate,122]"
+        "message": "[193072407,org.fossify.notes.activities.MainActivity,performCreate,105]"
        }
       ],
       "recreated": true
@@ -6545,7 +6632,7 @@
    ],
    "expected_transition": "task bounds 90% x 45% of the display",
    "commands": [
-    "adb -s emulator-5554 shell am task resize 175 103 215 1972 1183"
+    "adb -s emulator-5554 shell am task resize 213 103 215 1972 1183"
    ],
    "verified": true,
    "status": "exercised",
@@ -6566,11 +6653,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 5502,
+    "pid": 14158,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "64026199",
-     "task_id": 175,
+     "record_id": "193072407",
+     "task_id": 213,
      "state": "RESUMED",
      "bounds": [
       103,
@@ -6625,11 +6712,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 5502,
+    "pid": 14158,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "64026199",
-     "task_id": 175,
+     "record_id": "193072407",
+     "task_id": 213,
      "state": "RESUMED",
      "bounds": [
       103,
@@ -6776,10 +6863,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 5502), no crash or ANR logged",
+     "summary": "same process (pid 14158), no crash or ANR logged",
      "evidence": {
-      "pid_before": 5502,
-      "pid_after": 5502,
+      "pid_before": 14158,
+      "pid_after": 14158,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -6791,23 +6878,23 @@
      "status": "cannot-judge",
      "summary": "Activity was recreated (wm_on_create_called, wm_on_destroy_called, wm_relaunch_resume_activity); allowed by Android, see state continuity",
      "evidence": {
-      "record_before": "64026199",
-      "record_after": "64026199",
+      "record_before": "193072407",
+      "record_after": "193072407",
       "events": [
        {
-        "time": "12-02 16:04:35.679",
+        "time": "12-02 21:07:49.701",
         "tag": "wm_relaunch_resume_activity",
-        "message": "[0,64026199,175,org.fossify.notes/.activities.MainActivity,480]"
+        "message": "[0,193072407,213,org.fossify.notes/.activities.MainActivity,480]"
        },
        {
-        "time": "12-02 16:04:35.682",
+        "time": "12-02 21:07:49.718",
         "tag": "wm_on_destroy_called",
-        "message": "[64026199,org.fossify.notes.activities.MainActivity,performDestroy,1]"
+        "message": "[193072407,org.fossify.notes.activities.MainActivity,performDestroy,4]"
        },
        {
-        "time": "12-02 16:04:35.721",
+        "time": "12-02 21:07:49.986",
         "tag": "wm_on_create_called",
-        "message": "[64026199,org.fossify.notes.activities.MainActivity,performCreate,37]"
+        "message": "[193072407,org.fossify.notes.activities.MainActivity,performCreate,244]"
        }
       ],
       "recreated": true
@@ -6882,11 +6969,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 5502,
+    "pid": 14158,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "64026199",
-     "task_id": 175,
+     "record_id": "193072407",
+     "task_id": 213,
      "state": "RESUMED",
      "bounds": [
       103,
@@ -6941,11 +7028,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 5502,
+    "pid": 14158,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "64026199",
-     "task_id": 175,
+     "record_id": "193072407",
+     "task_id": 213,
      "state": "RESUMED",
      "bounds": [
       103,
@@ -7092,10 +7179,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 5502), no crash or ANR logged",
+     "summary": "same process (pid 14158), no crash or ANR logged",
      "evidence": {
-      "pid_before": 5502,
-      "pid_after": 5502,
+      "pid_before": 14158,
+      "pid_after": 14158,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -7107,8 +7194,8 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "64026199",
-      "record_after": "64026199",
+      "record_before": "193072407",
+      "record_after": "193072407",
       "events": [],
       "recreated": false
      }
@@ -7173,11 +7260,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 5502,
+    "pid": 14158,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "64026199",
-     "task_id": 175,
+     "record_id": "193072407",
+     "task_id": 213,
      "state": "RESUMED",
      "bounds": [
       103,
@@ -7232,11 +7319,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 5502,
+    "pid": 14158,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "64026199",
-     "task_id": 175,
+     "record_id": "193072407",
+     "task_id": 213,
      "state": "RESUMED",
      "bounds": [
       103,
@@ -7383,10 +7470,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 5502), no crash or ANR logged",
+     "summary": "same process (pid 14158), no crash or ANR logged",
      "evidence": {
-      "pid_before": 5502,
-      "pid_after": 5502,
+      "pid_before": 14158,
+      "pid_after": 14158,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -7398,8 +7485,8 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "64026199",
-      "record_after": "64026199",
+      "record_before": "193072407",
+      "record_after": "193072407",
       "events": [],
       "recreated": false
      }
@@ -7464,11 +7551,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 5502,
+    "pid": 14158,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "64026199",
-     "task_id": 175,
+     "record_id": "193072407",
+     "task_id": 213,
      "state": "RESUMED",
      "bounds": [
       103,
@@ -7523,11 +7610,11 @@
      "id": 2,
      "name": "OPENED"
     },
-    "pid": 5502,
+    "pid": 14158,
     "activity": {
      "component": "org.fossify.notes/.activities.MainActivity",
-     "record_id": "64026199",
-     "task_id": 175,
+     "record_id": "193072407",
+     "task_id": 213,
      "state": "RESUMED",
      "bounds": [
       103,
@@ -7674,10 +7761,10 @@
     },
     "process": {
      "status": "pass",
-     "summary": "same process (pid 5502), no crash or ANR logged",
+     "summary": "same process (pid 14158), no crash or ANR logged",
      "evidence": {
-      "pid_before": 5502,
-      "pid_after": 5502,
+      "pid_before": 14158,
+      "pid_after": 14158,
       "crashes": [],
       "anrs": [],
       "proc_deaths": [],
@@ -7689,8 +7776,8 @@
      "status": "pass",
      "summary": "Activity was not recreated (same ActivityRecord, no create/relaunch events)",
      "evidence": {
-      "record_before": "64026199",
-      "record_after": "64026199",
+      "record_before": "193072407",
+      "record_after": "193072407",
       "events": [],
       "recreated": false
      }
@@ -7730,297 +7817,297 @@
   {
    "command": "adb -s emulator-5554 shell cmd device_state print-states",
    "exit_code": 0,
-   "seconds": 0.025
+   "seconds": 0.124
   },
   {
    "command": "adb -s emulator-5554 install -r -t -g notes-13-foss-release.apk",
    "exit_code": 0,
-   "seconds": 0.297
+   "seconds": 1.686
   },
   {
    "command": "adb -s emulator-5554 shell pm path org.fossify.notes",
    "exit_code": 0,
-   "seconds": 0.038
+   "seconds": 0.246
   },
   {
    "command": "adb -s emulator-5554 shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER org.fossify.notes",
    "exit_code": 0,
-   "seconds": 0.043
+   "seconds": 0.096
   },
   {
    "command": "adb -s emulator-5554 shell dumpsys package org.fossify.notes",
    "exit_code": 0,
-   "seconds": 0.06
+   "seconds": 0.261
   },
   {
    "command": "adb -s emulator-5554 shell input keyevent KEYCODE_WAKEUP",
    "exit_code": 0,
-   "seconds": 0.044
+   "seconds": 0.205
   },
   {
    "command": "adb -s emulator-5554 shell wm dismiss-keyguard",
    "exit_code": 0,
-   "seconds": 0.046
+   "seconds": 0.434
   },
   {
    "command": "adb -s emulator-5554 shell settings get system accelerometer_rotation",
    "exit_code": 0,
-   "seconds": 0.072
+   "seconds": 0.432
   },
   {
    "command": "adb -s emulator-5554 shell settings get system user_rotation",
    "exit_code": 0,
-   "seconds": 0.064
+   "seconds": 0.128
   },
   {
    "command": "adb -s emulator-5554 shell settings get global enable_freeform_support",
    "exit_code": 0,
-   "seconds": 0.052
+   "seconds": 7.648
   },
   {
    "command": "adb -s emulator-5554 shell settings get global stay_on_while_plugged_in",
    "exit_code": 0,
-   "seconds": 0.052
+   "seconds": 1.1
   },
   {
    "command": "adb -s emulator-5554 shell svc power stayon true",
    "exit_code": 0,
-   "seconds": 1.032
+   "seconds": 14.595
   },
   {
    "command": "adb -s emulator-5554 shell logcat -c",
    "exit_code": 0,
-   "seconds": 0.138
+   "seconds": 0.558
   },
   {
    "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
    "exit_code": 0,
-   "seconds": 0.028
+   "seconds": 0.05
   },
   {
    "command": "adb -s emulator-5554 shell am force-stop org.fossify.notes",
    "exit_code": 0,
-   "seconds": 0.063
+   "seconds": 0.32
   },
   {
    "command": "adb -s emulator-5554 shell am start -W -n org.fossify.notes/.activities.SplashActivity.Green --windowingMode 1",
    "exit_code": 0,
-   "seconds": 1.339
+   "seconds": 4.315
   },
   {
-   "command": "adb -s emulator-5554 shell input tap 1038 822",
+   "command": "adb -s emulator-5554 shell input tap 1038 1183",
    "exit_code": 0,
-   "seconds": 0.03
+   "seconds": 0.057
   },
   {
    "command": "adb -s emulator-5554 shell input text hp48213",
    "exit_code": 0,
-   "seconds": 0.166
+   "seconds": 0.885
   },
   {
    "command": "adb -s emulator-5554 shell input keyevent KEYCODE_BACK",
    "exit_code": 0,
-   "seconds": 0.033
+   "seconds": 0.086
   },
   {
    "command": "adb -s emulator-5554 shell wm user-rotation lock 1",
-   "exit_code": 0,
-   "seconds": 0.029
-  },
-  {
-   "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
-   "exit_code": 0,
-   "seconds": 0.028
-  },
-  {
-   "command": "adb -s emulator-5554 emu fold",
-   "exit_code": 0,
-   "seconds": 0.016
-  },
-  {
-   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_WAKEUP",
-   "exit_code": 0,
-   "seconds": 0.029
-  },
-  {
-   "command": "adb -s emulator-5554 shell wm dismiss-keyguard",
-   "exit_code": 0,
-   "seconds": 0.029
-  },
-  {
-   "command": "adb -s emulator-5554 shell wm user-rotation lock 1",
-   "exit_code": 0,
-   "seconds": 0.028
-  },
-  {
-   "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
-   "exit_code": 0,
-   "seconds": 0.027
-  },
-  {
-   "command": "adb -s emulator-5554 emu unfold",
-   "exit_code": 0,
-   "seconds": 0.016
-  },
-  {
-   "command": "adb -s emulator-5554 emu posture 2",
-   "exit_code": 0,
-   "seconds": 0.017
-  },
-  {
-   "command": "adb -s emulator-5554 emu unfold",
-   "exit_code": 0,
-   "seconds": 0.017
-  },
-  {
-   "command": "adb -s emulator-5554 shell wm user-rotation lock 3",
-   "exit_code": 0,
-   "seconds": 0.032
-  },
-  {
-   "command": "adb -s emulator-5554 emu fold",
-   "exit_code": 0,
-   "seconds": 0.018
-  },
-  {
-   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_WAKEUP",
-   "exit_code": 0,
-   "seconds": 0.031
-  },
-  {
-   "command": "adb -s emulator-5554 shell wm dismiss-keyguard",
-   "exit_code": 0,
-   "seconds": 0.029
-  },
-  {
-   "command": "adb -s emulator-5554 emu unfold",
-   "exit_code": 0,
-   "seconds": 0.016
-  },
-  {
-   "command": "adb -s emulator-5554 shell wm user-rotation lock 1",
-   "exit_code": 0,
-   "seconds": 0.066
-  },
-  {
-   "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
-   "exit_code": 0,
-   "seconds": 0.032
-  },
-  {
-   "command": "adb -s emulator-5554 shell wm density 448",
-   "exit_code": 0,
-   "seconds": 0.116
-  },
-  {
-   "command": "adb -s emulator-5554 shell wm density",
-   "exit_code": 0,
-   "seconds": 0.028
-  },
-  {
-   "command": "adb -s emulator-5554 shell wm density reset",
-   "exit_code": 0,
-   "seconds": 0.101
-  },
-  {
-   "command": "adb -s emulator-5554 shell wm density",
-   "exit_code": 0,
-   "seconds": 0.062
-  },
-  {
-   "command": "adb -s emulator-5554 shell dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage 174 1",
-   "exit_code": 0,
-   "seconds": 0.231
-  },
-  {
-   "command": "adb -s emulator-5554 shell settings put global enable_freeform_support 1",
-   "exit_code": 0,
-   "seconds": 0.028
-  },
-  {
-   "command": "adb -s emulator-5554 shell am force-stop org.fossify.notes",
    "exit_code": 0,
    "seconds": 0.044
   },
   {
-   "command": "adb -s emulator-5554 shell am start -W -n org.fossify.notes/.activities.SplashActivity.Green --windowingMode 5",
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
    "exit_code": 0,
-   "seconds": 1.738
+   "seconds": 0.113
   },
   {
-   "command": "adb -s emulator-5554 shell am task resize 175 103 215 934 1721",
+   "command": "adb -s emulator-5554 emu fold",
    "exit_code": 0,
-   "seconds": 0.048
+   "seconds": 0.423
   },
   {
-   "command": "adb -s emulator-5554 shell am task resize 175 103 215 1972 1183",
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_WAKEUP",
    "exit_code": 0,
-   "seconds": 0.038
+   "seconds": 0.062
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm dismiss-keyguard",
+   "exit_code": 0,
+   "seconds": 0.109
   },
   {
    "command": "adb -s emulator-5554 shell wm user-rotation lock 1",
    "exit_code": 0,
-   "seconds": 0.028
+   "seconds": 0.088
   },
   {
    "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
    "exit_code": 0,
-   "seconds": 0.027
+   "seconds": 0.103
   },
   {
-   "command": "adb -s emulator-5554 shell am start -n com.android.settings/.Settings --windowingMode 5",
+   "command": "adb -s emulator-5554 emu unfold",
    "exit_code": 0,
-   "seconds": 0.034
+   "seconds": 0.021
   },
   {
-   "command": "adb -s emulator-5554 shell am force-stop org.fossify.notes",
+   "command": "adb -s emulator-5554 emu posture 2",
    "exit_code": 0,
-   "seconds": 0.067
+   "seconds": 0.024
   },
   {
-   "command": "adb -s emulator-5554 shell am force-stop com.android.settings",
-   "exit_code": 0,
-   "seconds": 0.337
-  },
-  {
-   "command": "adb -s emulator-5554 shell wm density reset",
-   "exit_code": 0,
-   "seconds": 0.23
-  },
-  {
-   "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
-   "exit_code": 0,
-   "seconds": 0.161
-  },
-  {
-   "command": "adb -s emulator-5554 shell settings put global stay_on_while_plugged_in 0",
-   "exit_code": 0,
-   "seconds": 0.056
-  },
-  {
-   "command": "adb -s emulator-5554 shell settings delete global enable_freeform_support",
-   "exit_code": 0,
-   "seconds": 0.055
-  },
-  {
-   "command": "adb -s emulator-5554 shell settings put system user_rotation 0",
+   "command": "adb -s emulator-5554 emu unfold",
    "exit_code": 0,
    "seconds": 0.029
   },
   {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 3",
+   "exit_code": 0,
+   "seconds": 0.041
+  },
+  {
+   "command": "adb -s emulator-5554 emu fold",
+   "exit_code": 0,
+   "seconds": 0.025
+  },
+  {
+   "command": "adb -s emulator-5554 shell input keyevent KEYCODE_WAKEUP",
+   "exit_code": 0,
+   "seconds": 0.04
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm dismiss-keyguard",
+   "exit_code": 0,
+   "seconds": 0.031
+  },
+  {
+   "command": "adb -s emulator-5554 emu unfold",
+   "exit_code": 0,
+   "seconds": 0.021
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 1",
+   "exit_code": 0,
+   "seconds": 0.041
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
+   "exit_code": 0,
+   "seconds": 0.043
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm density 448",
+   "exit_code": 0,
+   "seconds": 0.151
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm density",
+   "exit_code": 0,
+   "seconds": 0.042
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm density reset",
+   "exit_code": 0,
+   "seconds": 0.239
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm density",
+   "exit_code": 0,
+   "seconds": 0.202
+  },
+  {
+   "command": "adb -s emulator-5554 shell dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage 212 1",
+   "exit_code": 0,
+   "seconds": 0.364
+  },
+  {
+   "command": "adb -s emulator-5554 shell settings put global enable_freeform_support 1",
+   "exit_code": 0,
+   "seconds": 0.04
+  },
+  {
+   "command": "adb -s emulator-5554 shell am force-stop org.fossify.notes",
+   "exit_code": 0,
+   "seconds": 0.216
+  },
+  {
+   "command": "adb -s emulator-5554 shell am start -W -n org.fossify.notes/.activities.SplashActivity.Green --windowingMode 5",
+   "exit_code": 0,
+   "seconds": 2.667
+  },
+  {
+   "command": "adb -s emulator-5554 shell am task resize 213 103 215 934 1721",
+   "exit_code": 0,
+   "seconds": 0.238
+  },
+  {
+   "command": "adb -s emulator-5554 shell am task resize 213 103 215 1972 1183",
+   "exit_code": 0,
+   "seconds": 0.09
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 1",
+   "exit_code": 0,
+   "seconds": 0.174
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
+   "exit_code": 0,
+   "seconds": 0.037
+  },
+  {
+   "command": "adb -s emulator-5554 shell am start -n com.android.settings/.Settings --windowingMode 5",
+   "exit_code": 0,
+   "seconds": 0.162
+  },
+  {
+   "command": "adb -s emulator-5554 shell am force-stop org.fossify.notes",
+   "exit_code": 0,
+   "seconds": 0.202
+  },
+  {
+   "command": "adb -s emulator-5554 shell am force-stop com.android.settings",
+   "exit_code": 0,
+   "seconds": 0.589
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm density reset",
+   "exit_code": 0,
+   "seconds": 0.12
+  },
+  {
+   "command": "adb -s emulator-5554 shell wm user-rotation lock 0",
+   "exit_code": 0,
+   "seconds": 0.207
+  },
+  {
+   "command": "adb -s emulator-5554 shell settings put global stay_on_while_plugged_in 0",
+   "exit_code": 0,
+   "seconds": 0.054
+  },
+  {
+   "command": "adb -s emulator-5554 shell settings delete global enable_freeform_support",
+   "exit_code": 0,
+   "seconds": 0.109
+  },
+  {
+   "command": "adb -s emulator-5554 shell settings put system user_rotation 0",
+   "exit_code": 0,
+   "seconds": 0.117
+  },
+  {
    "command": "adb -s emulator-5554 shell settings put system accelerometer_rotation 1",
    "exit_code": 0,
-   "seconds": 0.03
+   "seconds": 0.094
   },
   {
    "command": "adb -s emulator-5554 shell rm -f /sdcard/hingeprobe_ui.xml",
    "exit_code": 0,
-   "seconds": 0.068
+   "seconds": 0.095
   },
   {
    "command": "adb -s emulator-5554 uninstall org.fossify.notes",
    "exit_code": 0,
-   "seconds": 0.067
+   "seconds": 0.109
   }
  ]
 }

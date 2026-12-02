@@ -8,19 +8,22 @@ Two versions of the tool made these runs; each `report.json` says which (`tool.v
 
 - Folders `A_` to `S_`, `run1` and `run2`: version 0.1.0, the first commit. They are kept as they were made.
 - `A_flutter_default/recheck_0.2.0` and `D_flutter_state_lost/recheck_0.2.0`: the same two APKs run once more
-  with version 0.2.0, reports only. Every check on every step gives the same result as in `run1`.
+  with version 0.2.0, reports only. For A every check on every step gives the same result as in `run1`. For D
+  two results differ, both the letterbox check (steps 1 and 12): `cannot-judge` in `run1` because the
+  screenshot counted as nearly blank, `pass` now (see the last rule in the next paragraph).
 - Folders `T1_` to `T5_`: third-party apps, version 0.2.0, see [Third-party apps](#third-party-apps).
 - `P_pixel8_android17`: subjects C and D on a physical phone, version 0.2.0, see
   [Physical phone](#physical-phone-pixel-8-android-17).
 
 Version 0.2.0 differs from 0.1.0 in what it reports for a display-cutout inset, for a window whose task bounds
 are missing, for typed text found outside a text field, for a fold or density step that changed nothing, for
-a window step where the app is not on screen, and for a lock on an Activity other than the launcher (METHOD.md
-has the rules). A scan of the 0.1.0 reports found none of these cases in them except possibly the third (no
+a window step where the app is not on screen, for a lock on an Activity other than the launcher, and for a
+nearly blank screenshot of an app whose UI tree has labelled elements (METHOD.md has the rules). A scan of the 0.1.0 reports found none of these cases in them except possibly the third (no
 `DISPLAY_CUTOUT` reason, task bounds present for every window, no fold or density step with the same state
 before and after, the Activity resumed in every exercised window step, the Activity on top always the
-launcher). The third cannot be read from a report. So the 0.1.0 results were not regenerated; A and D were run
-again, B, C, E, E2, F and S were not.
+launcher). The third cannot be read from a report. The last one applies to D only (steps 1 and 12 in its 0.1.0
+reports), and that is the difference the D re-run shows. So the 0.1.0 results were not regenerated; A and D
+were run again, B, C, E, E2, F and S were not.
 
 Setup for every run: Android Emulator 36.5.10, AVD from the `pixel_9_pro_fold` profile with image
 `android-37.0/google_apis_playstore_ps16k/arm64-v8a` (Android 17, API 37), `-no-window -gpu swiftshader_indirect`,
@@ -58,7 +61,7 @@ tests run it.
 - Pixel 8 (Android 17, version 0.2.0, `--allow-physical --skip density`), subject C: 11 steps exercised and 11 not (6 fold or posture steps: the phone has no fold states; 2 skipped; the narrow freeform resize: the window stayed wider than asked; 2 rotations in freeform: the display did not turn). No check fails, and state continuity passes on all 9 steps where it is judged: holds
 - Pixel 8, subject D: the same 11 steps exercised. State continuity fails on the 8 steps that change the app's size (1, 2, 4, 5, 9, 12, 15, 18) and passes when a second app takes focus (21); nothing else fails. On steps 12 and 15 the fail rests on the scroll position alone: the token typed again after step 9 could not be read back, so the text part is cannot-judge there: holds
 - A, run once more with version 0.2.0 (`recheck_0.2.0/`): every check on every step gives the same result as in run 1: holds
-- D, run once more with version 0.2.0 (`recheck_0.2.0/`): every check on every step gives the same result as in run 1: holds
+- D, run once more with version 0.2.0 (`recheck_0.2.0/`): every check on every step gives the same result as in run 1, except the letterbox check on steps 1 and 12: `cannot-judge` ("almost one flat colour") in run 1, `pass` now: holds
 - A (clean app): no check fails: run 1 holds, run 2 holds
 - A: state continuity is cannot-judge on every step (no text field, no list): run 1 holds, run 2 holds
 - A: every one of the 22 steps was exercised: run 1 holds, run 2 holds
@@ -80,6 +83,7 @@ tests run it.
 - S: on the inner display the restrictions have no effect; on the folded cover display the app is letterboxed (reported, not counted as a fail without --strict): run 1 holds, run 2 holds
 - S with --strict: the same cover-display letterbox is counted as a fail on every folded step, and the blocked rotation as an orientation-lock fail: run 1 holds, run 2 holds
 - T1 (Fossify Notes): all 22 steps were exercised, no check failed, and the same process was alive after every step: run 1 holds, run 2 holds
+- T1: the app's bounds equal the display or its window on every step (letterbox check passes on all 22): run 1 holds, run 2 holds
 - T2 (Unitto): all 22 steps were exercised, no check failed, and the same process was alive after every step: run 1 holds, run 2 holds
 - T2: the app's bounds equal the display or its window on every step (letterbox check passes on all 22): run 1 holds, run 2 holds
 - T3 (Obtainium): all 22 steps were exercised, no check failed, and the same process was alive after every step: run 1 holds, run 2 holds
@@ -88,7 +92,7 @@ tests run it.
 - T4: the app's bounds equal the display or its window on every step (letterbox check passes on all 22): run 1 holds, run 2 holds
 - T5 (Markor): all 22 steps were exercised, no check failed, and the same process was alive after every step: run 1 holds, run 2 holds
 - T5: the app's bounds equal the display or its window on every step (letterbox check passes on all 22): run 1 holds, run 2 holds
-- T1: the letterbox check passes on 18 steps and answers cannot-judge on steps 3, 5, 9 and 10. There the bounds fill the display, but the screenshot of the white note page counts as "(almost) one flat colour". The app is drawn correctly in those pictures; this is a weak spot of the check: run 1 holds, run 2 holds
+- T1: in steps 3, 5, 9 and 10 the screenshot of the white note page counts as "nearly blank" in the bar scan; the letterbox check still passes there because the UI tree has labelled elements of the app: run 1 holds, run 2 holds
 - T1: the typed token was read back from the note field (found by its resource id) after every step where state continuity was judged: run 1 holds, run 2 holds
 - T2: the token could not be read back from the calculator field, so state continuity is cannot-judge on every step (the screenshots show the digits kept; the tool cannot see that): run 1 holds, run 2 holds
 - T3: no text field or list was exposed on the first screen (the app's welcome dialog is open), so state continuity is cannot-judge on every step: run 1 holds, run 2 holds
@@ -124,7 +128,7 @@ What the tool reported and what the screenshots of run 1 show, compared by hand:
 
 | | Tool | Screenshots | Agreement |
 |---|---|---|---|
-| T1 | no check fails; typed text found again on all 20 judged steps; letterbox passes on 18 steps and is `cannot-judge` on 4 (steps 3, 5, 9, 10: "screenshot is (almost) one flat colour") | the note text is on screen after every step; the app fills the display, the split half and each freeform size, also in steps 3, 5, 9 and 10 | agrees on every pass. The four `cannot-judge` are the tool being too careful: a white page with one line of text looks "nearly blank" to the bar scan |
+| T1 | every check passes; typed text found again on all 20 judged steps | the note text is on screen after every step; the app fills the display, the split half and each freeform size | agrees. In a first pair of runs the letterbox check said `cannot-judge` in steps 3, 5, 9 and 10 (white page, "nearly blank"); the rule was changed and the app run twice again, and these are the committed runs |
 | T2 | letterbox, lock and process pass; state `cannot-judge` (token not readable from the field) | the digits `48 213` stay in the calculator field after every step; the app fills every size | agrees where the tool gave a verdict; the tool gave none for state although it is visibly kept |
 | T3 | letterbox, lock and process pass; state `cannot-judge` (no field or list exposed) | the app's own welcome dialog is open over an app list in every step; the app fills every size | agrees; nothing behind the dialog was tested |
 | T4 | letterbox, lock and process pass; state `cannot-judge` (`uiautomator dump` fails: "could not get idle state") | a screen with a navigation rail (or bottom bar when narrow), an animated logo and no input; fills every size | agrees |
@@ -139,14 +143,18 @@ permission dialog over the app in all 22 steps, and five freeform steps were not
 committed; it is why `-g` is now the default. An earlier try of T4 took about 20 minutes because each
 `uiautomator dump` waited for an idle screen that never came; the committed runs still took 10 and 12 minutes.
 
-The ten runs were made while the last changes of 0.2.0 were still being written. The code that differs between
-those runs and the commit they are in does not touch what they report: the "display cutout" line under "Worth
-a look" (added before both T5 runs were made; no other run has a cutout case), and error messages of
-`hingeprobe render` and `hingeprobe manifest`.
+The runs of T2 to T5 were made while the last changes of 0.2.0 were still being written; the two T1 runs and
+the A and D re-runs were made with the final code. What differs between the code that made T2 to T5 and the
+final code does not touch what those eight reports contain: the "display cutout" line under "Worth a look"
+(added before both T5 runs; no other run has a cutout case), the nearly-blank rule (none of the eight has a
+nearly blank screenshot), another try after a retyped token is not read back (in none of the eight was a token
+ever read back), a line for runs entirely below 600dp (none), and error messages of `hingeprobe render` and
+`hingeprobe manifest`.
 
-A change that would turn the four `cannot-judge` of T1 into `pass` (do not call a screen blank when the UI tree
-has labelled elements of the app) was written and unit-tested, but could not be run: the host ran out of disk
-space and the emulator no longer started. It is not in this version.
+One run of T1 was thrown away and is not counted above: it was made right after the emulator booted on a
+heavily loaded host, Android showed "System UI isn't responding" over the app for the whole run, and the tool
+did not notice (it answered `cannot-judge` for state on every step). A system dialog over the app is one of
+the known gaps in METHOD.md.
 
 ## Physical phone (Pixel 8, Android 17)
 
