@@ -49,7 +49,8 @@ class Runner:
                  activity: Optional[str] = None, settle: float = 1.5, keep_raw: bool = False,
                  strict: bool = False, skip: Optional[List[str]] = None, token: str = "hp48213",
                  progress=None, compat_enable: Optional[List[str]] = None,
-                 compat_disable: Optional[List[str]] = None, keep_installed: bool = False):
+                 compat_disable: Optional[List[str]] = None, keep_installed: bool = False,
+                 grant_permissions: bool = True):
         self.adb = adb
         self.out_dir = out_dir
         self.apk = apk
@@ -78,6 +79,7 @@ class Runner:
         self.compat_applied: List[Dict] = []
         self.first_frame_drawn: Optional[bool] = None
         self.keep_installed = keep_installed
+        self.grant_permissions = grant_permissions
         self.installed_by_run = False      # True when the package was not on the device before
         self.uninstalled: Optional[bool] = None
         self.ui_windows_flag: Optional[bool] = None
@@ -164,9 +166,14 @@ class Runner:
                           "bytes": os.path.getsize(self.apk)}
             was_installed = "package:" in self.adb.shell("pm path " + self.package, record=False).out
             self.progress("installing %s" % os.path.basename(self.apk))
-            res = self.adb.run("install", "-r", "-t", self.apk, timeout=300, record=False)
+            # -g grants the runtime permissions the manifest asks for, so the
+            # system's permission dialog does not sit on top of the app
+            # during the steps (seen with a notification prompt at first start)
+            flags = ["-r", "-t"] + (["-g"] if self.grant_permissions else [])
+            res = self.adb.run("install", *(flags + [self.apk]), timeout=300, record=False)
             # log the file name only: the full path is the user's business
-            self.adb.log.append({"command": "adb -s %s install -r -t %s" % (self.adb.serial, os.path.basename(self.apk)),
+            self.adb.log.append({"command": "adb -s %s install %s %s" % (self.adb.serial, " ".join(flags),
+                                                                           os.path.basename(self.apk)),
                                  "exit_code": res.rc, "seconds": round(res.seconds, 3)})
             if "Success" not in res.out:
                 raise RunError("adb install failed: %s %s" % (res.out.strip()[-300:], res.err.strip()[-300:]))
@@ -468,19 +475,18 @@ class Runner:
             self.seed["text_reason"] = ("no editable text field is exposed through accessibility "
                                         "(uiautomator saw %d nodes)" % len(nodes))
             return
-        def remember(nodes) -> bool:
+        def remember(nodes, token) -> bool:
             # The token only counts when it is read from a text field. The
             # same string in a label or list row (a note saved by an earlier
             # run, a search history) says nothing about the field's state.
-            fields = parsers.editable_nodes(nodes)
-            holder = parsers.field_with(nodes, self.token)
+            holder = parsers.field_with(nodes, token)
             if holder is None:
                 return False
-            self.seed.update({"token": self.token, "text_ok": True, "field_rid": holder.get("rid") or "",
-                              "field_count": len(fields)})
+            self.seed.update({"token": token, "text_ok": True, "field_rid": holder.get("rid") or "",
+                              "field_count": len(parsers.editable_nodes(nodes))})
             return True
 
-        if remember(nodes):
+        if remember(nodes, self.token):
             return
         l, t, r, b = fields[0]["bounds"]
         self.sh("input tap %d %d" % ((l + r) // 2, (t + b) // 2))
@@ -489,9 +495,11 @@ class Runner:
         self.sleep(1.0)
         self.hide_ime()
         nodes, _ = self.ui_nodes()
-        if nodes is None or not remember(nodes):
-            self.seed["token"] = self.token
-            self.seed["text_reason"] = "typed a token but could not read it back from a text field"
+        if nodes is not None and remember(nodes, self.token):
+            return
+        self.seed["token"] = self.token
+        self.seed["text_reason"] = ("typed a token but could not read it back from a text field (the field may "
+                                    "filter its input, or not expose its text to accessibility)")
 
     def seed_scroll(self) -> None:
         self.seed.update({"scroll_ok": False, "scroll_reason": None, "anchors": []})
@@ -809,6 +817,13 @@ class Runner:
                 "status": "exercised", "reason": None, "observed_before": None,
                 "observed_after": self.public(state), "oracles": {}, "notes": [],
                 "evidence": state.get("files") or {}}
+        top = (state.get("resumed") or {}).get("top_resumed") or ""
+        if top and not top.startswith(self.package + "/"):
+            # e.g. a permission prompt of the system. Taps and typing go to
+            # that window, and it is in every screenshot until it is closed.
+            step["notes"].append("after launch the focused Activity is %s, not the app: another window is on "
+                                 "top of it. The steps still run, but typing and scrolling may not reach the app"
+                                 % top)
         if self.first_frame_drawn is False:
             step["notes"].append("the app did not report a drawn first frame within 30 s of launch "
                                  "(reportedDrawn=false in dumpsys activity)")

@@ -134,6 +134,70 @@ class Skip(unittest.TestCase):
         self.assertEqual(kinds, set(rn.STEP_KINDS))
 
 
+class Install(unittest.TestCase):
+    """install_and_resolve with the manifest reader stubbed out (the APK is
+    an empty temp file)."""
+
+    def run_install(self, installed_before, **kw):
+        d = tempfile.mkdtemp(prefix="hingeprobe-test-")
+        apk = os.path.join(d, "some dir", "app-release.apk")
+        os.makedirs(os.path.dirname(apk))
+        open(apk, "wb").close()
+        state = {"installed": installed_before}
+
+        class Adb(FakeAdb):
+            def run(self, *args, **k):
+                self.sent.append(" ".join(args))
+                if args[0] == "install":
+                    state["installed"] = True
+                    return Res("Performing Streamed Install\nSuccess\n")
+                if args[0] == "uninstall":
+                    return Res("Success\n")
+                return Res("")
+
+        adb = Adb({"pm path": lambda c: "package:/data/app/base.apk\n" if state["installed"] else "",
+                   "cmd package resolve-activity": "priority=0 preferredOrder=0\n" + PKG + "/.MainActivity\n",
+                   "dumpsys package": "    versionName=1.2.3\n"})
+        r = rn.Runner(adb, d, apk=apk, settle=0, **kw)
+        r.sleep = lambda seconds: None
+        real = rn.manifest_mod.read_manifest
+        rn.manifest_mod.read_manifest = lambda path: {"package": PKG, "activities": []}
+        try:
+            app = r.install_and_resolve()
+        finally:
+            rn.manifest_mod.read_manifest = real
+        return r, app, apk
+
+    def test_command_log_has_the_file_name_only(self):
+        r, app, apk = self.run_install(False)
+        logged = [c["command"] for c in r.adb.log if " install " in c["command"]]
+        self.assertEqual(logged, ["adb -s emulator-5554 install -r -t -g app-release.apk"])
+        self.assertNotIn(os.path.dirname(apk), repr(r.adb.log))
+        self.assertEqual(app["apk"]["file"], "app-release.apk")
+        self.assertEqual(app["activity"], PKG + "/.MainActivity")
+
+    def test_no_grant(self):
+        r, _, _ = self.run_install(False, grant_permissions=False)
+        self.assertTrue(any(c.startswith("install -r -t ") and " -g " not in c for c in r.adb.sent))
+
+    def test_app_put_there_by_the_run_is_removed(self):
+        r, _, _ = self.run_install(False)
+        r.cleanup()
+        self.assertIn("uninstall " + PKG, r.adb.sent)
+        self.assertTrue(r.uninstalled)
+
+    def test_app_that_was_already_installed_is_left(self):
+        r, app, _ = self.run_install(True)
+        r.cleanup()
+        self.assertNotIn("uninstall " + PKG, r.adb.sent)
+        self.assertTrue(app["apk"]["was_installed_before"])
+
+    def test_keep_installed(self):
+        r, _, _ = self.run_install(False, keep_installed=True)
+        r.cleanup()
+        self.assertNotIn("uninstall " + PKG, r.adb.sent)
+
+
 class Cleanup(unittest.TestCase):
     def answers(self, **settings):
         base = {"dumpsys window displays": fx("window_displays_unfolded_rot0.txt"),

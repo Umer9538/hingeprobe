@@ -78,7 +78,7 @@ def cmd_run(args) -> int:
     runner = Runner(adb, out_dir, apk=apk, package=package, activity=args.activity, settle=args.settle,
                     keep_raw=args.keep_raw, strict=args.strict, skip=args.skip, progress=progress,
                     compat_enable=args.compat_enable, compat_disable=args.compat_disable,
-                    keep_installed=args.keep_installed)
+                    keep_installed=args.keep_installed, grant_permissions=not args.no_grant)
     device = runner.device_info()
     if not device["is_emulator"] and not args.allow_physical:
         print("error: %s is a physical device (%s). hingeprobe changes rotation, fold state, density and "
@@ -128,7 +128,7 @@ def cmd_run(args) -> int:
                        adb.log, runner.focus_observation,
                        {"settle_seconds": args.settle, "strict": args.strict, "skip": args.skip or [],
                         "allow_physical": args.allow_physical, "compat_overrides": runner.compat_applied,
-                        "keep_installed": args.keep_installed, "uninstalled_after_run": bool(runner.uninstalled)})
+                        "keep_installed": args.keep_installed, "grant_permissions": not args.no_grant, "uninstalled_after_run": bool(runner.uninstalled)})
     paths = report.write(rep, out_dir)
     s = rep["summary"]
     o = s["oracle_results"]
@@ -195,6 +195,9 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--keep-installed", action="store_true",
                    help="leave the app on the device. By default an APK that was not installed before the "
                         "run is uninstalled at the end; an app that was already there is never removed")
+    r.add_argument("--no-grant", action="store_true",
+                   help="install without -g. By default the APK is installed with `adb install -g`, which grants "
+                        "the runtime permissions it declares so that no permission dialog covers the app")
     r.add_argument("--keep-raw", action="store_true", help="also save full dumpsys and logcat output per step")
     r.add_argument("--adb", help="path to adb (default: from ANDROID_HOME or PATH)")
     r.add_argument("-q", "--quiet", action="store_true", help="no progress lines on stderr")

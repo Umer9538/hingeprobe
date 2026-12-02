@@ -136,6 +136,10 @@ def observations(steps: List[Dict], static: Dict, options: Dict) -> List[str]:
     for c in (options or {}).get("compat_overrides") or []:
         out.append("ran with app-compat change %s %sd for this app; results describe that configuration"
                    % (c["change"], c["action"]))
+    for s in steps[:1]:
+        for n in s.get("notes", []):
+            if "another window is on top" in n:
+                out.append("launch: " + n)
     undrawn = [str(s["index"]) for s in steps
                if ((s.get("observed_after") or {}).get("activity") or {}).get("reported_drawn") is False]
     if undrawn:

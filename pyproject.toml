@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hingeprobe"
-version = "0.1.0"
+version = "0.2.0"
 description = "Black-box adaptive-readiness runner for Android apps: folds, rotates and resizes an emulator with adb and reports what the app did."
 readme = "README.md"
 requires-python = ">=3.9"
