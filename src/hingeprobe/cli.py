@@ -43,6 +43,12 @@ def pick_serial(adb_path: str, wanted):
     return None, "several emulators are running (%s); pass --serial" % ", ".join(emus)
 
 
+def _warn_leftovers(leftovers, serial) -> None:
+    if leftovers:
+        print("warning: after restoring, %s still differs from how it was found: %s"
+              % (serial, "; ".join(leftovers)), file=sys.stderr)
+
+
 def cmd_run(args) -> int:
     def progress(msg):
         if not args.quiet:
@@ -71,7 +77,8 @@ def cmd_run(args) -> int:
     adb = Adb(serial, adb_path)
     runner = Runner(adb, out_dir, apk=apk, package=package, activity=args.activity, settle=args.settle,
                     keep_raw=args.keep_raw, strict=args.strict, skip=args.skip, progress=progress,
-                    compat_enable=args.compat_enable, compat_disable=args.compat_disable)
+                    compat_enable=args.compat_enable, compat_disable=args.compat_disable,
+                    keep_installed=args.keep_installed)
     device = runner.device_info()
     if not device["is_emulator"] and not args.allow_physical:
         print("error: %s is a physical device (%s). hingeprobe changes rotation, fold state, density and "
@@ -81,27 +88,47 @@ def cmd_run(args) -> int:
     def _terminate(signum, frame):
         raise KeyboardInterrupt
 
-    signal.signal(signal.SIGTERM, _terminate)  # so `kill` also restores the device settings
+    # so `kill` and a closed terminal also restore the device settings
+    for name in ("SIGTERM", "SIGHUP"):
+        if hasattr(signal, name):
+            signal.signal(getattr(signal, name), _terminate)
     started, t0 = _now(), time.time()
     host = runner.host_info()
+    leftovers = []
+
+    def _cleanup():
+        # A second Ctrl-C or kill must not cut the restore short. Ignored
+        # signals are also ignored by the adb commands started from here.
+        for name in ("SIGINT", "SIGTERM", "SIGHUP"):
+            if hasattr(signal, name):
+                signal.signal(getattr(signal, name), signal.SIG_IGN)
+        leftovers.extend(runner.cleanup())
+
     try:
         app = runner.install_and_resolve()
-        runner.prepare_device()
         try:
+            # prepare_device already changes settings (compat overrides,
+            # stay-awake), so it is inside the part that is always undone
+            runner.prepare_device()
             runner.run_plan()
         finally:
-            runner.cleanup()
+            _cleanup()
     except (RunError, AdbError) as e:
         print("error: %s" % e, file=sys.stderr)
+        _warn_leftovers(leftovers, serial)
         return EXIT_ERROR
     except KeyboardInterrupt:
-        print("interrupted: device settings were put back, no report written", file=sys.stderr)
+        print("interrupted: %s, no report written" % (
+            "device settings were put back" if not leftovers else "see the warning below"), file=sys.stderr)
+        _warn_leftovers(leftovers, serial)
         return EXIT_ERROR
-    static = oracles.static_oracle(runner.manifest, runner.runtime_orientations)
+    _warn_leftovers(leftovers, serial)
+    static = oracles.static_oracle(runner.manifest, runner.runtime_orientations, runner.runtime_in_code)
     rep = report.build(host, device, app, runner.steps, static, started, _now(), time.time() - t0,
                        adb.log, runner.focus_observation,
                        {"settle_seconds": args.settle, "strict": args.strict, "skip": args.skip or [],
-                        "allow_physical": args.allow_physical, "compat_overrides": runner.compat_applied})
+                        "allow_physical": args.allow_physical, "compat_overrides": runner.compat_applied,
+                        "keep_installed": args.keep_installed, "uninstalled_after_run": bool(runner.uninstalled)})
     paths = report.write(rep, out_dir)
     s = rep["summary"]
     o = s["oracle_results"]
@@ -165,6 +192,9 @@ def build_parser() -> argparse.ArgumentParser:
                         "orientation locks are honoured on large screens (repeatable; reset afterwards)")
     r.add_argument("--compat-enable", action="append", metavar="CHANGE",
                    help="run with an app-compat change enabled for this app (`am compat enable`) (repeatable)")
+    r.add_argument("--keep-installed", action="store_true",
+                   help="leave the app on the device. By default an APK that was not installed before the "
+                        "run is uninstalled at the end; an app that was already there is never removed")
     r.add_argument("--keep-raw", action="store_true", help="also save full dumpsys and logcat output per step")
     r.add_argument("--adb", help="path to adb (default: from ANDROID_HOME or PATH)")
     r.add_argument("-q", "--quiet", action="store_true", help="no progress lines on stderr")

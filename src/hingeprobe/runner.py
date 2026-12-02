@@ -25,6 +25,7 @@ X_DENSITY = "X-Density_Change"
 
 FOLD_STATE_NAMES = {"closed": "CLOSED", "open": "OPENED", "half": "HALF_OPENED"}
 PARTNER_COMPONENT = "com.android.settings/.Settings"
+STEP_KINDS = ("rotate", "fold", "posture", "density", "split", "freeform-launch", "resize", "second-app")
 
 
 class RunError(RuntimeError):
@@ -48,7 +49,7 @@ class Runner:
                  activity: Optional[str] = None, settle: float = 1.5, keep_raw: bool = False,
                  strict: bool = False, skip: Optional[List[str]] = None, token: str = "hp48213",
                  progress=None, compat_enable: Optional[List[str]] = None,
-                 compat_disable: Optional[List[str]] = None):
+                 compat_disable: Optional[List[str]] = None, keep_installed: bool = False):
         self.adb = adb
         self.out_dir = out_dir
         self.apk = apk
@@ -66,7 +67,9 @@ class Runner:
         self.device_states: Dict[int, str] = {}
         self.display_ids: Optional[List[str]] = None
         self.restore: List[str] = []       # shell commands to undo our changes
+        self.initial: Dict = {}            # device state recorded before the first change
         self.runtime_orientations: List[str] = []
+        self.runtime_in_code: List[str] = []   # fixed requests on an Activity whose manifest entry has none
         self.focus_observation: Optional[Dict] = None
         self.device_state_overridden = False
         self.woke: List[str] = []
@@ -74,6 +77,9 @@ class Runner:
                       [("disable", c) for c in (compat_disable or [])]
         self.compat_applied: List[Dict] = []
         self.first_frame_drawn: Optional[bool] = None
+        self.keep_installed = keep_installed
+        self.installed_by_run = False      # True when the package was not on the device before
+        self.uninstalled: Optional[bool] = None
         self.ui_windows_flag: Optional[bool] = None
         os.makedirs(os.path.join(out_dir, "steps"), exist_ok=True)
 
@@ -156,6 +162,7 @@ class Runner:
                 raise RunError("could not read the package name from the APK")
             app["apk"] = {"file": os.path.basename(self.apk), "sha256": sha256_file(self.apk),
                           "bytes": os.path.getsize(self.apk)}
+            was_installed = "package:" in self.adb.shell("pm path " + self.package, record=False).out
             self.progress("installing %s" % os.path.basename(self.apk))
             res = self.adb.run("install", "-r", "-t", self.apk, timeout=300, record=False)
             # log the file name only: the full path is the user's business
@@ -163,6 +170,8 @@ class Runner:
                                  "exit_code": res.rc, "seconds": round(res.seconds, 3)})
             if "Success" not in res.out:
                 raise RunError("adb install failed: %s %s" % (res.out.strip()[-300:], res.err.strip()[-300:]))
+            self.installed_by_run = not was_installed
+            app["apk"]["was_installed_before"] = was_installed
         if not self.package:
             raise RunError("give an APK path or --package")
         if "package:" not in self.sh("pm path " + self.package):
@@ -183,9 +192,20 @@ class Runner:
     def prepare_device(self) -> None:
         self.sh("input keyevent KEYCODE_WAKEUP")
         self.sh("wm dismiss-keyguard")
+        # what the device looks like before anything is changed; cleanup()
+        # goes back to this and verify_restored() compares against it
+        disp = parsers.parse_display(self.adb.shell("dumpsys window displays", record=False).out)
+        self.initial = {
+            "density_override": parsers.parse_wm_density(self.adb.shell("wm density", record=False).out)["override"],
+            "device_state": parsers.parse_device_state(
+                self.adb.shell("cmd device_state print-state", record=False).out),
+            "user_rotation_mode": disp["user_rotation_mode"],
+            "settings": {},
+        }
         for ns, key in (("system", "accelerometer_rotation"), ("system", "user_rotation"),
-                        ("global", "enable_freeform_support")):
+                        ("global", "enable_freeform_support"), ("global", "stay_on_while_plugged_in")):
             old = self.sh("settings get %s %s" % (ns, key)).strip()
+            self.initial["settings"][(ns, key)] = old
             if old in ("", "null"):
                 self.restore.append("settings delete %s %s" % (ns, key))
             else:
@@ -198,8 +218,7 @@ class Runner:
             if not ok:
                 raise RunError("am compat %s %s failed: %s" % (action, change, out[-300:]))
             self.restore.append("am compat reset %s %s" % (change, self.package))
-        self.sh("svc power stayon true")
-        self.restore.append("svc power stayon false")
+        self.sh("svc power stayon true")   # undone by restoring stay_on_while_plugged_in above
         self.sh("logcat -c")
 
     def launch(self, windowing_mode: int = 1) -> None:
@@ -238,7 +257,7 @@ class Runner:
             "display": disp,
             "device_state": {"id": ds, "name": self.device_states.get(ds)},
             "activity": act,
-            "task": task or (tasks[0] if tasks else None),
+            "task": task,   # only the task this ActivityRecord is in; never another task of the package
             "window": win,
             "pid": self.pid(),
             "resumed": parsers.parse_resumed(act_text),
@@ -391,7 +410,15 @@ class Runner:
         state["files"] = files
         if act and act.get("requested_orientation"):
             self.runtime_orientations.append(act["requested_orientation"])
+            if self.manifest_orientation(act) == "unspecified":
+                self.runtime_in_code.append(act["requested_orientation"])
         return state
+
+    def manifest_orientation(self, act: Optional[Dict]) -> Optional[str]:
+        """What the manifest declares for the Activity that is on top now
+        (not for the launcher, which can be a different one). None when no
+        APK was given or the Activity is not in its manifest."""
+        return manifest_mod.activity_orientation(self.manifest, (act or {}).get("component"))
 
     @staticmethod
     def public(state: Dict) -> Dict:
@@ -441,8 +468,19 @@ class Runner:
             self.seed["text_reason"] = ("no editable text field is exposed through accessibility "
                                         "(uiautomator saw %d nodes)" % len(nodes))
             return
-        if self.token in parsers.all_text(nodes):
-            self.seed.update({"token": self.token, "text_ok": True})
+        def remember(nodes) -> bool:
+            # The token only counts when it is read from a text field. The
+            # same string in a label or list row (a note saved by an earlier
+            # run, a search history) says nothing about the field's state.
+            fields = parsers.editable_nodes(nodes)
+            holder = parsers.field_with(nodes, self.token)
+            if holder is None:
+                return False
+            self.seed.update({"token": self.token, "text_ok": True, "field_rid": holder.get("rid") or "",
+                              "field_count": len(fields)})
+            return True
+
+        if remember(nodes):
             return
         l, t, r, b = fields[0]["bounds"]
         self.sh("input tap %d %d" % ((l + r) // 2, (t + b) // 2))
@@ -451,11 +489,9 @@ class Runner:
         self.sleep(1.0)
         self.hide_ime()
         nodes, _ = self.ui_nodes()
-        if nodes is not None and self.token in parsers.all_text(nodes):
-            self.seed.update({"token": self.token, "text_ok": True})
-        else:
+        if nodes is None or not remember(nodes):
             self.seed["token"] = self.token
-            self.seed["text_reason"] = "typed a token but could not read it back from the field"
+            self.seed["text_reason"] = "typed a token but could not read it back from a text field"
 
     def seed_scroll(self) -> None:
         self.seed.update({"scroll_ok": False, "scroll_reason": None, "anchors": []})
@@ -553,6 +589,10 @@ class Runner:
         verify = "device state is %s, wanted %s" % (state["device_state"]["name"], want)
         b_init, a_init = before["display"]["init"], state["display"]["init"]
         was = before["device_state"]["name"]
+        if ok and before["device_state"]["id"] == want_id:
+            # nothing folded or unfolded, so nothing was tested
+            return {"commands": cmds, "verified": False, "noop": True,
+                    "verify": "device state was already %s before the command, so no transition happened" % want}
         if ok and {was, want} == {"CLOSED", "OPENED"} and b_init == a_init:
             ok = False
             verify += "; but the display size did not change (%s)" % (a_init,)
@@ -560,15 +600,23 @@ class Runner:
             verify += "; display natural size %s -> %s" % (b_init, a_init)
         return {"commands": cmds, "verified": ok, "verify": verify}
 
-    def t_density(self, density: Optional[int]) -> Dict:
+    def t_density(self, density: Optional[int], before: Optional[Dict] = None) -> Dict:
         cmd = "wm density %s" % (density if density else "reset")
+        was = ((before or {}).get("display") or {}).get("density")
         self.sh(cmd)
         state = self.wait_stable()
         phys = parsers.parse_wm_density(self.sh("wm density"))
         want = density or phys["physical"]
-        ok = state["display"]["density"] == want
-        return {"commands": ["shell " + cmd], "verified": ok,
-                "verify": "display density is %s, wanted %s" % (state["display"]["density"], want)}
+        now = state["display"]["density"]
+        if want is None or now is None:
+            return {"commands": ["shell " + cmd], "verified": False,
+                    "verify": "could not read the display density (is %s, wanted %s)" % (now, want)}
+        if now == want and was == want:
+            # the density did not change, so nothing was tested
+            return {"commands": ["shell " + cmd], "verified": False, "noop": True,
+                    "verify": "display density was already %s before the command, so nothing changed" % want}
+        return {"commands": ["shell " + cmd], "verified": now == want,
+                "verify": "display density %s -> %s, wanted %s" % (was, now, want)}
 
     def wmshell(self, args: str) -> str:
         return self.sh("dumpsys activity service SystemUIService WMShell " + args, timeout=30)
@@ -581,7 +629,7 @@ class Runner:
         a = state["activity"] or {}
         d = state["display"]["cur"]
         ok = bool(a.get("windowing_mode") == "multi-window" and a.get("bounds") and d
-                  and oracles._area(a["bounds"]) < 0.9 * d[0] * d[1])
+                  and oracles._area(a["bounds"]) < 0.9 * d[0] * d[1] and self.on_screen(a))
         return {"commands": ["shell dumpsys activity service SystemUIService WMShell " + cmd], "verified": ok,
                 "verify": "windowing mode is %s, bounds %s" % (a.get("windowing_mode"), a.get("bounds"))}
 
@@ -605,11 +653,28 @@ class Runner:
         self.launch(windowing_mode=5)
         state = self.wait_stable()
         a = state["activity"] or {}
-        ok = a.get("windowing_mode") == "freeform"
+        # The windowing mode alone is not enough: on a phone without freeform
+        # support (seen on a Pixel 4a, Android 13) the record says "freeform"
+        # while the Activity sits stopped and invisible.
+        shown = self.on_screen(a)
+        ok = a.get("windowing_mode") == "freeform" and shown
+        verify = "windowing mode is %s, bounds %s, Activity state %s, visible=%s" % (
+            a.get("windowing_mode"), a.get("bounds"), a.get("state"), a.get("visible"))
+        if not ok:
+            # do not leave the app in a window that is not shown
+            self.launch()
+            self.seed_all()
+            verify += "; the app was started again in fullscreen"
         return {"commands": ["shell settings put global enable_freeform_support 1",
                              "shell am force-stop " + self.package,
                              "shell am start -W -n %s --windowingMode 5" % self.activity],
-                "verified": ok, "verify": "windowing mode is %s, bounds %s" % (a.get("windowing_mode"), a.get("bounds"))}
+                "verified": ok, "verify": verify}
+
+    @staticmethod
+    def on_screen(act: Optional[Dict]) -> bool:
+        """The Activity is really shown: resumed or paused-but-visible."""
+        act = act or {}
+        return act.get("state") == "RESUMED" or (act.get("visible") is True and act.get("state") == "PAUSED")
 
     def t_resize(self, before: Dict, fx0: float, fy0: float, fx1: float, fy1: float) -> Dict:
         w, h = before["display"]["cur"]
@@ -619,11 +684,26 @@ class Runner:
         self.sh(cmd)
         state = self.wait_stable()
         tb = (state.get("task") or {}).get("bounds")
-        ok = bool(tb and oracles._same(tb, rect, 4))
+        shown = self.on_screen(state["activity"])
+        ok = bool(tb and oracles._same(tb, rect, 4) and shown)
         return {"commands": ["shell " + cmd], "verified": ok,
-                "verify": "task bounds are %s, wanted %s" % (tb, rect)}
+                "verify": "task bounds are %s, wanted %s%s" % (
+                    tb, rect, "" if shown else "; the app is not on screen (state %s)"
+                    % (state["activity"] or {}).get("state"))}
 
     # --------------------------------------------------------------- steps ----
+
+    def skipped(self, kind: str, step_id: str) -> bool:
+        """--skip takes a step kind (all steps of that kind) or a piece of a
+        step id. A kind name is never used as an id fragment: `--skip rotate`
+        must not also drop the fold steps whose id says "while-rotated"."""
+        for s in self.skip:
+            if s in STEP_KINDS:
+                if s == kind:
+                    return True
+            elif s and s in step_id:
+                return True
+        return False
 
     def run_step(self, title: str, kind: str, test_ids: List[str], action, expect: str,
                  relaunch: bool = False) -> Dict:
@@ -636,7 +716,7 @@ class Runner:
                 "reason": None, "observed_before": None, "observed_after": None, "oracles": {},
                 "notes": [], "evidence": {}}
         self.steps.append(step)
-        if kind in self.skip or any(s in step_id for s in self.skip):
+        if self.skipped(kind, step_id):
             step["reason"] = "skipped by --skip"
             return step
         before = self.read_state()
@@ -680,12 +760,9 @@ class Runner:
                 f.write(log_text)
         step["log_summary"] = {"config_changes": log["config_changes"],
                                "lifecycle_events": [e["tag"] for e in log["lifecycle"]]}
-        man_orient = None
-        if self.manifest:
-            la = [a for a in self.manifest["activities"] if a.get("launcher")]
-            man_orient = (la[0].get("screenOrientation") or "unspecified") if la else None
         info = {"kind": kind, "verified": step["verified"]}
         act = after.get("activity") or {}
+        man_orient = self.manifest_orientation(act)
         if not step["verified"]:
             blocked = (kind == "rotate" and not outcome.get("noop")
                        and parsers.is_fixed_orientation(act.get("requested_orientation")))
@@ -739,10 +816,7 @@ class Runner:
             step["status"] = "not-exercised"
             step["reason"] = "the app did not reach the foreground"
         else:
-            man_orient = None
-            if self.manifest:
-                la = [a for a in self.manifest["activities"] if a.get("launcher")]
-                man_orient = (la[0].get("screenOrientation") or "unspecified") if la else None
+            man_orient = self.manifest_orientation(state["activity"])
             step["oracles"]["letterbox"] = oracles.letterbox_oracle(state, self.strict)
             step["oracles"]["orientation_lock"] = oracles.orientation_oracle(
                 state, state, {"kind": "launch", "verified": True}, man_orient, self.strict)
@@ -805,9 +879,9 @@ class Runner:
         st = self.read_state()
         dens = st["display"]["density"] or 0
         R("Extra: display density change", "density", [X_DENSITY],
-          lambda before: self.t_density(int(dens * 1.15) if dens else None), "display density +15%")
+          lambda before: self.t_density(int(dens * 1.15) if dens else None, before), "display density +15%")
         R("Extra: display density reset", "density", [X_DENSITY],
-          lambda before: self.t_density(None), "display density back to default")
+          lambda before: self.t_density(None, before), "display density back to default")
         # --- split-screen: the app is moved to one half; the other half stays empty
         R("Enter split-screen (app gets one half)", "split", [T_MW], lambda before: self.t_split_enter(before),
           "app in a multi-window task smaller than the display")
@@ -827,20 +901,74 @@ class Runner:
                 if s["kind"] in ("fold", "posture") and s["status"] == "not-exercised" and not s["reason"]:
                     s["reason"] = nofold
 
-    def cleanup(self) -> None:
+    def cleanup(self) -> List[str]:
+        """Put the device back. Every command is tried even when an earlier
+        one fails. Returns what still differs from the state recorded in
+        prepare_device (empty when all of it is back)."""
         self.progress("restoring device settings")
+        cmds = []
+        if self.package:
+            cmds.append("am force-stop " + self.package)
+        cmds += ["am force-stop com.android.settings", "wm density reset", "wm user-rotation lock 0"]
+        if self.device_state_overridden:
+            cmds.append("cmd device_state state reset")
+        for cmd in cmds:
+            try:
+                self.sh(cmd, timeout=20)
+            except Exception:
+                pass
         try:
-            if self.package:
-                self.sh("am force-stop " + self.package)
-            self.sh("am force-stop com.android.settings")
-            self.sh("wm density reset")
-            self.sh("wm user-rotation lock 0")
-            if self.device_state_overridden:
-                self.sh("cmd device_state state reset", timeout=15)
-            if self.adb.serial.startswith("emulator-") and "OPENED" in self.device_states.values():
-                self.adb.emu("unfold")
-            for cmd in reversed(self.restore):
-                self.sh(cmd)
-            self.sh("rm -f /sdcard/hingeprobe_ui.xml")
+            if self.adb.serial.startswith("emulator-") and self.initial.get("device_state") is not None:
+                want = self.device_states.get(self.initial["device_state"])
+                emu = {"OPENED": ["unfold"], "CLOSED": ["fold"], "HALF_OPENED": ["posture", "2"]}.get(want)
+                now = parsers.parse_device_state(self.adb.shell("cmd device_state print-state", record=False).out)
+                if emu and now != self.initial["device_state"]:
+                    self.adb.emu(*emu)
+                    self.sleep(1.5)
+                    self.sh("input keyevent KEYCODE_WAKEUP")
+                    self.sh("wm dismiss-keyguard")
         except Exception:
             pass
+        for cmd in list(reversed(self.restore)) + ["rm -f /sdcard/hingeprobe_ui.xml"]:
+            try:
+                self.sh(cmd, timeout=20)
+            except Exception:
+                pass
+        # Remove the app only when this run put it there. An app that was
+        # already installed (and has now been replaced by `install -r`) is
+        # left alone: its data is the user's.
+        if self.installed_by_run and not self.keep_installed:
+            try:
+                self.progress("uninstalling %s (it was not installed before this run; "
+                              "--keep-installed leaves it)" % self.package)
+                self.uninstalled = "Success" in self.adb.run("uninstall", self.package, timeout=60).out
+            except Exception:
+                self.uninstalled = False
+        try:
+            return self.verify_restored()
+        except Exception as e:
+            return ["could not check the device after restoring (%s)" % e]
+
+    def verify_restored(self) -> List[str]:
+        """Compare the device with what prepare_device recorded."""
+        if not self.initial:
+            return []
+        left = []
+        self.sleep(1.0)
+        disp = parsers.parse_display(self.adb.shell("dumpsys window displays", record=False).out)
+        dens = parsers.parse_wm_density(self.adb.shell("wm density", record=False).out)
+        ds = parsers.parse_device_state(self.adb.shell("cmd device_state print-state", record=False).out)
+        if dens["override"] != self.initial["density_override"]:
+            left.append("density override is %s, was %s (`adb shell wm density reset`)"
+                        % (dens["override"], self.initial["density_override"]))
+        if self.initial["device_state"] is not None and ds != self.initial["device_state"]:
+            left.append("device state is %s, was %s (`adb emu unfold` or `adb emu fold`)" % (
+                self.device_states.get(ds, ds), self.device_states.get(self.initial["device_state"])))
+        if disp["user_rotation_mode"] != self.initial["user_rotation_mode"]:
+            left.append("rotation mode is %s, was %s (`adb shell wm user-rotation free`)"
+                        % (disp["user_rotation_mode"], self.initial["user_rotation_mode"]))
+        for (ns, key), old in self.initial["settings"].items():
+            now = self.adb.shell("settings get %s %s" % (ns, key), record=False).out.strip()
+            if now != old:
+                left.append("setting %s/%s is %s, was %s" % (ns, key, now, old))
+        return left
