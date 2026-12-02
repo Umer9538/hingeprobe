@@ -29,6 +29,21 @@ Which app each file shows:
   after `wm density 448` (used for the Activity-recreation parser).
 - `windows_dump_two_apps.xml`: subject C and Settings both on screen in freeform.
 
+Added on 2 December 2026 with version 0.2.0, all `ActivityRecord` extracts as
+the tool writes them into `after_state.txt`:
+
+- `activity_api33_landscape_cutout.txt`, `activity_api33_split_c.txt`,
+  `activity_api33_freeform_not_shown.txt`: subject C on a Pixel 4a with
+  Android 13 (landscape with a cutout inset; split-screen; a freeform task
+  that was never shown).
+- `activity_clock_folded_landscape_cutout.txt`: the preinstalled Clock app on
+  the emulator, folded, landscape.
+- `activity_markor_unfolded_cutout.txt`: the third-party app Markor
+  2026.10.0 on the emulator, unfolded.
+- `activity_fossify_notes_folded.txt` and
+  `screens/fossify_notes_folded_mostly_white.png`: the third-party app
+  Fossify Notes 1.7.0 on the emulator after the fold step.
+
 Three files are cut-outs of longer output, as the names say:
 `input_method_hidden_lines600-660.txt` (lines 600-660 of a 950 kB
 `dumpsys input_method`), `power_awake_first30.txt` (first 30 lines of
@@ -37,4 +52,5 @@ Three files are cut-outs of longer output, as the names say:
 
 Not covered by a recorded fixture, and therefore untested against real
 output: an ANR in logcat, `mInSizeCompatModeForBounds=true`, a device without
-fold states, and any Android version other than 17.
+fold states, and any Android version other than 17 and (for ActivityRecord
+text only) 13.

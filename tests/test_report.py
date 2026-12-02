@@ -10,7 +10,8 @@ from hingeprobe import report
 from tests import minischema
 
 ROOT = os.path.dirname(os.path.dirname(__file__))
-REPORTS = sorted(glob.glob(os.path.join(ROOT, "examples", "*", "run*", "report.json")))
+REPORTS = sorted(glob.glob(os.path.join(ROOT, "examples", "*", "run*", "report.json"))
+                 + glob.glob(os.path.join(ROOT, "examples", "*", "recheck*", "report.json")))
 
 
 def load(path):
@@ -79,6 +80,13 @@ class Aggregate(unittest.TestCase):
                        "reach the app"]
         obs = report.observations([s0], {"evidence": {}}, {})
         self.assertTrue(any(o.startswith("launch: ") and "GrantPermissionsActivity" in o for o in obs))
+
+    def test_cutout_inset_is_listed_as_worth_a_look(self):
+        s1 = step("01", ["T-Config_Orientation"], letterbox="pass")
+        s1["index"] = 1
+        s1["oracles"]["letterbox"]["evidence"] = {"cutout_inset_only": True}
+        obs = report.observations([s1], {"evidence": {}}, {})
+        self.assertTrue(any(o.startswith("display cutout: in steps 1 ") for o in obs), obs)
 
     def test_recreation_never_fails_a_test(self):
         for oracles in report.TEST_ORACLES.values():

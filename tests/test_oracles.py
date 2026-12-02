@@ -83,6 +83,22 @@ class Letterbox(unittest.TestCase):
         self.assertIn("below the 600dp", r["summary"])
         self.assertEqual(o.letterbox_oracle(s, strict=True)["status"], "fail")
 
+    def test_plain_white_screen_is_called_nearly_blank(self):
+        # Known weak spot, recorded from Fossify Notes 1.7.0 after the fold
+        # step: a white page with one line of text and a small toolbar. The
+        # app is drawn correctly, the bar scan calls the picture "nearly
+        # blank", and the check answers cannot-judge instead of pass.
+        pkg = "org.fossify.notes"
+        act = p.parse_activity(fx("device", "activity_fossify_notes_folded.txt"), pkg)
+        self.assertEqual(act["bounds"], (0, 0, 1080, 2424))
+        bars = image.detect_bars(image.read_png(os.path.join(FIX, "screens", "fossify_notes_folded_mostly_white.png")))
+        self.assertTrue(bars["nearly_blank"])
+        s = {"display": {"cur": (1080, 2424), "density": 390}, "activity": act,
+             "task": {"bounds": (0, 0, 1080, 2424)}, "window": None, "pid": 1, "screenshot": {"bars": bars}}
+        r = o.letterbox_oracle(s)
+        self.assertEqual(r["status"], "cannot-judge", r["summary"])
+        self.assertIn("one flat colour", r["summary"])
+
     def test_display_cutout_inset_is_not_a_letterbox(self):
         # Preinstalled Clock on the Android 17 emulator, folded and rotated
         # to landscape: mBounds is the whole 2424x1080 display, the window
@@ -106,6 +122,19 @@ class Letterbox(unittest.TestCase):
         s = {"display": {"cur": (2340, 1080), "density": 440}, "activity": act,
              "task": {"bounds": (0, 0, 2340, 1080)}, "window": {"frame": (136, 0, 2340, 1080)}, "pid": 1}
         self.assertEqual(o.letterbox_oracle(s, strict=True)["status"], "pass")
+
+    def test_display_cutout_on_the_large_inner_display(self):
+        # Markor 2026.10.0 (targetSdk 35, immersive) unfolded on the Android 17
+        # emulator: bounds are the whole 2076x2152 display, the window starts
+        # 136 px down. sw852dp, so the old rule made this a letterbox fail.
+        act = p.parse_activity(fx("device", "activity_markor_unfolded_cutout.txt"), "net.gsantner.markor")
+        self.assertEqual((act["bounds"], act["bounds_letterboxed"], act["letterbox_reason"]),
+                         ((0, 0, 2076, 2152), True, "DISPLAY_CUTOUT"))
+        s = {"display": {"cur": (2076, 2152), "density": 390}, "activity": act,
+             "task": {"bounds": (0, 0, 2076, 2152)}, "window": {"frame": (0, 136, 2076, 2152)}, "pid": 1}
+        r = o.letterbox_oracle(s)
+        self.assertEqual(r["status"], "pass", r["summary"])
+        self.assertTrue(r["evidence"]["cutout_inset_only"])
 
     def test_android_13_split_without_task_bounds_is_not_a_fail(self):
         # Pixel 4a run of subject C: in split-screen the task was not found

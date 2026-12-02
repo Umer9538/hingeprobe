@@ -164,6 +164,12 @@ def observations(steps: List[Dict], static: Dict, options: Dict) -> List[str]:
     for summary, idx in small.items():
         out.append("letterbox on a display under 600dp, not counted as a fail: %s (steps %s)"
                    % (summary, ", ".join(str(i) for i in idx)))
+    cutout = [str(s["index"]) for s in steps
+              if ((s["oracles"].get("letterbox") or {}).get("evidence") or {}).get("cutout_inset_only")]
+    if cutout:
+        out.append("display cutout: in steps %s the app's bounds are the whole display but the system keeps its "
+                   "window out of the cutout area (letterboxReason=DISPLAY_CUTOUT), so a bar is left beside the "
+                   "cutout; this is not counted as a letterbox" % ", ".join(cutout))
     recreated = [str(s["index"]) for s in steps
                  if (s["oracles"].get("recreation") or {}).get("evidence", {}).get("recreated")]
     if recreated:
