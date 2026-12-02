@@ -46,7 +46,7 @@ You need a running foldable emulator (any AVD made from a foldable device profil
 Fold) and an APK.
 
 ```bash
-git clone <this repository> && cd hingeprobe
+git clone https://github.com/Umer9538/hingeprobe && cd hingeprobe
 python3 -m pip install .             # no dependencies; checked with Python 3.9.6 in a venv
 adb devices                          # note the emulator serial
 hingeprobe run path/to/app-release.apk --serial emulator-5554 --out hingeprobe-out

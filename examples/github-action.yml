@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install hingeprobe
-        run: pip install "git+https://github.com/OWNER/hingeprobe"   # replace OWNER; not on PyPI at the time of writing
+        run: pip install "git+https://github.com/Umer9538/hingeprobe"   # not on PyPI at the time of writing
 
       # KVM is needed for a usable emulator on Linux runners.
       - name: Enable KVM

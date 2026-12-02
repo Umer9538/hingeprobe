@@ -19,6 +19,10 @@ classifiers = [
 ]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/Umer9538/hingeprobe"
+Issues = "https://github.com/Umer9538/hingeprobe/issues"
+
 [project.scripts]
 hingeprobe = "hingeprobe.cli:main"
 
