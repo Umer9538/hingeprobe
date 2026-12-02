@@ -175,9 +175,16 @@ def letterbox_oracle(after: Dict, strict: bool = False) -> Dict:
         return result(FAIL, "main window %dx%d is smaller than the Activity bounds %dx%d"
                       % (fw, fh, aw, ah), **ev)
     if bars and act.get("windowing_mode") == "fullscreen":
-        if bars.get("blank") or bars.get("nearly_blank"):
-            return result(CANNOT, "bounds fill the display but the screenshot is (almost) one flat colour; "
-                          "the app may not be showing anything", **ev)
+        # A picture that is almost one colour can be an app that shows
+        # nothing, or a plain screen with little on it (a notes app with one
+        # line of text). When the UI tree has labelled nodes of the app, it
+        # is showing something, and the flat picture is not held against it.
+        labelled = sum(1 for n in (after.get("ui_nodes") or []) if n.get("text") or n.get("desc"))
+        ev["labelled_ui_nodes"] = labelled if after.get("ui_nodes") is not None else None
+        if (bars.get("blank") or bars.get("nearly_blank")) and not labelled:
+            return result(CANNOT, "bounds fill the display but the screenshot is (almost) one flat colour "
+                          "and the UI tree shows no labelled element of the app; the app may not be "
+                          "showing anything", **ev)
         if bars.get("pillarbox_suspected") or bars.get("letterbox_suspected"):
             return result(CANNOT, "bounds fill the display, but the screenshot shows matching uniform "
                           "bars on opposite edges; this can be an in-app letterbox or simply a plain "

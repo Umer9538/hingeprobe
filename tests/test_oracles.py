@@ -83,19 +83,26 @@ class Letterbox(unittest.TestCase):
         self.assertIn("below the 600dp", r["summary"])
         self.assertEqual(o.letterbox_oracle(s, strict=True)["status"], "fail")
 
-    def test_plain_white_screen_is_called_nearly_blank(self):
-        # Known weak spot, recorded from Fossify Notes 1.7.0 after the fold
-        # step: a white page with one line of text and a small toolbar. The
-        # app is drawn correctly, the bar scan calls the picture "nearly
-        # blank", and the check answers cannot-judge instead of pass.
+    def fossify_folded(self, with_ui):
+        # Fossify Notes 1.7.0 after the fold step: a white page with one line
+        # of text and a small toolbar. The bar scan calls it "nearly blank".
         pkg = "org.fossify.notes"
         act = p.parse_activity(fx("device", "activity_fossify_notes_folded.txt"), pkg)
         self.assertEqual(act["bounds"], (0, 0, 1080, 2424))
         bars = image.detect_bars(image.read_png(os.path.join(FIX, "screens", "fossify_notes_folded_mostly_white.png")))
         self.assertTrue(bars["nearly_blank"])
-        s = {"display": {"cur": (1080, 2424), "density": 390}, "activity": act,
-             "task": {"bounds": (0, 0, 1080, 2424)}, "window": None, "pid": 1, "screenshot": {"bars": bars}}
-        r = o.letterbox_oracle(s)
+        return {"display": {"cur": (1080, 2424), "density": 390}, "activity": act,
+                "task": {"bounds": (0, 0, 1080, 2424)}, "window": None, "pid": 1,
+                "screenshot": {"bars": bars},
+                "ui_nodes": p.parse_ui(fx("ui", "fossify_notes_folded.xml"), pkg) if with_ui else None}
+
+    def test_plain_screen_with_readable_ui_is_not_called_blank(self):
+        r = o.letterbox_oracle(self.fossify_folded(with_ui=True))
+        self.assertEqual(r["status"], "pass", r["summary"])
+        self.assertGreater(r["evidence"]["labelled_ui_nodes"], 0)
+
+    def test_plain_screen_without_a_ui_tree_stays_cannot_judge(self):
+        r = o.letterbox_oracle(self.fossify_folded(with_ui=False))
         self.assertEqual(r["status"], "cannot-judge", r["summary"])
         self.assertIn("one flat colour", r["summary"])
 
