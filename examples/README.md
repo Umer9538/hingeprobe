@@ -1,15 +1,33 @@
 # Example runs
 
-Real runs of hingeprobe 0.1.0 on 2 December 2026. Nothing here is edited by hand. `scripts/collect_examples.py`
+Real runs of hingeprobe on 2 December 2026. Nothing here is edited by hand. `scripts/collect_examples.py`
 copied the files in and made two mechanical changes: screenshots are halved, and the directory part of the APK
 path in the logged `adb install` command is cut off (the tool itself now logs only the file name).
+
+Two versions of the tool made these runs; each `report.json` says which (`tool.version`):
+
+- Folders `A_` to `S_`, `run1` and `run2`: version 0.1.0, the first commit. They are kept as they were made.
+- `A_flutter_default/recheck_0.2.0` and `D_flutter_state_lost/recheck_0.2.0`: the same two APKs run once more
+  with version 0.2.0, reports only. Every check on every step gives the same result as in `run1`.
+- Folders `T1_` to `T5_`: third-party apps, version 0.2.0, see [Third-party apps](#third-party-apps).
+
+Version 0.2.0 differs from 0.1.0 in what it reports for a display-cutout inset, for a window whose task bounds
+are missing, for typed text found outside a text field, for a fold or density step that changed nothing, for
+a window step where the app is not on screen, and for a lock on an Activity other than the launcher (METHOD.md
+has the rules). A scan of the 0.1.0 reports found none of these cases in them except possibly the third (no
+`DISPLAY_CUTOUT` reason, task bounds present for every window, no fold or density step with the same state
+before and after, the Activity resumed in every exercised window step, the Activity on top always the
+launcher). The third cannot be read from a report. So the 0.1.0 results were not regenerated; A and D were run
+again, B, C, E, E2, F and S were not.
 
 Setup for every run: Android Emulator 36.5.10, AVD from the `pixel_9_pro_fold` profile with image
 `android-37.0/google_apis_playstore_ps16k/arm64-v8a` (Android 17, API 37), `-no-window -gpu swiftshader_indirect`,
 3 GB guest RAM, on a MacBook Pro M1 (macOS 27.3, 16 GB). Inner display 2076x2152, cover display 1080x2424, both
-390 dpi.
+390 dpi. The 0.2.0 runs (the two `recheck_0.2.0` folders and T1 to T5) used the same AVD started with
+`-no-window -no-audio -no-boot-anim` and no `-gpu` option.
 
-Each folder is one test subject (sources and build commands in [`../testapps/`](../testapps/README.md)):
+Folders `A_` to `S_` are the test subjects (sources and build commands in
+[`../testapps/`](../testapps/README.md)), `T1_` to `T5_` the third-party apps. Each has:
 
 - `run1/report.json`, `run1/report.md`: the reports.
 - `run1/steps/<step>/after_screenshot.png`: screenshot after the step. The tool saves it at a quarter of the
@@ -35,6 +53,8 @@ hingeprobe run <apk> -s emulator-5554 -o <dir> -q
 tests run it.
 
 <!-- expectations:start -->
+- A, run once more with version 0.2.0 (`recheck_0.2.0/`): every check on every step gives the same result as in run 1: holds
+- D, run once more with version 0.2.0 (`recheck_0.2.0/`): every check on every step gives the same result as in run 1: holds
 - A (clean app): no check fails: run 1 holds, run 2 holds
 - A: state continuity is cannot-judge on every step (no text field, no list): run 1 holds, run 2 holds
 - A: every one of the 22 steps was exercised: run 1 holds, run 2 holds
@@ -55,7 +75,104 @@ tests run it.
 - S: the static check lists screenOrientation, resizeableActivity and maxAspectRatio: run 1 holds, run 2 holds
 - S: on the inner display the restrictions have no effect; on the folded cover display the app is letterboxed (reported, not counted as a fail without --strict): run 1 holds, run 2 holds
 - S with --strict: the same cover-display letterbox is counted as a fail on every folded step, and the blocked rotation as an orientation-lock fail: run 1 holds, run 2 holds
+- T1 (Fossify Notes): all 22 steps were exercised, no check failed, and the same process was alive after every step: run 1 holds, run 2 holds
+- T2 (Unitto): all 22 steps were exercised, no check failed, and the same process was alive after every step: run 1 holds, run 2 holds
+- T2: the app's bounds equal the display or its window on every step (letterbox check passes on all 22): run 1 holds, run 2 holds
+- T3 (Obtainium): all 22 steps were exercised, no check failed, and the same process was alive after every step: run 1 holds, run 2 holds
+- T3: the app's bounds equal the display or its window on every step (letterbox check passes on all 22): run 1 holds, run 2 holds
+- T4 (LocalSend): all 22 steps were exercised, no check failed, and the same process was alive after every step: run 1 holds, run 2 holds
+- T4: the app's bounds equal the display or its window on every step (letterbox check passes on all 22): run 1 holds, run 2 holds
+- T5 (Markor): all 22 steps were exercised, no check failed, and the same process was alive after every step: run 1 holds, run 2 holds
+- T5: the app's bounds equal the display or its window on every step (letterbox check passes on all 22): run 1 holds, run 2 holds
+- T1: the letterbox check passes on 18 steps and answers cannot-judge on steps 3, 5, 9 and 10. There the bounds fill the display, but the screenshot of the white note page counts as "(almost) one flat colour". The app is drawn correctly in those pictures; this is a weak spot of the check: run 1 holds, run 2 holds
+- T1: the typed token was read back from the note field (found by its resource id) after every step where state continuity was judged: run 1 holds, run 2 holds
+- T2: the token could not be read back from the calculator field, so state continuity is cannot-judge on every step (the screenshots show the digits kept; the tool cannot see that): run 1 holds, run 2 holds
+- T3: no text field or list was exposed on the first screen (the app's welcome dialog is open), so state continuity is cannot-judge on every step: run 1 holds, run 2 holds
+- T3: installed with -g, no other app's window had focus after launch: run 1 holds, run 2 holds
+- T4: state continuity is cannot-judge on every step; on most steps `uiautomator dump` itself failed ("could not get idle state": the first screen has an animation that never stops): run 1 holds, run 2 holds
+- T5: state continuity is cannot-judge on every step (the first screen is the app's introduction pages): run 1 holds, run 2 holds
 <!-- expectations:end -->
+
+## Third-party apps
+
+Five open-source Android apps that were not written for this tool. Each APK is the release build the project
+itself publishes on GitHub, downloaded on 2 December 2026. The SHA-256 below was computed after the download and
+is the same value GitHub shows for the release asset; each `report.json` records it too (`app.apk.sha256`).
+The APKs are not in this repository.
+
+| | App | Version | UI toolkit | APK (from the project's GitHub releases) | SHA-256 |
+|---|---|---|---|---|---|
+| T1 | Fossify Notes | 1.7.0 | Android Views | [`notes-13-foss-release.apk`](https://github.com/FossifyOrg/Notes/releases/download/1.7.0/notes-13-foss-release.apk) | `5a56e0e39cc488e1f3b947d3801006d3b7450ec73c67f03195c64c5fd3b6bced` |
+| T2 | Unitto | 76 | Jetpack Compose | [`androidApp-release.apk`](https://github.com/sadellie/unitto/releases/download/76/androidApp-release.apk) | `704cbe156d602cb01663242c0b25052910342ee00796de5893a9ee19c28569bd` |
+| T3 | Obtainium | 1.7.5 | Flutter | [`app-arm64-v8a-release.apk`](https://github.com/ImranR98/Obtainium/releases/download/v1.7.5/app-arm64-v8a-release.apk) | `dd80da62348d5ad57a8d53ef4247f90d4f58c396a4ab797218ca3eb6d3b96918` |
+| T4 | LocalSend | 1.19.0 | Flutter | [`LocalSend-1.19.0-android-arm64v8.apk`](https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-android-arm64v8.apk) | `bdc69f794ef493dbcf437f2ba8d959ece1712eff50f3f6274970f11c5bdb1bce` |
+| T5 | Markor | 2026.10.0 | Android Views | [`net.gsantner.markor-v164-2026.10.0-flavorDefault-release.apk`](https://github.com/gsantner/markor/releases/download/v2026.10.0/net.gsantner.markor-v164-2026.10.0-flavorDefault-release.apk) | `c105bf5cc9530f7486b984323a185c17086b459a56ec936a5990ceb8da3d8440` |
+
+The UI toolkit column is read from the APK's file list and the UI tree (a `libflutter.so`; a tree of
+`android.view.View` nodes without resource ids for Compose; nodes with resource ids for Views). It was not
+checked against the projects' source.
+
+Command: `hingeprobe run <apk> -s emulator-5554 -o <dir> -q`, twice per app, a fresh install each time (the
+tool uninstalls the app at the end of a run). The apps were chosen before any of them was run; none was
+dropped.
+
+What the tool reported and what the screenshots of run 1 show, compared by hand:
+
+| | Tool | Screenshots | Agreement |
+|---|---|---|---|
+| T1 | no check fails; typed text found again on all 20 judged steps; letterbox passes on 18 steps and is `cannot-judge` on 4 (steps 3, 5, 9, 10: "screenshot is (almost) one flat colour") | the note text is on screen after every step; the app fills the display, the split half and each freeform size, also in steps 3, 5, 9 and 10 | agrees on every pass. The four `cannot-judge` are the tool being too careful: a white page with one line of text looks "nearly blank" to the bar scan |
+| T2 | letterbox, lock and process pass; state `cannot-judge` (token not readable from the field) | the digits `48 213` stay in the calculator field after every step; the app fills every size | agrees where the tool gave a verdict; the tool gave none for state although it is visibly kept |
+| T3 | letterbox, lock and process pass; state `cannot-judge` (no field or list exposed) | the app's own welcome dialog is open over an app list in every step; the app fills every size | agrees; nothing behind the dialog was tested |
+| T4 | letterbox, lock and process pass; state `cannot-judge` (`uiautomator dump` fails: "could not get idle state") | a screen with a navigation rail (or bottom bar when narrow), an animated logo and no input; fills every size | agrees |
+| T5 | letterbox, lock and process pass; in the 16 fullscreen steps the summary adds that the window is kept out of the display cutout, and the report lists that under "Worth a look"; state `cannot-judge` | the app's introduction pages, with Android's "Viewing full screen" hint over them in the fullscreen steps, and a black strip at the cutout edge of the display (136 px of 2152 when unfolded and upright) | agrees on bounds, and the strip is reported as what it is. The hint covers part of the app and the tool does not notice it |
+
+Things these five runs do not show: a failing check on a third-party app (none failed, so the fail paths are
+still only shown by subjects written for this tool); the scroll check on a third-party app; any app with a
+portrait lock or a letterbox; anything past the first screen.
+
+An earlier try of T3 with version 0.1.0 behaviour (install without `-g`) had the system's notification
+permission dialog over the app in all 22 steps, and five freeform steps were not exercised. That run is not
+committed; it is why `-g` is now the default. An earlier try of T4 took about 20 minutes because each
+`uiautomator dump` waited for an idle screen that never came; the committed runs still took 10 and 12 minutes.
+
+The ten runs were made while the last changes of 0.2.0 were still being written. The code that differs between
+those runs and the commit they are in does not touch what they report: the "display cutout" line under "Worth
+a look" (added before both T5 runs were made; no other run has a cutout case), and error messages of
+`hingeprobe render` and `hingeprobe manifest`.
+
+A change that would turn the four `cannot-judge` of T1 into `pass` (do not call a screen blank when the UI tree
+has labelled elements of the app) was written and unit-tested, but could not be run: the host ran out of disk
+space and the emulator no longer started. It is not in this version.
+
+## Runs that are not committed
+
+These were done on 2 December 2026 during a review of version 0.1.0. They left no report here, so take them as
+the reviewer's notes, not as data you can check.
+
+- **Package name as target.** `hingeprobe run com.google.android.deskclock` (the preinstalled Clock app) ran
+  to the end: 22 steps exercised, 0 fail. In the folded landscape step it reported a "letterbox" with app
+  bounds equal to the display (reason `DISPLAY_CUTOUT`); that wrong wording is fixed, and the recorded
+  ActivityRecord is now a test fixture (`tests/fixtures/device/activity_clock_folded_landscape_cutout.txt`).
+- **Ctrl-C and `kill`.** SIGINT while folded and rotated (step 4), SIGTERM with a density override and a compat
+  override active (step 14), and two SIGINTs 0.4 s apart during a freeform resize after split-screen (step 18,
+  with the 0.2.0 restore code). After each one: density override gone, fold state OPENED, rotation mode free at
+  0, `accelerometer_rotation`, `user_rotation`, `enable_freeform_support` and `stay_on_while_plugged_in` at
+  their old values, no compat override left for the package, split-screen not active, launcher in front. Exit
+  code 2, no report written.
+- **`--skip`.** `--skip rotate --skip density --skip tabletop` on subject C: the eight rotate steps, both
+  density steps and the half-open step were skipped, the fold steps whose id contains "rotated" were not, and
+  "Fully open again" was correctly "not exercised" because the device was already open.
+- **`hingeprobe render`** printed the same text as the `report.md` of that run. **`hingeprobe manifest`** was
+  run on the five third-party APKs with aapt2, and on one with the built-in reader.
+- **`--no-grant --keep-installed`** on Obtainium with every transition skipped: the install command had no
+  `-g`, the launch step and the report said that `GrantPermissionsActivity` of the permission controller had
+  focus instead of the app, and the app was still installed afterwards.
+- **Pixel 4a, Android 13, `--allow-physical --skip density`**, subjects C and D, version 0.1.0, run by the
+  repository owner. State continuity behaved as on the emulator (C passed, D failed on rotation and
+  split-screen). Wrong results: a letterbox fail for C in split-screen, a "letterbox" note in every landscape
+  step, and a freeform step counted as exercised although the app was not on screen. All three are fixed and
+  three ActivityRecords from that run are test fixtures (`activity_api33_*`). Version 0.2.0 has not been run
+  on the phone.
 
 ## Notes on individual runs
 
@@ -66,7 +183,7 @@ tests run it.
 - **C run 2**: in the fold-while-rotated step the display kept rotation 270 instead of resetting to 0 as in
   run 1 (see METHOD.md, "Rotation across a fold"). All check results are the same; the device states of steps
   10 to 12 are not.
-- Runs were made in this order: run 1 of A, B, B (compat), C, D, E, E2, F, S, S (strict), then run 2 of the
+- Runs of A to S were made in this order: run 1 of A, B, B (compat), C, D, E, E2, F, S, S (strict), then run 2 of the
   same, then E and E2 run 1 again after the screenshot bar threshold was raised from 6% to 12% (the first E
   run 1 had been made with 6%). Every committed run uses the committed code.
 - B (compat), step 1: the screenshot shows Android's "See and do more" dialog over the pillarboxed app.
@@ -75,8 +192,10 @@ tests run it.
 
 - The subjects were written by the tool's author to trigger specific findings. They show that each check can
   fire and that a clean app stays clean. They are not a measure of how often real apps fail.
-- F is the only app not written for this tool, and it did not draw on this emulator, so there is no result for
-  a real third-party app that works. That is a gap.
+- F did not draw. The cause was found later with the app's Dart VM service: the isolate's root library is
+  the Flutter tool's `flutter_test_listener/listener.dart` and the extension `ext.flutter.integrationTest` is
+  registered, so this debug APK is an integration-test build. It waits for a test host and never calls
+  `runApp`. It says nothing about the emulator or about the headroom app itself.
 - "Same in both runs" compares the status of every check on every step. It does not compare timings, pids or
   screenshots.
 - Two runs is a small sample for flakiness. A result that is the same twice can still be flaky at a lower rate.

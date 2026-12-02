@@ -1,0 +1,67 @@
+# hingeprobe evidence: extracts of what the device reported
+$ wm size / dumpsys window displays (display 0)
+cur=(2076, 2152) init=(2076, 2152) density=390 rotation=0 user_rotation=0 (USER_ROTATION_LOCKED)
+$ cmd device_state print-state
+2 (OPENED)
+$ pidof net.gsantner.markor
+23464
+$ am stack list (task of the app)
+{'task_id': 206, 'label': 'net.gsantner.markor/net.gsantner.markor.activity.MainActivity', 'bounds': (103, 215, 1972, 1183), 'visible': True}
+$ dumpsys window windows (main window of the app)
+{'title': 'net.gsantner.markor/net.gsantner.markor.activity.IntroActivity', 'type': 'BASE_APPLICATION', 'parent_frame': (103, 215, 1972, 1183), 'frame': (103, 215, 1972, 1183)}
+$ dumpsys activity activities (ActivityRecord of the app)
+    * Hist  #1: ActivityRecord{222114141 u0 net.gsantner.markor/.activity.IntroActivity t206}
+      packageName=net.gsantner.markor processName=net.gsantner.markor
+      launchedFromUid=10250 launchedFromPackage=net.gsantner.markor launchedFromFeature=null userId=0
+      app=ProcessRecord{2be9c11 23464:net.gsantner.markor/u0a250}
+      Intent { xflg=0x4 cmp=net.gsantner.markor/.activity.IntroActivity }
+      rootOfTask=false task=Task{1fedb95 #206 type=standard A=10250:net.gsantner.markor}
+      taskAffinity=10250:net.gsantner.markor
+      mActivityComponent=net.gsantner.markor/.activity.IntroActivity
+      baseDir=/data/app/~~_SkpBKRSLvGwo4TLDIE6Sg==/net.gsantner.markor-E4_Jk9FA9OvT6V1eIfzLAA==/base.apk
+      dataDir=/data/user/0/net.gsantner.markor
+      stateNotNeeded=false componentSpecified=true mActivityType=standard
+      compat={390dpi always-compat} theme=0x7f130016
+      mLastReportedConfigurations:
+        mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw397dp w767dp h397dp 390dpi nrml compactNeeded land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(103, 215 - 1972, 1183) mAppBounds=Rect(103, 215 - 1972, 1183) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=freeform mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.22346 fontWeightAdjustment=0}
+        mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw397dp w767dp h397dp 390dpi nrml compactNeeded land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(103, 215 - 1972, 1183) mAppBounds=Rect(103, 215 - 1972, 1183) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=freeform mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.6 fontWeightAdjustment=0}
+      mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(103, 215 - 1972, 1183), taskFragmentBounds=Rect(103, 215 - 1972, 1183)}
+      CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw397dp w767dp h397dp 390dpi nrml compactNeeded land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(103, 215 - 1972, 1183) mAppBounds=Rect(103, 215 - 1972, 1183) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=freeform mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.6 fontWeightAdjustment=0}
+      RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+      resultTo=ActivityRecord{239275852 u0 net.gsantner.markor/.activity.MainActivity t206} resultWho=null resultCode=61234
+      taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff1e2135
+        backgroundColor=fffafafa statusBarColor=ff1e2135 navigationBarColor=ff1e2135
+       backgroundColorFloating=ffffffff
+      launchFailed=false launchCount=1 lastLaunchTime=-1m14s408ms
+      mHaveState=false mIcicle=null
+      state=RESUMED finishing=false
+      keysPaused=false inHistory=true idle=true
+      occludesParent=true mNoDisplay=false immersive=false launchMode=0
+      mActivityType=standard
+      windows=[Window{5d22bcd u0 net.gsantner.markor/net.gsantner.markor.activity.IntroActivity}]
+      windowType=2
+      mOccludesParent=true
+      overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      requestedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
+      mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true)
+      startingData=null firstWindowDrawn=true
+      nowVisible=true lastVisibleTime=-4s695ms
+      resizeMode=RESIZE_MODE_RESIZEABLE
+      mLastReportedMultiWindowMode=true mLastReportedPictureInPictureMode=false
+      supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+      configChanges=0x407b
+      neverSandboxDisplayApis=false
+      alwaysSandboxDisplayApis=false
+      isTransparentPolicyRunning=false
+      areBoundsLetterboxed=false
+      isLetterboxRunning=false
+      mRecreateConfigMask=0
+      AppCompatCameraDisplayRotationPolicy:
+        isTreatmentEnabledForDisplay=true
+        mLastReportedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+       isTreatmentEnabledForActivity=false
+      AppCompatCameraSimReqOrientationPolicy:
+      CameraStateMonitor:
+        activeCameraConnections= mCameraAppInfoSet={ mCameraAppInfoSet={} }
+        mAvailableRotateAndCropModesForCamera={}

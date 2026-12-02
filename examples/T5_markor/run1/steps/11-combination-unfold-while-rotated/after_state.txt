@@ -1,0 +1,84 @@
+# hingeprobe evidence: extracts of what the device reported
+$ wm size / dumpsys window displays (display 0)
+cur=(2076, 2152) init=(2076, 2152) density=390 rotation=0 user_rotation=0 (USER_ROTATION_LOCKED)
+$ cmd device_state print-state
+2 (OPENED)
+$ pidof net.gsantner.markor
+20066
+$ am stack list (task of the app)
+{'task_id': 205, 'label': 'net.gsantner.markor/net.gsantner.markor.activity.MainActivity', 'bounds': (0, 0, 2076, 2152), 'visible': True}
+$ dumpsys window windows (main window of the app)
+{'title': 'net.gsantner.markor/net.gsantner.markor.activity.IntroActivity', 'type': 'BASE_APPLICATION', 'parent_frame': (0, 136, 2076, 2152), 'frame': (0, 136, 2076, 2152)}
+$ dumpsys activity activities (ActivityRecord of the app)
+    * Hist  #1: ActivityRecord{237266321 u0 net.gsantner.markor/.activity.IntroActivity t205}
+      packageName=net.gsantner.markor processName=net.gsantner.markor
+      launchedFromUid=10250 launchedFromPackage=net.gsantner.markor launchedFromFeature=null userId=0
+      app=ProcessRecord{b8c51e4 20066:net.gsantner.markor/u0a250}
+      Intent { xflg=0x4 cmp=net.gsantner.markor/.activity.IntroActivity }
+      rootOfTask=false task=Task{f91ebdd #205 type=standard A=10250:net.gsantner.markor}
+      taskAffinity=10250:net.gsantner.markor
+      mActivityComponent=net.gsantner.markor/.activity.IntroActivity
+      baseDir=/data/app/~~_SkpBKRSLvGwo4TLDIE6Sg==/net.gsantner.markor-E4_Jk9FA9OvT6V1eIfzLAA==/base.apk
+      dataDir=/data/user/0/net.gsantner.markor
+      stateNotNeeded=false componentSpecified=true mActivityType=standard
+      compat={390dpi always-compat} theme=0x7f130016
+      mLastReportedConfigurations:
+        mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h795dp 390dpi lrg compactNeeded land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 136 - 2076, 2074) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.21948 fontWeightAdjustment=0}
+        mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h795dp 390dpi lrg compactNeeded land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 136 - 2076, 2074) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.19 fontWeightAdjustment=0}
+      mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 2076, 2152), taskFragmentBounds=Rect(0, 0 - 2076, 2152)}
+      CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw852dp w852dp h795dp 390dpi lrg compactNeeded land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2076, 2152) mAppBounds=Rect(0, 136 - 2076, 2074) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.20 fontWeightAdjustment=0}
+      RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+      ResolvedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir sw852dp w852dp h795dp ?density ?lsize ?long ?round ?ldr ?wideColorGamut land ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=Rect(0, 136 - 2076, 2074) mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} s.20 ?fontWeightAdjustment}
+      resultTo=ActivityRecord{222466996 u0 net.gsantner.markor/.activity.MainActivity t205} resultWho=null resultCode=61234
+      taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff1e2135
+        backgroundColor=fffafafa statusBarColor=ff1e2135 navigationBarColor=ff1e2135
+       backgroundColorFloating=ffffffff
+      launchFailed=false launchCount=0 lastLaunchTime=-2m4s103ms
+      mHaveState=false mIcicle=null
+      state=RESUMED finishing=false
+      keysPaused=false inHistory=true idle=true
+      occludesParent=true mNoDisplay=false immersive=false launchMode=0
+      mActivityType=standard
+      windows=[Window{4d7b1b4 u0 net.gsantner.markor/net.gsantner.markor.activity.IntroActivity}]
+      windowType=2
+      mOccludesParent=true
+      overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      requestedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
+      mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true)
+      startingData=null firstWindowDrawn=true
+      nowVisible=true lastVisibleTime=-4s137ms
+      resizeMode=RESIZE_MODE_RESIZEABLE
+      mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+      supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+      configChanges=0x407b
+      neverSandboxDisplayApis=false
+      alwaysSandboxDisplayApis=false
+      isTransparentPolicyRunning=false
+      areBoundsLetterboxed=true
+      isLetterboxRunning=true
+        letterboxReason=DISPLAY_CUTOUT
+        isVerticalThinLetterboxed=false
+        isHorizontalThinLetterboxed=true
+        isHorizontalReachabilityEnabled=false
+        isVerticalReachabilityEnabled=false
+        letterboxHorizontalPositionMultiplier=0.5
+        letterboxVerticalPositionMultiplier=0.5
+        letterboxBackgroundColor=ff000000
+        letterboxBackgroundType=LETTERBOX_BACKGROUND_SOLID_COLOR
+        letterboxCornerRadius=0
+        letterboxPositionForHorizontalReachability=LETTERBOX_HORIZONTAL_REACHABILITY_POSITION_CENTER
+        letterboxPositionForVerticalReachability=LETTERBOX_VERTICAL_REACHABILITY_POSITION_CENTER
+        fixedOrientationLetterboxAspectRatio=1.333
+        defaultMinAspectRatioForUnresizableApps=0.0
+        isSplitScreenAspectRatioForUnresizableAppsEnabled=true
+        isDisplayAspectRatioEnabledForFixedOrientationLetterbox=false
+      mRecreateConfigMask=0
+      AppCompatCameraDisplayRotationPolicy:
+        isTreatmentEnabledForDisplay=true
+        mLastReportedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+       isTreatmentEnabledForActivity=false
+      AppCompatCameraSimReqOrientationPolicy:
+      CameraStateMonitor:
+        activeCameraConnections= mCameraAppInfoSet={ mCameraAppInfoSet={} }
+        mAvailableRotateAndCropModesForCamera={}

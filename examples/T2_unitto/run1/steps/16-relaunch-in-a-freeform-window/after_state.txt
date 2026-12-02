@@ -1,0 +1,67 @@
+# hingeprobe evidence: extracts of what the device reported
+$ wm size / dumpsys window displays (display 0)
+cur=(2076, 2152) init=(2076, 2152) density=390 rotation=0 user_rotation=0 (USER_ROTATION_LOCKED)
+$ cmd device_state print-state
+2 (OPENED)
+$ pidof com.sadellie.unitto
+10157
+$ am stack list (task of the app)
+{'task_id': 178, 'label': 'com.sadellie.unitto/com.sadellie.unitto.MainActivity', 'bounds': (536, 213, 1540, 1997), 'visible': True}
+$ dumpsys window windows (main window of the app)
+{'title': 'com.sadellie.unitto/com.sadellie.unitto.MainActivity', 'type': 'BASE_APPLICATION', 'parent_frame': (536, 213, 1540, 1997), 'frame': (536, 213, 1540, 1997)}
+$ dumpsys activity activities (ActivityRecord of the app)
+    * Hist  #0: ActivityRecord{82478481 u0 com.sadellie.unitto/.MainActivity t178}
+      packageName=com.sadellie.unitto processName=com.sadellie.unitto
+      launchedFromUid=2000 launchedFromPackage=com.android.shell launchedFromFeature=null userId=0
+      app=ProcessRecord{1a0e9cd 10157:com.sadellie.unitto/u0a240}
+      Intent { flg=0x10000000 xflg=0x5 cmp=com.sadellie.unitto/.MainActivity }
+      rootOfTask=true task=Task{bb33cf6 #178 type=standard A=10240:com.sadellie.unitto}
+      taskAffinity=10240:com.sadellie.unitto
+      mActivityComponent=com.sadellie.unitto/.MainActivity
+      baseDir=/data/app/~~4swioyhSTSVhdPA2aBGOdg==/com.sadellie.unitto-ahL13G-2Y5f9Hx4Xdw-k1g==/base.apk
+      dataDir=/data/user/0/com.sadellie.unitto
+      stateNotNeeded=false componentSpecified=true mActivityType=standard
+      compat={390dpi always-compat} theme=0x7f0f012e
+      mLastReportedConfigurations:
+        mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw412dp w412dp h732dp 390dpi nrml compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(536, 213 - 1540, 1997) mAppBounds=Rect(536, 213 - 1540, 1997) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=freeform mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.12993 fontWeightAdjustment=0}
+        mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw412dp w412dp h732dp 390dpi nrml compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(536, 213 - 1540, 1997) mAppBounds=Rect(536, 213 - 1540, 1997) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=freeform mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.2 fontWeightAdjustment=0}
+      mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(536, 213 - 1540, 1997), taskFragmentBounds=Rect(536, 213 - 1540, 1997)}
+      CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw412dp w412dp h732dp 390dpi nrml compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(536, 213 - 1540, 1997) mAppBounds=Rect(536, 213 - 1540, 1997) mMaxBounds=Rect(0, 0 - 2076, 2152) mDisplayRotation=ROTATION_0 mWindowingMode=freeform mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.2 fontWeightAdjustment=0}
+      RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+      ResolvedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} s.2 ?fontWeightAdjustment}
+      taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=fff5f5f5
+        backgroundColor=fffafafa statusBarColor=ff757575 navigationBarColor=808080
+       backgroundColorFloating=ffffffff
+      launchFailed=false launchCount=1 lastLaunchTime=-6s168ms
+      mHaveState=false mIcicle=null
+      state=RESUMED finishing=false
+      keysPaused=false inHistory=true idle=true
+      occludesParent=true mNoDisplay=false immersive=false launchMode=0
+      mActivityType=standard
+      windows=[Window{d8a4d48 u0 com.sadellie.unitto/com.sadellie.unitto.MainActivity}]
+      windowType=2
+      mOccludesParent=true
+      overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      requestedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
+      mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true)
+      startingData=null firstWindowDrawn=true
+      nowVisible=true lastVisibleTime=-5s332ms
+      resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+      mLastReportedMultiWindowMode=true mLastReportedPictureInPictureMode=false
+      supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+      configChanges=0x407b
+      neverSandboxDisplayApis=false
+      alwaysSandboxDisplayApis=false
+      isTransparentPolicyRunning=false
+      areBoundsLetterboxed=false
+      isLetterboxRunning=false
+      AppCompatCameraDisplayRotationPolicy:
+        isTreatmentEnabledForDisplay=true
+        mLastReportedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+       isTreatmentEnabledForActivity=false
+      AppCompatCameraSimReqOrientationPolicy:
+      CameraStateMonitor:
+        activeCameraConnections= mCameraAppInfoSet={ mCameraAppInfoSet={} }
+        mAvailableRotateAndCropModesForCamera={}
+

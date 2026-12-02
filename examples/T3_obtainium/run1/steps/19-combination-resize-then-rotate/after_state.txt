@@ -1,0 +1,67 @@
+# hingeprobe evidence: extracts of what the device reported
+$ wm size / dumpsys window displays (display 0)
+cur=(2152, 2076) init=(2076, 2152) density=390 rotation=1 user_rotation=1 (USER_ROTATION_LOCKED)
+$ cmd device_state print-state
+2 (OPENED)
+$ pidof dev.imranr.obtainium
+14853
+$ am stack list (task of the app)
+{'task_id': 181, 'label': 'dev.imranr.obtainium/dev.imranr.obtainium.MainActivity', 'bounds': (103, 215, 1972, 1183), 'visible': True}
+$ dumpsys window windows (main window of the app)
+{'title': 'dev.imranr.obtainium/dev.imranr.obtainium.MainActivity', 'type': 'BASE_APPLICATION', 'parent_frame': (103, 215, 1972, 1183), 'frame': (103, 215, 1972, 1183)}
+$ dumpsys activity activities (ActivityRecord of the app)
+    * Hist  #0: ActivityRecord{89280229 u0 dev.imranr.obtainium/.MainActivity t181}
+      packageName=dev.imranr.obtainium processName=dev.imranr.obtainium
+      launchedFromUid=2000 launchedFromPackage=com.android.shell launchedFromFeature=null userId=0
+      app=ProcessRecord{55df461 14853:dev.imranr.obtainium/u0a241}
+      Intent { flg=0x10000000 xflg=0x5 cmp=dev.imranr.obtainium/.MainActivity }
+      rootOfTask=true task=Task{2338dba #181 type=standard I=dev.imranr.obtainium/.MainActivity}
+      taskAffinity=null
+      mActivityComponent=dev.imranr.obtainium/.MainActivity
+      baseDir=/data/app/~~bzzYzwLkZgmK-wuB_b06Pw==/dev.imranr.obtainium-XJAcZpd3WsaPzsoyXWAceA==/base.apk
+      dataDir=/data/user/0/dev.imranr.obtainium
+      stateNotNeeded=false componentSpecified=true mActivityType=standard
+      compat={390dpi always-compat} theme=0x7f110112
+      mLastReportedConfigurations:
+        mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw397dp w767dp h397dp 390dpi nrml compactNeeded land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(103, 215 - 1972, 1183) mAppBounds=Rect(103, 215 - 1972, 1183) mMaxBounds=Rect(0, 0 - 2152, 2076) mDisplayRotation=ROTATION_90 mWindowingMode=freeform mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.2 s.14057 fontWeightAdjustment=0}
+        mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw397dp w767dp h397dp 390dpi nrml compactNeeded land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(103, 215 - 1972, 1183) mAppBounds=Rect(103, 215 - 1972, 1183) mMaxBounds=Rect(0, 0 - 2152, 2076) mDisplayRotation=ROTATION_90 mWindowingMode=freeform mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_90} as.2 s.5 fontWeightAdjustment=0}
+      mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(103, 215 - 1972, 1183), taskFragmentBounds=Rect(103, 215 - 1972, 1183)}
+      CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw397dp w767dp h397dp 390dpi nrml compactNeeded land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(103, 215 - 1972, 1183) mAppBounds=Rect(103, 215 - 1972, 1183) mMaxBounds=Rect(0, 0 - 2152, 2076) mDisplayRotation=ROTATION_90 mWindowingMode=freeform mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_90} as.2 s.5 fontWeightAdjustment=0}
+      RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+      taskDescription: label="Obtainium" icon=null iconResource=dev.imranr.obtainium/0 iconFilename=null primaryColor=ff67548e
+        backgroundColor=ffffffff statusBarColor=ff000000 navigationBarColor=808080
+       backgroundColorFloating=ffffffff
+      launchFailed=false launchCount=1 lastLaunchTime=-33s227ms
+      mHaveState=false mIcicle=null
+      state=RESUMED finishing=false
+      keysPaused=false inHistory=true idle=true
+      occludesParent=true mNoDisplay=false immersive=false launchMode=1
+      mActivityType=standard
+      windows=[Window{56ec6e9 u0 dev.imranr.obtainium/dev.imranr.obtainium.MainActivity}]
+      windowType=2
+      mOccludesParent=true
+      overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      requestedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
+      mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true)
+      startingData=null firstWindowDrawn=true
+      nowVisible=true lastVisibleTime=-3s144ms
+      resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+      mLastReportedMultiWindowMode=true mLastReportedPictureInPictureMode=false
+      supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+      configChanges=0x40007fff
+      neverSandboxDisplayApis=false
+      alwaysSandboxDisplayApis=false
+      isTransparentPolicyRunning=false
+      areBoundsLetterboxed=false
+      isLetterboxRunning=false
+      mRecreateConfigMask=0
+      AppCompatCameraDisplayRotationPolicy:
+        isTreatmentEnabledForDisplay=true
+        mLastReportedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+       isTreatmentEnabledForActivity=false
+      AppCompatCameraSimReqOrientationPolicy:
+      CameraStateMonitor:
+        activeCameraConnections= mCameraAppInfoSet={ mCameraAppInfoSet={} }
+        mAvailableRotateAndCropModesForCamera={}
+

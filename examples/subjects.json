@@ -44,8 +44,8 @@
  {
   "dir": "F_headroom_example",
   "subject": "F",
-  "what": "`headroom` example app, debug APK built 4 Oct 2026 for another project of the same author; not written for this tool",
-  "expected": "Unknown in advance."
+  "what": "`headroom` example app of another project of the same author, debug APK built 4 Oct 2026. It turned out to be an integration-test build that waits for the Flutter test host and never starts its UI",
+  "expected": "Unknown in advance. Explained afterwards, see the notes."
  },
  {
   "dir": "S_flutter_manifest_restrictions",
@@ -58,5 +58,35 @@
   "subject": "S (strict)",
   "what": "Same APK as S, run with `--strict`",
   "expected": "The cover-display letterbox and the blocked rotation are counted as fails."
+ },
+ {
+  "dir": "T1_fossify_notes",
+  "subject": "T1",
+  "what": "Fossify Notes 1.7.0 (`org.fossify.notes`), Android Views, targetSdk 36; third-party release APK",
+  "expected": "Not known in advance; the app was not written for this tool."
+ },
+ {
+  "dir": "T2_unitto",
+  "subject": "T2",
+  "what": "Unitto 76 (`com.sadellie.unitto`), Jetpack Compose, targetSdk 36; third-party release APK",
+  "expected": "Not known in advance; the app was not written for this tool."
+ },
+ {
+  "dir": "T3_obtainium",
+  "subject": "T3",
+  "what": "Obtainium 1.7.5 (`dev.imranr.obtainium`), Flutter, targetSdk 36; third-party release APK",
+  "expected": "Not known in advance; the app was not written for this tool."
+ },
+ {
+  "dir": "T4_localsend",
+  "subject": "T4",
+  "what": "LocalSend 1.19.0 (`org.localsend.localsend_app`), Flutter, targetSdk 37; third-party release APK",
+  "expected": "Not known in advance; the app was not written for this tool."
+ },
+ {
+  "dir": "T5_markor",
+  "subject": "T5",
+  "what": "Markor 2026.10.0 (`net.gsantner.markor`), Android Views, targetSdk 35; third-party release APK",
+  "expected": "Not known in advance; the app was not written for this tool."
  }
 ]

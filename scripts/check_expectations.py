@@ -188,8 +188,110 @@ def _(r):
             and r["summary"]["exit_code"] == 1)
 
 
+# ---- third-party apps (release APKs from the projects' own GitHub releases) ----
+# These lines say what was observed on this emulator image, nothing more.
+
+def judged(r, name):
+    return [s for s in r["steps"] if name in s["oracles"]]
+
+
+def text_status(step):
+    return step["oracles"]["state_continuity"]["evidence"].get("text_status")
+
+
+THIRD_PARTY = ("T1_fossify_notes", "T2_unitto", "T3_obtainium", "T4_localsend", "T5_markor")
+
+for _d, _name in zip(THIRD_PARTY, ("Fossify Notes", "Unitto", "Obtainium", "LocalSend", "Markor")):
+    @claim(_d, "%s (%s): all 22 steps were exercised, no check failed, and the same process was alive after "
+           "every step" % (_d.split("_")[0], _name))
+    def _(r):
+        return (r["summary"]["steps_exercised"] == 22 and r["summary"]["oracle_results"]["fail"] == 0
+                and all(oracle(s, "process") == "pass" for s in judged(r, "process")))
+
+    if _d != "T1_fossify_notes":
+        @claim(_d, "%s: the app's bounds equal the display or its window on every step (letterbox check "
+               "passes on all 22)" % _d.split("_")[0])
+        def _(r):
+            return len(steps_where(r, "letterbox", "pass")) == 22
+
+
+@claim("T1_fossify_notes", "T1: the letterbox check passes on 18 steps and answers cannot-judge on steps 3, 5, 9 "
+       "and 10. There the bounds fill the display, but the screenshot of the white note page counts as "
+       "\"(almost) one flat colour\". The app is drawn correctly in those pictures; this is a weak spot of "
+       "the check")
+def _(r):
+    cannot = steps_where(r, "letterbox", "cannot-judge")
+    return (cannot == [3, 5, 9, 10] and len(steps_where(r, "letterbox", "pass")) == 18
+            and all("one flat colour" in r["steps"][i]["oracles"]["letterbox"]["summary"] for i in cannot)
+            and all(r["steps"][i]["oracles"]["letterbox"]["evidence"]["fill_ratio"] == 1.0 for i in cannot))
+
+
+@claim("T1_fossify_notes", "T1: the typed token was read back from the note field (found by its resource id) "
+       "after every step where state continuity was judged")
+def _(r):
+    seed = r["steps"][0]["seed"]
+    j = judged(r, "state_continuity")
+    return seed["text_ok"] and len(j) == 20 and all(text_status(s) == "pass" for s in j)
+
+
+@claim("T2_unitto", "T2: the token could not be read back from the calculator field, so state continuity is "
+       "cannot-judge on every step (the screenshots show the digits kept; the tool cannot see that)")
+def _(r):
+    seed = r["steps"][0]["seed"]
+    return (not seed["text_ok"] and "could not read it back" in (seed["text_reason"] or "")
+            and all(oracle(s, "state_continuity") == "cannot-judge" for s in judged(r, "state_continuity")))
+
+
+@claim("T3_obtainium", "T3: no text field or list was exposed on the first screen (the app's welcome dialog "
+       "is open), so state continuity is cannot-judge on every step")
+def _(r):
+    seed = r["steps"][0]["seed"]
+    return (not seed["text_ok"] and not seed["scroll_ok"]
+            and all(oracle(s, "state_continuity") == "cannot-judge" for s in judged(r, "state_continuity")))
+
+
+@claim("T3_obtainium", "T3: installed with -g, no other app's window had focus after launch")
+def _(r):
+    return (r["options"].get("grant_permissions") is True
+            and not any("another window is on top" in o for o in r["observations"]))
+
+
+@claim("T4_localsend", "T4: state continuity is cannot-judge on every step; on most steps `uiautomator dump` "
+       "itself failed (\"could not get idle state\": the first screen has an animation that never stops)")
+def _(r):
+    j = judged(r, "state_continuity")
+    failed = [s for s in j if "uiautomator dump failed" in s["oracles"]["state_continuity"]["summary"]]
+    return all(oracle(s, "state_continuity") == "cannot-judge" for s in j) and len(failed) > len(j) / 2
+
+
+@claim("T5_markor", "T5: state continuity is cannot-judge on every step (the first screen is the app's "
+       "introduction pages)")
+def _(r):
+    return all(oracle(s, "state_continuity") == "cannot-judge" for s in judged(r, "state_continuity"))
+
+
+# Subjects that were run once more with a later version of the tool. The
+# committed run1/run2 were made with 0.1.0 and are kept as they were.
+RECHECKS = [("A_flutter_default", "A", "recheck_0.2.0", "0.2.0"),
+            ("D_flutter_state_lost", "D", "recheck_0.2.0", "0.2.0")]
+
+
+def signature(rep):
+    return [(s["id"], s["status"], sorted((k, v["status"]) for k, v in s["oracles"].items()))
+            for s in rep["steps"]]
+
+
 def main():
     bad = 0
+    for subject_dir, subject, folder, version in RECHECKS:
+        old, new = load(subject_dir, "run1"), load(subject_dir, folder)
+        if new is None:
+            continue
+        ok = (old is not None and new["tool"]["version"] == version and signature(old) == signature(new)
+              and old["summary"]["oracle_results"] == new["summary"]["oracle_results"])
+        bad += 0 if ok else 1
+        print("- %s, run once more with version %s (`%s/`): every check on every step gives the same result "
+              "as in run 1: %s" % (subject, version, folder, "holds" if ok else "DOES NOT HOLD"))
     for subject_dir, text, fn in CHECKS:
         results = []
         for run in ("run1", "run2"):

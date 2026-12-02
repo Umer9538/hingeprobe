@@ -1,0 +1,11 @@
+hingeprobe 0.2.0: com.sadellie.unitto
+  T-Config_Orientation           pass          (letterbox pass, orientation lock pass)
+  T-Config_State                 cannot-judge  (state continuity cannot-judge, process pass)
+  T-Config_Combinations          cannot-judge  (letterbox pass, orientation lock pass, state continuity cannot-judge, process pass)
+  T-Multi-Window_Functionality   cannot-judge  (letterbox pass, orientation lock pass, state continuity cannot-judge, process pass)
+  X-Density_Change               cannot-judge  (letterbox pass, orientation lock pass, state continuity cannot-judge, process pass)
+  static cross-check               pass
+  total: 0 fail, 70 pass, 35 cannot-judge; steps 22 exercised, 0 blocked by app, 0 not exercised
+  note: the Activity was recreated in steps 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 17, 18 (allowed by Android; check state continuity there)
+  note: the device slept or locked in steps 3, 10 and was woken before observing, so the app also went through stop/start there
+  This is evidence, not a verdict: Google has not published how it judges Tier 3.

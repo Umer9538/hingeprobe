@@ -1,0 +1,12 @@
+hingeprobe 0.2.0: net.gsantner.markor
+  T-Config_Orientation           pass          (letterbox pass, orientation lock pass)
+  T-Config_State                 cannot-judge  (state continuity cannot-judge, process pass)
+  T-Config_Combinations          cannot-judge  (letterbox pass, orientation lock pass, state continuity cannot-judge, process pass)
+  T-Multi-Window_Functionality   cannot-judge  (letterbox pass, orientation lock pass, state continuity cannot-judge, process pass)
+  X-Density_Change               cannot-judge  (letterbox pass, orientation lock pass, state continuity cannot-judge, process pass)
+  static cross-check               pass
+  total: 0 fail, 74 pass, 31 cannot-judge; steps 22 exercised, 0 blocked by app, 0 not exercised
+  note: display cutout: in steps 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 the app's bounds are the whole display but the system keeps its window out of the cutout area (letterboxReason=DISPLAY_CUTOUT), so a bar is left beside the cutout; this is not counted as a letterbox
+  note: the Activity was recreated in steps 3, 4, 5, 6, 10, 11, 13, 14, 15, 17, 18 (allowed by Android; check state continuity there)
+  note: the device slept or locked in steps 3, 10 and was woken before observing, so the app also went through stop/start there
+  This is evidence, not a verdict: Google has not published how it judges Tier 3.
