@@ -12,8 +12,11 @@ no tool can tell you "you will pass".
   evidence per step (screenshot, UI tree, `dumpsys` extracts, logcat).
 - Exit code 1 when any check fails, so it can gate CI.
 
-Status: version 0.1.0, written and run on **one** setup on 2 December 2026 (Android Emulator 36.5.10, Android 17
-image, `pixel_9_pro_fold` profile, Apple-silicon Mac). Nothing else has been tried. See
+Status: version 0.2.0, 2 December 2026. All committed runs are from **one** setup (Android Emulator 36.5.10,
+Android 17 image, `pixel_9_pro_fold` profile, Apple-silicon Mac). Version 0.1.0 was also run once on one phone
+(Pixel 4a, Android 13) with two of the test apps; that run gave three wrong results (a letterbox fail for a
+correct split-screen half, a cutout inset called a letterbox, a freeform window counted although it was never
+shown), which are fixed and covered by unit tests, but 0.2.0 has not been run on the phone. See
 [What this cannot tell you](#what-this-cannot-tell-you).
 
 ## Why
@@ -45,13 +48,24 @@ open hingeprobe-out/report.md
 
 `pipx install .` should work the same way but was not tried. The package is not on PyPI.
 
-A run takes 3 to 8 minutes. You can also pass the package name of an app that is already installed
-(`hingeprobe run com.example.app`); the manifest check is then skipped.
+A run took 3 to 12 minutes for the apps in `examples/`. You can also pass the package name of an app that is already installed
+(`hingeprobe run com.example.app`); the manifest check is then skipped, and the report cannot say whether an
+orientation lock comes from the manifest or from code.
 
-hingeprobe **refuses to run on a physical device** unless you pass `--allow-physical`, because it changes
-rotation, fold state, density and window settings. It puts them back at the end, also after Ctrl-C or `kill`.
-After a hard kill (`kill -9`) they stay changed; `adb shell wm density reset`, `adb shell wm user-rotation free` and `adb emu unfold` undo the
-visible ones. Running with `--allow-physical` has not been tried on any device.
+What the run leaves behind:
+
+- The APK is installed with `adb install -r -t -g`. `-g` grants the runtime permissions it declares, so that no
+  permission dialog covers the app; `--no-grant` turns that off.
+- If the app was not on the device before, it is **uninstalled** at the end. `--keep-installed` leaves it. An
+  app that was already installed is replaced by your APK and stays.
+- Rotation, fold state, density, the compat overrides and four settings are put back at the end, also after
+  Ctrl-C, `kill` or a closed terminal, and the tool then checks them and prints a warning if something is
+  still different. After a hard kill (`kill -9`) they stay changed; `adb shell wm density reset`,
+  `adb shell wm user-rotation free` and `adb emu unfold` undo the visible ones.
+
+hingeprobe **refuses to run on a physical device** unless you pass `--allow-physical`, because of those
+changes. `--allow-physical` was used once, with version 0.1.0, on a Pixel 4a (Android 13); the settings were
+back to their old values afterwards.
 
 Other commands and flags:
 
@@ -61,7 +75,9 @@ hingeprobe render report.json        # print the Markdown report again from the 
 hingeprobe run app.apk --strict      # also fail on a letterbox or lock that only shows on the folded cover screen
 hingeprobe run app.apk --compat-disable UNIVERSAL_RESIZABLE_BY_DEFAULT
                                      # see the behaviour from before Android 16 made large screens ignore locks
-hingeprobe run app.apk --skip density --skip split      # leave steps out
+hingeprobe run app.apk --skip density --skip split      # leave steps out, by kind or by a piece of the step id
+hingeprobe run app.apk --keep-installed                 # do not uninstall the app at the end
+hingeprobe run app.apk --no-grant    # install without -g (permission dialogs may then cover the app)
 hingeprobe run app.apk --keep-raw    # also keep full dumpsys and logcat output
 ```
 
@@ -102,9 +118,12 @@ and still shows up as `requestedOrientation=SCREEN_ORIENTATION_PORTRAIT`. Any co
 
 ## Results from real runs
 
-Apps built for this repository (sources in [`testapps/`](testapps/)) and one existing Flutter app. Each
-configuration was run twice. Committed under [`examples/`](examples/):
-both JSON reports, both Markdown reports, and the screenshots and device-state extracts of run 1. The table is generated from those JSON files by
+Rows A to S: apps built for this repository (sources in [`testapps/`](testapps/)) and one existing Flutter
+app, run with version 0.1.0. Rows T1 to T5: five open-source apps that were not written for this tool, release
+APKs downloaded from each project's GitHub releases, run with version 0.2.0 (names, versions, URLs and SHA-256
+in [`examples/README.md`](examples/README.md#third-party-apps)). Each configuration was run twice. Committed
+under [`examples/`](examples/): both JSON reports, both Markdown reports, and the screenshots and device-state
+extracts of run 1. The APKs are not committed. The table is generated from the JSON files by
 `python3 scripts/results_table.py`, and a unit test fails if the README and the data disagree.
 
 <!-- results:start -->
@@ -117,15 +136,22 @@ both JSON reports, both Markdown reports, and the screenshots and device-state e
 | [D](examples/D_flutter_state_lost/run1/report.md) | C with the page keyed on `MediaQuery.sizeOf` (state thrown away on every size change) | 15 fail / 88 pass / 2 cannot-judge, exit 1 | 15 fail / 88 pass / 2 cannot-judge, exit 1 | `T-Config_State`, `T-Config_Combinations`, `T-Multi-Window_Functionality`, `X-Density_Change` | 22 / 0 / 0 | yes |
 | [E](examples/E_react_native_default/run1/report.md) | Default React Native 0.88.1 app (`@react-native-community/cli init`, release) | 0 fail / 86 pass / 19 cannot-judge, exit 0 | 0 fail / 86 pass / 19 cannot-judge, exit 0 | none | 22 / 0 / 0 | yes |
 | [E2](examples/E2_react_native_text_and_list/run1/report.md) | E with `App.tsx` replaced by a `TextInput` + `FlatList` held in React state (`testapps/react_native_variant/App.tsx`) | 2 fail / 101 pass / 2 cannot-judge, exit 1 | 2 fail / 101 pass / 2 cannot-judge, exit 1 | `X-Density_Change` | 22 / 0 / 0 | yes |
-| [F](examples/F_headroom_example/run1/report.md) | `headroom` example app, debug APK built 4 Oct 2026 for another project of the same author; not written for this tool | 0 fail / 63 pass / 42 cannot-judge, exit 0 | 0 fail / 63 pass / 42 cannot-judge, exit 0 | none | 22 / 0 / 0 | yes |
+| [F](examples/F_headroom_example/run1/report.md) | `headroom` example app of another project of the same author, debug APK built 4 Oct 2026. It turned out to be an integration-test build that waits for the Flutter test host and never starts its UI | 0 fail / 63 pass / 42 cannot-judge, exit 0 | 0 fail / 63 pass / 42 cannot-judge, exit 0 | none | 22 / 0 / 0 | yes |
 | [S](examples/S_flutter_manifest_restrictions/run1/report.md) | A with `screenOrientation=portrait`, `resizeableActivity=false`, `maxAspectRatio=1.8` in the manifest | 0 fail / 75 pass / 22 cannot-judge, exit 0 | 0 fail / 75 pass / 22 cannot-judge, exit 0 | none | 20 / 1 / 1 | yes |
 | [S (strict)](examples/S_strict/run1/report.md) | Same APK as S, run with `--strict` | 3 fail / 75 pass / 19 cannot-judge, exit 1 | 3 fail / 75 pass / 19 cannot-judge, exit 1 | `T-Config_Orientation`, `T-Config_Combinations` | 20 / 1 / 1 | yes |
+| [T1](examples/T1_fossify_notes/run1/report.md) | Fossify Notes 1.7.0 (`org.fossify.notes`), Android Views, targetSdk 36; third-party release APK | 0 fail / 89 pass / 16 cannot-judge, exit 0 | 0 fail / 89 pass / 16 cannot-judge, exit 0 | none | 22 / 0 / 0 | yes |
+| [T2](examples/T2_unitto/run1/report.md) | Unitto 76 (`com.sadellie.unitto`), Jetpack Compose, targetSdk 36; third-party release APK | 0 fail / 70 pass / 35 cannot-judge, exit 0 | 0 fail / 70 pass / 35 cannot-judge, exit 0 | none | 22 / 0 / 0 | yes |
+| [T3](examples/T3_obtainium/run1/report.md) | Obtainium 1.7.5 (`dev.imranr.obtainium`), Flutter, targetSdk 36; third-party release APK | 0 fail / 85 pass / 20 cannot-judge, exit 0 | 0 fail / 85 pass / 20 cannot-judge, exit 0 | none | 22 / 0 / 0 | yes |
+| [T4](examples/T4_localsend/run1/report.md) | LocalSend 1.19.0 (`org.localsend.localsend_app`), Flutter, targetSdk 37; third-party release APK | 0 fail / 85 pass / 20 cannot-judge, exit 0 | 0 fail / 85 pass / 20 cannot-judge, exit 0 | none | 22 / 0 / 0 | yes |
+| [T5](examples/T5_markor/run1/report.md) | Markor 2026.10.0 (`net.gsantner.markor`), Android Views, targetSdk 35; third-party release APK | 0 fail / 74 pass / 31 cannot-judge, exit 0 | 0 fail / 74 pass / 31 cannot-judge, exit 0 | none | 22 / 0 / 0 | yes |
 <!-- results:end -->
 
 What the runs show. Each line is a claim that `scripts/check_expectations.py` re-checks against the committed
 JSON for both runs ("holds" or "DOES NOT HOLD" is its output, not hand-written):
 
 <!-- expectations:start -->
+- A, run once more with version 0.2.0 (`recheck_0.2.0/`): every check on every step gives the same result as in run 1: holds
+- D, run once more with version 0.2.0 (`recheck_0.2.0/`): every check on every step gives the same result as in run 1: holds
 - A (clean app): no check fails: run 1 holds, run 2 holds
 - A: state continuity is cannot-judge on every step (no text field, no list): run 1 holds, run 2 holds
 - A: every one of the 22 steps was exercised: run 1 holds, run 2 holds
@@ -146,11 +172,55 @@ JSON for both runs ("holds" or "DOES NOT HOLD" is its output, not hand-written):
 - S: the static check lists screenOrientation, resizeableActivity and maxAspectRatio: run 1 holds, run 2 holds
 - S: on the inner display the restrictions have no effect; on the folded cover display the app is letterboxed (reported, not counted as a fail without --strict): run 1 holds, run 2 holds
 - S with --strict: the same cover-display letterbox is counted as a fail on every folded step, and the blocked rotation as an orientation-lock fail: run 1 holds, run 2 holds
+- T1 (Fossify Notes): all 22 steps were exercised, no check failed, and the same process was alive after every step: run 1 holds, run 2 holds
+- T2 (Unitto): all 22 steps were exercised, no check failed, and the same process was alive after every step: run 1 holds, run 2 holds
+- T2: the app's bounds equal the display or its window on every step (letterbox check passes on all 22): run 1 holds, run 2 holds
+- T3 (Obtainium): all 22 steps were exercised, no check failed, and the same process was alive after every step: run 1 holds, run 2 holds
+- T3: the app's bounds equal the display or its window on every step (letterbox check passes on all 22): run 1 holds, run 2 holds
+- T4 (LocalSend): all 22 steps were exercised, no check failed, and the same process was alive after every step: run 1 holds, run 2 holds
+- T4: the app's bounds equal the display or its window on every step (letterbox check passes on all 22): run 1 holds, run 2 holds
+- T5 (Markor): all 22 steps were exercised, no check failed, and the same process was alive after every step: run 1 holds, run 2 holds
+- T5: the app's bounds equal the display or its window on every step (letterbox check passes on all 22): run 1 holds, run 2 holds
+- T1: the letterbox check passes on 18 steps and answers cannot-judge on steps 3, 5, 9 and 10. There the bounds fill the display, but the screenshot of the white note page counts as "(almost) one flat colour". The app is drawn correctly in those pictures; this is a weak spot of the check: run 1 holds, run 2 holds
+- T1: the typed token was read back from the note field (found by its resource id) after every step where state continuity was judged: run 1 holds, run 2 holds
+- T2: the token could not be read back from the calculator field, so state continuity is cannot-judge on every step (the screenshots show the digits kept; the tool cannot see that): run 1 holds, run 2 holds
+- T3: no text field or list was exposed on the first screen (the app's welcome dialog is open), so state continuity is cannot-judge on every step: run 1 holds, run 2 holds
+- T3: installed with -g, no other app's window had focus after launch: run 1 holds, run 2 holds
+- T4: state continuity is cannot-judge on every step; on most steps `uiautomator dump` itself failed ("could not get idle state": the first screen has an animation that never stops): run 1 holds, run 2 holds
+- T5: state continuity is cannot-judge on every step (the first screen is the app's introduction pages): run 1 holds, run 2 holds
 <!-- expectations:end -->
 
-Read these with the caveats in [`examples/README.md`](examples/README.md): the subjects were written to
-trigger these findings, the one app not written for this tool (F) did not draw on this emulator, and two runs
-is a small sample.
+Read these with the caveats in [`examples/README.md`](examples/README.md): subjects A to S were written to
+trigger these findings, and two runs is a small sample.
+
+About the third-party rows. They say what was observed for one version of each app on this one emulator image.
+They are not statements about whether an app meets Google's rule.
+
+- No check failed on any of the five. The run 1 screenshots of all five were looked at by hand, step by step;
+  no step was found where a check answered `pass` or `fail` against what the picture shows.
+- In four steps of Fossify Notes the letterbox check answered `cannot-judge` although the app fills the
+  display and is drawn correctly: its white page with one line of text counts as "(almost) one flat colour".
+  That is a weak spot of the screenshot scan and is not fixed in this version.
+- Only one of the five (Fossify Notes, whose first screen is a text field) gave the state check something to
+  look at. For the other four it answered `cannot-judge` on every step: a calculator field whose text is not
+  readable through accessibility, a welcome dialog, a screen with no input whose animation keeps `uiautomator`
+  from taking a dump, an introduction pager. So for
+  third-party apps the typed-text check has been seen to pass on one app and has never been seen to fail; the scroll
+  check has not been exercised at all. The fail path is shown only by subjects D and E2, which were built to
+  fail.
+- For Unitto the screenshots show the typed digits still there after every step while the tool says
+  `cannot-judge`. That is the tool not seeing something, not a wrong verdict.
+- Markor is the one app where the first version would have been wrong: the system flags its bounds as
+  letterboxed with reason `DISPLAY_CUTOUT` on every fullscreen step, although the bounds are the whole
+  display. Version 0.1.0 counted that flag as a letterbox (seen in the phone run and with the preinstalled
+  Clock app; for Markor it is read from the code, 0.1.0 was not run on it). Version 0.2.0 reports the bounds
+  as filling and lists the cutout strip under "Worth a look".
+- These runs changed the tool: the first try of Obtainium had Android's notification-permission dialog on top
+  of the app for the whole run (hence `adb install -g`), and LocalSend's endless animation made every
+  `uiautomator dump` time out (the tool now gives up sooner and says why).
+- F did not draw because of how that APK was built, not because of the emulator: it is an integration-test
+  build whose Dart entry point is the Flutter tool's test listener, and it waits for a test host that is not
+  there. It stays in the examples as a recorded case of "the app never drew".
 
 Two things these runs turned up that are worth knowing on their own, both on this one emulator image only:
 
@@ -176,20 +246,31 @@ Two things these runs turned up that are worth knowing on their own, both on thi
   saved so a person can look.
 - **Screens other than the first one.** The tool does not navigate.
 - **State other than typed text and scroll position**: media playback position, selection, navigation stack.
-- **Apps that expose nothing to accessibility.** If `uiautomator` sees no text field and no list, state
-  continuity is `cannot-judge`.
-- **Real hardware.** An emulator has no real hinge, no Samsung or other OEM window policies, and this image
-  has the same density on both displays.
-- **Other Android versions.** Only Android 17 (API 37) was run. On Android 16 and later the system ignores
-  orientation locks on large displays for apps that target API 36 or higher, so a lock that letterboxes on
-  Android 15 can look fine here. `--compat-disable UNIVERSAL_RESIZABLE_BY_DEFAULT` approximates the older
-  behaviour on a new image; an older image would be the real test and was not tried.
+- **Apps that expose nothing to accessibility, or never stop animating.** If `uiautomator` sees no text field
+  and no list, or cannot take a dump because the screen never goes idle, state continuity is `cannot-judge`.
+  That was the outcome for four of the five third-party apps tried.
+- **Anything behind a dialog.** An app's own first-run dialog, or a system overlay such as Android's "Viewing
+  full screen" hint, stays where it is; the tool does not dismiss anything. A permission dialog is avoided by
+  installing with `-g`, and a foreign Activity on top after launch is reported, but an overlay that is not an
+  Activity is not detected.
+- **Real foldables.** An emulator has no real hinge, no Samsung or other OEM window policies, and this image
+  has the same density on both displays. The one phone run was on a slab phone, where the fold steps are "not
+  exercised".
+- **Other Android versions.** The committed runs are all on Android 17 (API 37). On Android 16 and later the
+  system ignores orientation locks on large displays for apps that target API 36 or higher, so a lock that
+  letterboxes on Android 15 can look fine here. `--compat-disable UNIVERSAL_RESIZABLE_BY_DEFAULT` approximates
+  the older behaviour on a new image; an older foldable image would be the real test and was not tried. The
+  Android 13 phone run found two places where `dumpsys` prints something else than on Android 17 (fixed); there
+  may be more.
 - **Split-screen with a second app, and desktop windowing.** No working `adb` command was found for either on
   the tested image. Split-screen is entered with one app only.
-- **Paths in the tool that were never run on a device:** a target given as a package name instead of an APK
-  (a run on the preinstalled Clock app was started and cut short when the host went to sleep); an emulator
-  without fold states (the code marks fold steps "not exercised", untested); the `cmd device_state` fallback
-  for folding; `--allow-physical`; an ANR; an app in size-compatibility mode.
+- **Paths in the tool that were never run on a device:** an emulator without fold states; the
+  `cmd device_state` fallback for folding; an ANR; an app in size-compatibility mode; a failed restore (the
+  warning that something is still changed is only unit-tested); SIGHUP.
+- **Paths that were run, but left no report in this repository** (see
+  [`examples/README.md`](examples/README.md), "Runs that are not committed"): a package name as target (the
+  preinstalled Clock app, complete run); Ctrl-C and `kill` in the middle of a run; `--skip`; `--no-grant` and
+  `--keep-installed`; version 0.1.0 with `--allow-physical` on a Pixel 4a.
 - **Linux, Windows, x86 emulators, physical foldables, CI runners.** Not run. The GitHub Actions file in
   `examples/` is an untested starting point.
 

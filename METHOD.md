@@ -4,16 +4,28 @@ This file says exactly what hingeprobe does to the device, what each check
 looks at, and where each check is known to be wrong. Read it before you trust
 a result in either direction.
 
-Everything below was observed on one setup: Android Emulator 36.5.10, system
-image `android-37.0/google_apis_playstore_ps16k/arm64-v8a` (Android 17, API
-37), device profile `pixel_9_pro_fold`, on an Apple-silicon Mac. Other images
-and real devices may print different `dumpsys` text. The parsers are tested
-only against output recorded from that setup (`tests/fixtures/`).
+Unless a line says otherwise, everything below was observed on one setup:
+Android Emulator 36.5.10, system image
+`android-37.0/google_apis_playstore_ps16k/arm64-v8a` (Android 17, API 37),
+device profile `pixel_9_pro_fold`, on an Apple-silicon Mac. Other images and
+real devices may print different `dumpsys` text. The parsers are tested
+against output recorded from that setup, plus three `ActivityRecord` dumps
+from one run on a Pixel 4a with Android 13 (`tests/fixtures/`,
+`activity_api33_*`). That phone run showed two differences from Android 17
+which are handled now: a `}` after the class name in `ActivityRecord{...}`,
+and a task that `am stack list` did not report while in split-screen.
 
 ## 1. What is run on the device
 
 hingeprobe sends adb commands only. It installs nothing besides your APK and
 puts no test code inside the app.
+
+Install: `adb install -r -t -g <apk>`. `-g` grants the runtime permissions
+the manifest declares, so that the system's permission dialog does not cover
+the app (one of the third-party apps in `examples/` asks for notification
+permission at first start; without `-g` the dialog was in every screenshot).
+`--no-grant` leaves `-g` out. If another app's Activity is focused right
+after launch anyway, the launch step says so.
 
 Setup: `input keyevent KEYCODE_WAKEUP`, `wm dismiss-keyguard`,
 `svc power stayon true`, `logcat -c`, optional `am compat enable|disable`,
@@ -25,8 +37,10 @@ Seeding (once after launch, and again after any step that lost state):
    in `EditText` and that belongs to the app's package.
 2. `input tap` its centre, `input text hp48213`, and if `dumpsys input_method`
    says `mInputShown=true`, `input keyevent KEYCODE_BACK` to hide the keyboard.
-3. Dump again and confirm the token can be read back. If not, text continuity
-   is `cannot-judge` for the whole run.
+3. Dump again and confirm the token can be read back from a text field (the
+   same string in a label or list row does not count). If not, text
+   continuity is `cannot-judge` for the whole run. The field's resource id,
+   when it has one, and the number of text fields on screen are remembered.
 4. Find the largest `scrollable="true"` node that has labelled children,
    remember the labels now visible (the "top" set), then `input swipe` upward
    inside it up to five times until none of the top labels is visible. The
@@ -37,12 +51,12 @@ The transition matrix (22 steps including the launch):
 | Steps | Command | Verified by |
 |---|---|---|
 | Rotate to 90 / 0 / 270 | `wm user-rotation lock <n>` | `mCurrentRotation` in `dumpsys window displays` |
-| Fold, unfold | `adb emu fold`, `adb emu unfold` (falls back to `cmd device_state state <id>`) | `cmd device_state print-state` equals CLOSED / OPENED **and** the display's natural size changed |
-| Half-open | `adb emu posture 2` | device state HALF_OPENED |
-| Density change (extra) | `wm density <+15%>`, `wm density reset` | density in `dumpsys window displays` |
-| Split-screen | `dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage <task> 1` | Activity windowing mode `multi-window` and bounds under 90% of the display |
-| Freeform | `settings put global enable_freeform_support 1`, restart with `am start --windowingMode 5` | windowing mode `freeform` |
-| Freeform resize | `am task resize <task> l t r b` | task bounds in `am stack list` |
+| Fold, unfold | `adb emu fold`, `adb emu unfold` (falls back to `cmd device_state state <id>`) | `cmd device_state print-state` equals CLOSED / OPENED, it was a different state before, **and** the display's natural size changed |
+| Half-open | `adb emu posture 2` | device state HALF_OPENED, and it was a different state before |
+| Density change (extra) | `wm density <+15%>`, `wm density reset` | density in `dumpsys window displays` is the wanted one and differs from before |
+| Split-screen | `dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage <task> 1` | Activity windowing mode `multi-window`, bounds under 90% of the display, Activity on screen |
+| Freeform | `settings put global enable_freeform_support 1`, restart with `am start --windowingMode 5` | windowing mode `freeform` and the Activity on screen (resumed, or paused and visible) |
+| Freeform resize | `am task resize <task> l t r b` | task bounds in `am stack list`, Activity on screen |
 | Second app | `am start -n com.android.settings/.Settings --windowingMode 5` | Settings is the resumed activity and the app is still visible |
 
 Order: rotate unfolded, fold, rotate folded, unfold, half-open, open, then the
@@ -72,6 +86,14 @@ was already in the wanted state, so the command changed nothing (for example
 refuses while the app asks for a fixed orientation is marked **blocked by
 app** (see 2d).
 
+**Freeform on a phone.** On the Pixel 4a (Android 13) `am start
+--windowingMode 5` produced an ActivityRecord in mode `freeform` that was
+stopped and never shown. The first version of the tool called that step
+verified. Now the Activity must be on screen; if it is not, the step is not
+exercised and the app is started again in fullscreen. In the two phone runs
+the system left the app in different states afterwards (stopped in one,
+back in fullscreen in the other); why they differed was not found.
+
 After every command the tool polls display size, rotation, device state, app
 bounds, Activity state and pid until two reads 0.7 s apart agree (12 s limit),
 then waits `--settle` seconds (default 1.5).
@@ -83,8 +105,15 @@ step. So every fold step also puts the app through stop and start. That is
 harsher than a fold with "continue using apps on fold" switched on.
 
 At the end the tool stops the app, resets density, rotation, device-state
-override and compat overrides, and puts back the three settings it changed
-(`accelerometer_rotation`, `user_rotation`, `enable_freeform_support`).
+override and compat overrides, goes back to the fold state it found, and
+puts back the four settings it changed (`accelerometer_rotation`,
+`user_rotation`, `enable_freeform_support`, `stay_on_while_plugged_in`). It
+then reads density override, fold state, rotation mode and those settings
+again and prints a warning for anything that is not as it was found. The
+same happens after Ctrl-C, `kill` (SIGTERM) or a closed terminal (SIGHUP); a
+second signal during the restore is ignored. An APK that was not on the
+device before the run is uninstalled (`--keep-installed` leaves it). An app
+that was already installed is replaced by `install -r` and left in place.
 
 ## 2. The oracles
 
@@ -102,7 +131,9 @@ Only `fail` changes the exit code.
   only the main process name is followed.
 - False negatives: a crash in a second process; a crash whose log lines fell
   out of the logcat buffer; an ANR (the ANR patterns have **not** been checked
-  against a real ANR, only crashes were recorded).
+  against a real ANR, only crashes were recorded). If logcat returns no
+  parsable line at all for a step, the result is still `pass` on the pid alone
+  and the summary says that the log could not be checked.
 
 ### (b) Activity recreated
 
@@ -123,6 +154,17 @@ Only `fail` changes the exit code.
   screenshot.
 - Fail: the system flags the bounds as letterboxed, or the Activity is smaller
   than its task by more than 2 px, or the window is smaller than the Activity.
+- Display cutout: with `letterboxReason=DISPLAY_CUTOUT` and Activity bounds
+  equal to the display, the system only keeps the window out of the camera
+  cutout (seen in landscape on the folded cover display, on the Pixel 4a,
+  and in every fullscreen step of third-party example T5 on the inner
+  display). That is the app's cutout mode, so it is a `pass` with the reason
+  named in the summary, and the steps are listed under "Worth a look". The
+  first version reported it as a letterbox.
+- In a window (split-screen, freeform) the app is compared with its task. If
+  `am stack list` gives no bounds for that task the result is `cannot-judge`.
+  The first version compared with the whole display instead, which made a
+  correct split-screen half look letterboxed in the Pixel 4a run.
 - Small displays: if the letterbox is on a fullscreen display under 600dp
   smallest width (the folded cover screen of the tested profile is sw443dp),
   the result is `cannot-judge` and listed under "Worth a look"; `--strict`
@@ -145,6 +187,10 @@ Only `fail` changes the exit code.
   app is using it.
 - False positives: none known for the bounds check. An app that is legitimately
   not resizable (a game) is still reported as letterboxed.
+- `cannot-judge` where a `pass` was due: a correctly drawn screen that is
+  almost one colour. Third-party example T1 (a white note page with one line
+  of text) gets "screenshot is (almost) one flat colour" in 4 of its 22 steps,
+  and subject D in 2.
 - False negatives: an app that fills its window but draws its own content in a
   narrow column gets `cannot-judge` at best. Stretched or clipped layouts are
   not detected at all. The `mInSizeCompatModeForBounds` path has not been seen
@@ -166,7 +212,10 @@ Only `fail` changes the exit code.
   a phone-sized screen is allowed); with `--strict` it is a fail. On a larger
   display it is a fail.
 - "Set at runtime, not in the manifest" is said when the runtime request is
-  fixed and the manifest declares none.
+  fixed and the manifest entry of the Activity that is on top (not of the
+  launcher Activity, which can be a splash screen; an activity-alias is
+  followed to its target) declares none. With a package-name target there is
+  no manifest, and the report does not say where the lock comes from.
 - False positives: "blocked by app" is inferred, not proven: the tool does not
   check that the display would have rotated without the app. A launcher or
   system policy that pins the outer display would look the same.
@@ -179,8 +228,13 @@ Only `fail` changes the exit code.
 ### (e) State continuity
 
 - Reads: the `uiautomator` tree after the step.
-- Typed text: pass if the token is anywhere in the app's nodes; fail if an
-  editable field is present without it; `cannot-judge` if neither.
+- Typed text: pass if the token is in a text field of the app. Fail if it is
+  not and the field that was typed into is in the tree: the field with the
+  remembered resource id, or, when fields have no ids (Flutter, React
+  Native), at least as many fields as were on screen when the token was
+  typed. `cannot-judge` if there is no field, the field with that id is
+  missing, or fewer fields are in the tree than before (the typed one may be
+  scrolled out or covered).
 - Scroll: pass if any anchor label is still visible; fail if none is and a
   label that had been scrolled out is visible again; `cannot-judge` otherwise.
 - After a fail the tool types and scrolls again so the next step is judged on
@@ -190,8 +244,12 @@ Only `fail` changes the exit code.
   disabled, a canvas or game UI, or a screen with no input lands here. The
   tool never guesses.
 - False positives: an app that clears a search box on purpose when the layout
-  changes; a list that re-sorts or refreshes from the network between steps;
-  a field that rejects the token (number-only inputs, input masks).
+  changes; a list that re-sorts or refreshes from the network between steps.
+- No verdict where one was possible by eye: a field that filters the token
+  (number-only inputs, input masks) or does not expose its text to
+  accessibility. Both happened with the calculator field of Unitto: the
+  screenshots show the digits kept on every step, the tool says
+  `cannot-judge`.
 - False negatives: a list that jumps a little but stays in the scrolled area
   still passes ("rough" position only); state that is not text or scroll
   (selection, playback position, form validation, navigation stack) is not
@@ -209,9 +267,16 @@ Only `fail` changes the exit code.
 - Never a fail. A declared restriction gives `cannot-judge`, because whether
   it bites depends on `targetSdkVersion` and the OS, which the dynamic steps
   observe directly. For a static gate use a static tool (see README, prior art).
+- A launcher `activity-alias` is followed to its target Activity, and one
+  note is written per target (an app with twenty selectable launcher icons
+  has twenty aliases of one Activity).
 - Limits: only reads the base APK (not app bundles or split APKs); resource
   references (`@bool/...`) are not resolved; `minAspectRatio` read through the
-  built-in parser relies on the attribute name being in the string pool.
+  built-in parser relies on the attribute name being in the string pool. The
+  `configChanges` note is about the launcher Activity; when that is a splash
+  screen which starts another Activity, the note describes the splash screen.
+  A restriction on any Activity is listed, also one the run never opens (a
+  widget configuration screen, for example).
 
 ## 3. Roll-up to Google's test IDs
 
@@ -236,6 +301,18 @@ published a test procedure in this detail, and has not said how Play will
 judge Tier 3.
 
 ## 4. Known gaps in the matrix
+
+- Nothing on screen is dismissed. An app's own first-run dialog stays open for
+  the whole run and only what is in front is tested (third-party example T3).
+  A system overlay that is not an Activity, such as the "Viewing full screen"
+  hint Android shows over an immersive app, is not detected at all (T5). A
+  permission dialog is avoided by `install -g` and, when another app's
+  Activity has focus after launch, the launch step and the report say so (seen
+  once, in a run with `--no-grant` that is not committed).
+- `uiautomator dump` needs an idle screen. An app with an animation that never
+  ends makes every dump fail after several seconds (T4). After the first call
+  in which all three attempts failed, later calls try once; the state check
+  then answers `cannot-judge` and quotes what the device said.
 
 - The first time an app is letterboxed, Android shows a "See and do more"
   education dialog over it. The tool does not dismiss it, so it is in the
