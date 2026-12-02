@@ -89,6 +89,61 @@ class StaticOracle(unittest.TestCase):
         self.assertEqual(oracles.static_oracle(None)["status"], "cannot-judge")
 
 
+def _el(tag, attrs=None, children=()):
+    return {"tag": tag, "attrs": attrs or {}, "children": list(children)}
+
+
+def _launcher_filter():
+    return _el("intent-filter", {}, [_el("action", {"name": "android.intent.action.MAIN"}),
+                                     _el("category", {"name": "android.intent.category.LAUNCHER"})])
+
+
+class RunningActivity(unittest.TestCase):
+    """Which manifest entry belongs to the Activity that is on top.
+
+    The tree below is written by hand in the shape both parsers produce. It
+    mirrors a layout seen in a real app (Fossify Notes 1.7.0): the launcher
+    entries are activity-aliases of a splash Activity, which starts a main
+    Activity; a third Activity is locked to portrait."""
+
+    def setUp(self):
+        self.man = m.summarise(_el("manifest", {"package": "org.example.app"}, [
+            _el("application", {}, [
+                _el("activity", {"name": ".Splash"}),
+                _el("activity", {"name": "org.example.app.Main", "configChanges": 0x0480}),
+                _el("activity", {"name": ".Widget", "screenOrientation": 1}),
+                _el("activity-alias", {"name": ".Splash.Red", "targetActivity": ".Splash"}, [_launcher_filter()]),
+                _el("activity-alias", {"name": ".Splash.Blue", "targetActivity": ".Splash"}, [_launcher_filter()]),
+            ])]), "test")
+
+    def test_orientation_of_the_activity_on_top(self):
+        f = m.activity_orientation
+        self.assertEqual(f(self.man, "org.example.app/.Main"), "unspecified")
+        self.assertEqual(f(self.man, "org.example.app/org.example.app.Widget"), "portrait")
+        self.assertEqual(f(self.man, "org.example.app/.Splash.Red"), "unspecified")   # alias -> target
+
+    def test_unknown_is_none_not_unspecified(self):
+        f = m.activity_orientation
+        self.assertIsNone(f(None, "org.example.app/.Main"))            # package-name target, no APK
+        self.assertIsNone(f(self.man, "org.example.app/.NotListed"))
+        self.assertIsNone(f(self.man, None))
+
+    def test_aliases_give_one_launcher_note(self):
+        r = oracles.static_oracle(self.man)
+        notes = [n for n in r["evidence"]["notes"] if "configChanges" in n]
+        self.assertEqual(len(notes), 1, notes)
+        self.assertTrue(notes[0].startswith("Splash "))
+        self.assertEqual(r["evidence"]["launcher_activity"]["name"], "org.example.app.Splash")
+
+    def test_runtime_lock_only_called_in_code_for_an_undeclared_activity(self):
+        # nothing fixed was seen on an Activity without a manifest orientation
+        r = oracles.static_oracle(self.man, ["SCREEN_ORIENTATION_PORTRAIT"], runtime_in_code=[])
+        self.assertFalse(any("not in the manifest" in n for n in r["evidence"]["notes"]))
+        r = oracles.static_oracle(self.man, ["SCREEN_ORIENTATION_PORTRAIT"],
+                                  runtime_in_code=["SCREEN_ORIENTATION_PORTRAIT"])
+        self.assertTrue(any("not in the manifest" in n for n in r["evidence"]["notes"]))
+
+
 class Decoding(unittest.TestCase):
     def test_config_changes(self):
         self.assertEqual(m.decode_config_changes(0x0480), ["orientation", "screenSize"])

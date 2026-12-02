@@ -83,6 +83,52 @@ class Letterbox(unittest.TestCase):
         self.assertIn("below the 600dp", r["summary"])
         self.assertEqual(o.letterbox_oracle(s, strict=True)["status"], "fail")
 
+    def test_display_cutout_inset_is_not_a_letterbox(self):
+        # Preinstalled Clock on the Android 17 emulator, folded and rotated
+        # to landscape: mBounds is the whole 2424x1080 display, the window
+        # starts 152 px in (cutout), and the system reports
+        # areBoundsLetterboxed=true with reason DISPLAY_CUTOUT.
+        pkg = "com.google.android.deskclock"
+        act = p.parse_activity(fx("device", "activity_clock_folded_landscape_cutout.txt"), pkg)
+        self.assertTrue(act["bounds_letterboxed"])
+        self.assertEqual(act["letterbox_reason"], "DISPLAY_CUTOUT")
+        s = {"display": {"cur": (2424, 1080), "density": 390}, "activity": act,
+             "task": {"bounds": (0, 0, 2424, 1080)}, "window": {"frame": (152, 0, 2424, 1080)}, "pid": 4642}
+        for strict in (False, True):
+            r = o.letterbox_oracle(s, strict=strict)
+            self.assertEqual(r["status"], "pass", r["summary"])
+            self.assertIn("DISPLAY_CUTOUT", r["summary"])
+
+    def test_display_cutout_on_android_13_phone(self):
+        # Subject C on a Pixel 4a (Android 13) in landscape: same flag, same reason.
+        act = p.parse_activity(fx("device", "activity_api33_landscape_cutout.txt"), PKG)
+        self.assertEqual(act["bounds"], (0, 0, 2340, 1080))
+        s = {"display": {"cur": (2340, 1080), "density": 440}, "activity": act,
+             "task": {"bounds": (0, 0, 2340, 1080)}, "window": {"frame": (136, 0, 2340, 1080)}, "pid": 1}
+        self.assertEqual(o.letterbox_oracle(s, strict=True)["status"], "pass")
+
+    def test_android_13_split_without_task_bounds_is_not_a_fail(self):
+        # Pixel 4a run of subject C: in split-screen the task was not found
+        # in `am stack list`. The old code compared the half with the whole
+        # display and reported a letterbox.
+        act = p.parse_activity(fx("device", "activity_api33_split_c.txt"), PKG)
+        self.assertEqual((act["windowing_mode"], act["bounds"]), ("multi-window", (0, 1184, 1080, 2340)))
+        s = {"display": {"cur": (1080, 2340), "density": 440}, "activity": act, "task": None,
+             "window": {"frame": (0, 1184, 1080, 2340)}, "pid": 1}
+        self.assertEqual(o.letterbox_oracle(s)["status"], "cannot-judge")
+        s["task"] = {"bounds": (0, 1184, 1080, 2340)}          # as in the run of subject D
+        self.assertEqual(o.letterbox_oracle(s)["status"], "pass")
+
+    def test_window_without_task_bounds_is_cannot_judge(self):
+        # freeform window, but `am stack list` gave nothing for the task:
+        # comparing the window with the whole display would always "fail"
+        s = snap("window_displays_unfolded_rot0.txt", "activity_freeform_wide_c.txt",
+                 windows="window_windows_freeform.txt")
+        self.assertIsNone(s["task"])
+        r = o.letterbox_oracle(s)
+        self.assertEqual(r["status"], "cannot-judge", r["summary"])
+        self.assertIn("task", r["summary"])
+
     def test_bars_in_screenshot_only_is_cannot_judge(self):
         # real fullscreen state, combined with the real pillarboxed picture:
         # bounds say "fills", pixels say "bars" -> the tool must not guess
@@ -141,6 +187,17 @@ class OrientationLock(unittest.TestCase):
         r = o.orientation_oracle(s, s, {"kind": "fold", "verified": True}, "portrait", strict=True)
         self.assertEqual(r["status"], "pass")
         self.assertFalse(r["evidence"]["lock_set_in_code"])
+
+    def test_lock_origin_unknown_without_a_manifest(self):
+        # package-name target: no manifest was read, so the tool must not say
+        # where the lock comes from
+        before = snap("window_displays_unfolded_rot0.txt", "activity_fullscreen_c.txt")
+        after = snap("window_displays_b_letterboxed_compat.txt", "activity_b_letterboxed_compat.txt",
+                     stack="am_stack_list_b_letterboxed_compat.txt")
+        r = o.orientation_oracle(before, after, {"kind": "rotate", "verified": True}, None)
+        self.assertEqual(r["status"], "fail")
+        self.assertNotIn("not in the manifest", r["summary"])
+        self.assertIsNone(r["evidence"]["lock_set_in_code"])
 
     def test_blocked_rotation_on_small_display(self):
         # folded (sw443dp): display refused to rotate, app requests portrait
@@ -245,6 +302,40 @@ class Continuity(unittest.TestCase):
                 "visible": ["Row %d" % i for i in range(60, 75)],
                 "anchors": ["Row %d" % i for i in range(60, 75)]}
         self.assertEqual(o.continuity_oracle(seed, nodes)["evidence"]["scroll_status"], "fail")
+
+    def test_token_outside_a_text_field_is_not_a_pass(self):
+        # Recorded screen of subject C, changed in the test: the field is
+        # emptied and the token is put into a list row instead (as a saved
+        # note or a search history would show it).
+        nodes = ui("subject_c_seeded_fullscreen.xml")
+        field = p.editable_nodes(nodes)[0]
+        self.assertIn("hp48213", field["text"])
+        field["text"] = ""
+        row = next(n for n in nodes if n["scroll_parent"] is not None and not n["editable"] and p.node_label(n))
+        row["text"] = "hp48213"
+        r = o.continuity_oracle(dict(self.SEED, field_count=1, field_rid=""), nodes)
+        self.assertEqual(r["evidence"]["text_status"], "fail")
+        self.assertIn("outside any text field", r["evidence"]["text"])
+
+    def test_fewer_fields_than_before_is_cannot_judge(self):
+        # Subject D after the fold shows one empty field. If two fields had
+        # been on screen when the token was typed, the empty one may be the
+        # other field, with the typed one scrolled out or covered.
+        nodes = ui("subject_d_after_fold_state_lost.xml")
+        self.assertEqual(len(p.editable_nodes(nodes)), 1)
+        r = o.continuity_oracle(dict(self.SEED, field_count=2, field_rid=""), nodes)
+        self.assertEqual(r["evidence"]["text_status"], "cannot-judge")
+        self.assertIn("1 of the 2", r["evidence"]["text"])
+        r = o.continuity_oracle(dict(self.SEED, field_count=1, field_rid=""), nodes)
+        self.assertEqual(r["evidence"]["text_status"], "fail")
+
+    def test_field_with_another_resource_id_is_not_blamed(self):
+        nodes = ui("subject_d_after_fold_state_lost.xml")
+        p.editable_nodes(nodes)[0]["rid"] = "app:id/search"
+        r = o.continuity_oracle(dict(self.SEED, field_count=1, field_rid="app:id/note"), nodes)
+        self.assertEqual(r["evidence"]["text_status"], "cannot-judge")
+        r = o.continuity_oracle(dict(self.SEED, field_count=1, field_rid="app:id/search"), nodes)
+        self.assertEqual(r["evidence"]["text_status"], "fail")
 
     def test_field_gone_is_cannot_judge(self):
         # the Settings window has no trace of our token or field

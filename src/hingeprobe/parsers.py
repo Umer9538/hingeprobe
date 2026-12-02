@@ -150,7 +150,9 @@ def parse_activity(text: str, package: str) -> Optional[Dict]:
     found = []
     for block in activity_blocks(text):
         head = block.splitlines()[0]
-        m = re.search(r"ActivityRecord\{(\w+) u(\d+) ([^\s/]+)/(\S+) t(-?\d+)\}", head)
+        # Android 13 prints "ActivityRecord{id u0 pkg/.Cls} t12}", Android 17
+        # "ActivityRecord{id u0 pkg/.Cls t12}": the brace after the class is optional.
+        m = re.search(r"ActivityRecord\{(\w+) u(\d+) ([^\s/]+)/([^\s}]+)\}? t(-?\d+)\}", head)
         if not m or m.group(3) != package:
             continue
         rec = {
@@ -212,14 +214,14 @@ def parse_activity(text: str, package: str) -> Optional[Dict]:
 def parse_resumed(text: str) -> Dict:
     """Which activities the system reports as resumed / focused."""
     out = {"top_resumed": None, "resumed": [], "focused_app": None}
-    m = re.search(r"topResumedActivity=ActivityRecord\{\w+ u\d+ (\S+) t-?\d+\}", text)
+    m = re.search(r"topResumedActivity=ActivityRecord\{\w+ u\d+ ([^\s}]+)\}? t-?\d+\}", text)
     if m:
         out["top_resumed"] = m.group(1)
-    out["resumed"] = re.findall(r"(?m)^\s*ResumedActivity: ?ActivityRecord\{\w+ u\d+ (\S+) t-?\d+\}", text)
+    out["resumed"] = re.findall(r"(?m)^\s*ResumedActivity: ?ActivityRecord\{\w+ u\d+ ([^\s}]+)\}? t-?\d+\}", text)
     if out["resumed"]:
         # the display-level "ResumedActivity:" line names the focused app
         out["top_resumed"] = out["resumed"][-1]
-    m = re.search(r"mFocusedApp=ActivityRecord\{\w+ u\d+ (\S+) t-?\d+\}", text)
+    m = re.search(r"mFocusedApp=ActivityRecord\{\w+ u\d+ ([^\s}]+)\}? t-?\d+\}", text)
     if m:
         out["focused_app"] = m.group(1)
     return out
@@ -355,6 +357,7 @@ def parse_ui(xml_text: str, package: Optional[str] = None) -> Optional[List[Dict
                 "enabled": a.get("enabled") == "true",
                 "editable": cls.endswith("EditText") or cls.endswith("AutoCompleteTextView"),
                 "package": a.get("package", ""),
+                "rid": a.get("resource-id", ""),
                 "scroll_parent": scroll_parent,
             }
             nodes.append(node)
@@ -378,6 +381,14 @@ def node_label(node: Dict) -> str:
 
 def editable_nodes(nodes: List[Dict]) -> List[Dict]:
     return [n for n in nodes if n["editable"] and n["enabled"] and n["bounds"]]
+
+
+def field_with(nodes: List[Dict], token: str) -> Optional[Dict]:
+    """The first editable field whose text contains `token`, or None."""
+    for n in editable_nodes(nodes):
+        if token and token in n["text"]:
+            return n
+    return None
 
 
 def main_scrollable(nodes: List[Dict]) -> Optional[int]:

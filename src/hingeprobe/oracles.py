@@ -121,6 +121,12 @@ def letterbox_oracle(after: Dict, strict: bool = False) -> Dict:
           "screenshot_bars": bars}
     if not act or not act.get("bounds") or not cont:
         return result(CANNOT, "no bounds for the app in dumpsys", **ev)
+    if act.get("windowing_mode") != "fullscreen" and not (after.get("task") or {}).get("bounds"):
+        # In a window the app is compared with its task. Without task bounds
+        # the only thing left is the display, and a window is always smaller
+        # than that.
+        return result(CANNOT, "the app is in a %s window and `am stack list` gave no bounds for its task, "
+                      "so there is nothing to compare the app bounds with" % act.get("windowing_mode"), **ev)
     if act.get("state") != "RESUMED" and not act.get("visible"):
         return result(CANNOT, "app is not visible (state %s)" % act.get("state"), **ev)
     ev["reported_drawn"] = act.get("reported_drawn")
@@ -134,7 +140,14 @@ def letterbox_oracle(after: Dict, strict: bool = False) -> Dict:
     ev["fill_ratio"] = round(_area(ab) / float(_area(cont)), 4) if _area(cont) else None
     if act.get("size_compat"):
         return result(FAIL, "app runs in size-compatibility mode", **ev)
-    if act.get("bounds_letterboxed") or not _same((aw, ah), (cw, ch)):
+    # areBoundsLetterboxed is also set when the bounds are the full display
+    # and the app's window is only kept out of the camera cutout
+    # (letterboxReason=DISPLAY_CUTOUT; seen on Android 13 and 17 in
+    # landscape). That is the app's cutout mode, not the orientation,
+    # aspect-ratio or resizability letterbox this check is about.
+    cutout_only = _same((aw, ah), (cw, ch)) and act.get("letterbox_reason") == "DISPLAY_CUTOUT"
+    ev["cutout_inset_only"] = cutout_only
+    if (act.get("bounds_letterboxed") and not cutout_only) or not _same((aw, ah), (cw, ch)):
         if aw < cw - 2 and ah >= ch - 2:
             kind = "pillarboxed (bars left/right)"
         elif ah < ch - 2 and aw >= cw - 2:
@@ -151,7 +164,7 @@ def letterbox_oracle(after: Dict, strict: bool = False) -> Dict:
             return result(CANNOT, msg + _small_display_note(sw), **ev)
         return result(FAIL, msg, **ev)
     frame = ev["window_frame"]
-    if frame and (_size(frame)[0] < aw - 2 or _size(frame)[1] < ah - 2):
+    if frame and not cutout_only and (_size(frame)[0] < aw - 2 or _size(frame)[1] < ah - 2):
         # Only a window that is smaller than the Activity counts. A larger
         # frame is normal: the system extends edge-to-edge windows.
         fw, fh = _size(frame)
@@ -165,8 +178,10 @@ def letterbox_oracle(after: Dict, strict: bool = False) -> Dict:
             return result(CANNOT, "bounds fill the display, but the screenshot shows matching uniform "
                           "bars on opposite edges; this can be an in-app letterbox or simply a plain "
                           "background", **ev)
-    return result(PASS, "app bounds %dx%d fill the %s" % (
-        aw, ah, "display" if act.get("windowing_mode") == "fullscreen" else "window"), **ev)
+    return result(PASS, "app bounds %dx%d fill the %s%s" % (
+        aw, ah, "display" if act.get("windowing_mode") == "fullscreen" else "window",
+        "; the system keeps the window out of the display cutout (letterboxReason=DISPLAY_CUTOUT), "
+        "which is not counted as a letterbox" if cutout_only else ""), **ev)
 
 
 # ------------------------------------------------------------------ (d) ----
@@ -190,9 +205,12 @@ def orientation_oracle(before: Dict, after: Dict, step: Dict, manifest_orientati
           "rotation_happened": step.get("verified")}
     if not act or not disp.get("cur"):
         return result(CANNOT, "no ActivityRecord or display info", **ev)
-    in_code = fixed and (manifest_orientation in (None, "unspecified"))
+    # "Set in code" is only said when the manifest was read and declares no
+    # orientation for this Activity. With no manifest (package-name target)
+    # the origin of the lock is unknown.
+    in_code = fixed and manifest_orientation == "unspecified"
     where = " set at runtime, not in the manifest" if in_code else ""
-    ev["lock_set_in_code"] = bool(in_code)
+    ev["lock_set_in_code"] = bool(in_code) if (manifest_orientation is not None or not fixed) else None
     small = sw is not None and sw < LARGE_SCREEN_SW_DP
     if step.get("kind") == "rotate" and not step.get("verified"):
         if fixed:
@@ -251,15 +269,36 @@ def continuity_oracle(seed: Dict, after_nodes: Optional[List[Dict]]) -> Dict:
         text_status = CANNOT
         ev["text"] = seed.get("text_reason") or "no editable field was found through accessibility"
     else:
-        blob = parsers.all_text(after_nodes)
+        token = seed["token"]
         fields = parsers.editable_nodes(after_nodes)
-        if seed["token"] in blob:
-            text_status, ev["text"] = PASS, "typed text is still on screen"
-        elif fields:
+        rid = seed.get("field_rid") or ""
+        same = [f for f in fields if rid and f.get("rid") == rid]
+        ev["fields_before"], ev["fields_after"] = seed.get("field_count"), len(fields)
+        if parsers.field_with(after_nodes, token) is not None:
+            text_status, ev["text"] = PASS, "typed text is still in a text field"
+        elif not fields:
+            text_status, ev["text"] = CANNOT, "typed text and the field are both absent after the step"
+        elif same:
+            text_status = FAIL
+            ev["text"] = "typed text is gone; the field now reads %r" % same[0]["text"]
+        elif rid:
+            # the field had a resource id and no field with that id is in the tree now
+            text_status = CANNOT
+            ev["text"] = ("the field that was typed into (%s) is not in the UI tree after the step; "
+                          "it may be off screen or covered" % rid)
+        elif len(fields) < (seed.get("field_count") or 1):
+            # Fields carry no id here (Flutter, React Native). With fewer
+            # fields in the tree than before, the one that was typed into may
+            # simply be scrolled out or covered, so an empty neighbour is not
+            # evidence that the text was lost.
+            text_status = CANNOT
+            ev["text"] = ("only %d of the %d text fields seen before are in the UI tree after the step; the "
+                          "one that was typed into may be off screen or covered" % (len(fields), seed["field_count"]))
+        else:
             text_status = FAIL
             ev["text"] = "typed text is gone; the field now reads %r" % fields[0]["text"]
-        else:
-            text_status, ev["text"] = CANNOT, "typed text and the field are both absent after the step"
+        if text_status != PASS and token in parsers.all_text(after_nodes):
+            ev["text"] += "; the token is still shown elsewhere on screen, outside any text field"
 
     # scroll position
     anchors = seed.get("anchors") or []
@@ -291,10 +330,28 @@ def continuity_oracle(seed: Dict, after_nodes: Optional[List[Dict]]) -> Dict:
 
 # ------------------------------------------------------------------ (f) ----
 
-def static_oracle(manifest: Optional[Dict], runtime_orientations: Optional[List[str]] = None) -> Dict:
+def _launcher_note(act: Dict, notes: List[str]) -> None:
+    short = act["name"].split(".")[-1]
+    declared = act.get("configChanges") or []
+    missing = [c for c in ADAPTIVE_CONFIG_CHANGES if c not in declared]
+    if missing:
+        notes.append("%s does not handle configChanges %s, so the system recreates it when "
+                     "those change" % (short, ", ".join(missing)))
+    else:
+        notes.append("%s handles all of %s itself (no recreation on fold/rotate/resize)"
+                     % (short, ", ".join(ADAPTIVE_CONFIG_CHANGES)))
+
+
+def static_oracle(manifest: Optional[Dict], runtime_orientations: Optional[List[str]] = None,
+                  runtime_in_code: Optional[List[str]] = None) -> Dict:
     """Manifest cross-check. Never a fail on its own: what a declared
     restriction does depends on targetSdk and the OS, which the dynamic
-    steps observe directly."""
+    steps observe directly.
+
+    `runtime_orientations` are the requestedOrientation values seen while
+    the launcher Activity itself was on top. `runtime_in_code`, when given,
+    replaces that guess: it lists the fixed requests seen on an Activity
+    whose own manifest entry declares no orientation."""
     if not manifest:
         return result(CANNOT, "no APK was given, so the manifest was not read "
                       "(run with an APK path to enable this check)")
@@ -307,7 +364,20 @@ def static_oracle(manifest: Optional[Dict], runtime_orientations: Optional[List[
             findings.append("application sets %s=%s" % (k, app[k]))
     for name, value in (manifest.get("properties") or {}).items():
         findings.append("declares %s=%s" % (name, value))
+    by_name = {a["name"]: a for a in manifest.get("activities", [])}
+    noted = set()
     for act in manifest.get("activities", []):
+        if act.get("alias_of"):
+            # An activity-alias has no attributes of its own for these; the
+            # target Activity's apply. A launcher alias makes its target the
+            # launcher (apps with selectable icons declare many of them).
+            target = by_name.get(act["alias_of"])
+            if target is not None and act.get("launcher") and not target.get("launcher"):
+                target = dict(target, launcher=True)
+                if target["name"] not in noted:
+                    noted.add(target["name"])
+                    _launcher_note(target, notes)
+            continue
         short = act["name"].split(".")[-1]
         if act.get("screenOrientation") in FIXED_MANIFEST_ORIENTATIONS:
             findings.append("%s sets screenOrientation=%s" % (short, act["screenOrientation"]))
@@ -316,19 +386,18 @@ def static_oracle(manifest: Optional[Dict], runtime_orientations: Optional[List[
         for k in ("maxAspectRatio", "minAspectRatio"):
             if act.get(k) is not None:
                 findings.append("%s sets %s=%s" % (short, k, act[k]))
-        if act.get("launcher"):
-            declared = act.get("configChanges") or []
-            missing = [c for c in ADAPTIVE_CONFIG_CHANGES if c not in declared]
-            if missing:
-                notes.append("%s does not handle configChanges %s, so the system recreates it when "
-                             "those change" % (short, ", ".join(missing)))
-            else:
-                notes.append("%s handles all of %s itself (no recreation on fold/rotate/resize)"
-                             % (short, ", ".join(ADAPTIVE_CONFIG_CHANGES)))
-    launcher = [a for a in manifest.get("activities", []) if a.get("launcher")]
+        if act.get("launcher") and act["name"] not in noted:
+            noted.add(act["name"])
+            _launcher_note(act, notes)
+    launcher = [by_name.get(a.get("alias_of") or "", a) for a in manifest.get("activities", []) if a.get("launcher")]
     man_orient = launcher[0].get("screenOrientation") if launcher else None
-    runtime_fixed = sorted({o for o in (runtime_orientations or []) if parsers.is_fixed_orientation(o)})
-    if runtime_fixed and man_orient in (None, "unspecified"):
+    if runtime_in_code is not None:
+        runtime_fixed = sorted({o for o in runtime_in_code if parsers.is_fixed_orientation(o)})
+        undeclared = True
+    else:
+        runtime_fixed = sorted({o for o in (runtime_orientations or []) if parsers.is_fixed_orientation(o)})
+        undeclared = bool(launcher) and man_orient in (None, "unspecified")
+    if runtime_fixed and undeclared:
         notes.append("runtime orientation request %s is not in the manifest (set in code); a "
                      "manifest-only check would not see it" % ", ".join(runtime_fixed))
     ev = {"source": manifest.get("source"), "target_sdk": manifest.get("target_sdk"),

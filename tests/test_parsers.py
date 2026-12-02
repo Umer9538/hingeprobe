@@ -119,6 +119,30 @@ class ActivityTests(unittest.TestCase):
         self.assertEqual(a["state"], "RESUMED")  # multi-resume: still resumed without focus
 
 
+class Android13ActivityTests(unittest.TestCase):
+    """ActivityRecord text from a Pixel 4a on Android 13 (API 33)."""
+
+    def test_component_has_no_trailing_brace(self):
+        # Android 13 prints "ActivityRecord{8c345d9 u0 pkg/.MainActivity} t1026}"
+        a = p.parse_activity(fx("device", "activity_api33_split_c.txt"), PKG)
+        self.assertEqual(a["component"], PKG + "/.MainActivity")
+        self.assertEqual(a["task_id"], 1026)
+        self.assertEqual(a["windowing_mode"], "multi-window")
+        self.assertIs(a["reported_drawn"], True)
+
+    def test_freeform_task_that_is_never_shown(self):
+        # `am start --windowingMode 5` on a phone: the record says freeform,
+        # but the Activity is stopped and invisible
+        a = p.parse_activity(fx("device", "activity_api33_freeform_not_shown.txt"), PKG)
+        self.assertEqual((a["windowing_mode"], a["state"], a["visible"], a["reported_drawn"]),
+                         ("freeform", "STOPPED", False, False))
+
+    def test_resumed_line_with_android_13_brace(self):
+        r = p.parse_resumed("  ResumedActivity: ActivityRecord{1a2b3c u0 com.android.settings/.Settings} t7}\n"
+                            "  topResumedActivity=ActivityRecord{1a2b3c u0 com.android.settings/.Settings} t7}\n")
+        self.assertEqual(r["top_resumed"], "com.android.settings/.Settings")
+
+
 class TaskAndWindowTests(unittest.TestCase):
     def test_tasks(self):
         tasks = p.parse_tasks(fx("device", "am_stack_list_split.txt"), PKG)

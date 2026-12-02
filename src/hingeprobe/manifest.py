@@ -148,8 +148,12 @@ def summarise(tree: Dict, source: str) -> Dict:
             if name.startswith(".") and package:
                 name = package + name
             cc = at.get("configChanges")
+            target = at.get("targetActivity") or None
+            if target and target.startswith(".") and package:
+                target = package + target
             entry = {
                 "name": name,
+                "alias_of": target if act["tag"] == "activity-alias" else None,
                 "launcher": _is_launcher(act),
                 "screenOrientation": _orientation_name(at.get("screenOrientation")),
                 "resizeableActivity": at.get("resizeableActivity"),
@@ -164,6 +168,28 @@ def summarise(tree: Dict, source: str) -> Dict:
                     out["properties"][name + ":" + mname] = md["attrs"].get("value")
             out["activities"].append(entry)
     return out
+
+
+def activity_orientation(manifest: Optional[Dict], component: Optional[str]) -> Optional[str]:
+    """screenOrientation the manifest declares for a running Activity.
+
+    `component` is "package/class" as dumpsys prints it (the class may be
+    shortened to ".Name"). Returns the declared value, "unspecified" when
+    the Activity is in the manifest without one, and None when it is not
+    known: no manifest was read, or the Activity is not listed in it. An
+    activity-alias is followed to its target."""
+    if not manifest or not component or "/" not in component:
+        return None
+    pkg, cls = component.split("/", 1)
+    if cls.startswith("."):
+        cls = pkg + cls
+    by_name = {a["name"]: a for a in manifest.get("activities", [])}
+    entry = by_name.get(cls)
+    if entry and entry.get("alias_of"):
+        entry = by_name.get(entry["alias_of"])
+    if not entry:
+        return None
+    return entry.get("screenOrientation") or "unspecified"
 
 
 def read_manifest(apk_path: str, aapt2: Optional[str] = "auto") -> Dict:

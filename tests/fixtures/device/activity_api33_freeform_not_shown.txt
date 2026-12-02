@@ -1,0 +1,44 @@
+    * Hist  #0: ActivityRecord{84b4be0 u0 dev.hingeprobe.subject_app/.MainActivity} t1027}
+      packageName=dev.hingeprobe.subject_app processName=dev.hingeprobe.subject_app
+      launchedFromUid=2000 launchedFromPackage=com.android.shell launchedFromFeature=null userId=0
+      app=ProcessRecord{cd2ab55 10140:dev.hingeprobe.subject_app/u0a307}
+      Intent { flg=0x10000000 cmp=dev.hingeprobe.subject_app/.MainActivity }
+      rootOfTask=true task=Task{9ae4a12 #1027 type=standard I=dev.hingeprobe.subject_app/.MainActivity}
+      taskAffinity=null
+      mActivityComponent=dev.hingeprobe.subject_app/.MainActivity
+      baseDir=/data/app/~~86R8aGAqRYrWiOLybduu5A==/dev.hingeprobe.subject_app-AyIdnEfqFSW3GwE5QUzTAg==/base.apk
+      dataDir=/data/user/0/dev.hingeprobe.subject_app
+      stateNotNeeded=false componentSpecified=false mActivityType=standard
+      compat={440dpi} labelRes=0x0 icon=0x7f0a0000 theme=0x7f0c0000
+      mLastReportedConfigurations:
+        mGlobalConfig={1.0 410mcc4mnc [en_US] ldltr sw220dp w220dp h393dp 440dpi smll hdr widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(268, 665 - 873, 1745) mAppBounds=Rect(268, 665 - 873, 1745) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=freeform mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.4229 fontWeightAdjustment=0}
+        mOverrideConfig={1.0 410mcc4mnc [en_US] ldltr sw220dp w220dp h393dp 440dpi smll hdr widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(268, 665 - 873, 1745) mAppBounds=Rect(268, 665 - 873, 1745) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=freeform mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} s.1 fontWeightAdjustment=0}
+      CurrentConfiguration={1.0 410mcc4mnc [en_US] ldltr sw220dp w220dp h393dp 440dpi smll hdr widecg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(268, 665 - 873, 1745) mAppBounds=Rect(268, 665 - 873, 1745) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=freeform mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} s.1 fontWeightAdjustment=0}
+      taskDescription: label="" icon=null iconResource=dev.hingeprobe.subject_app/0 iconFilename=null primaryColor=ff2196f3
+        backgroundColor=ffffffff statusBarColor=0 navigationBarColor=ff000000
+       backgroundColorFloating=ffffffff
+      launchFailed=false launchCount=0 lastLaunchTime=-36s192ms
+      mHaveState=true mIcicle=Bundle[mParcelledData.dataSize=720]
+      state=STOPPED stopped=true delayedResume=false finishing=false
+      keysPaused=false inHistory=true idle=true
+      occludesParent=true noDisplay=false immersive=false launchMode=1
+      frozenBeforeDestroy=false forceNewConfig=false
+      mActivityType=standard
+      mImeInsetsFrozenUntilStartInput=true
+      windows=[Window{1b8ba6c u0 dev.hingeprobe.subject_app/dev.hingeprobe.subject_app.MainActivity}]
+      windowType=2
+      mOccludesParent=true
+      overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      requestedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      mVisibleRequested=false mVisible=false mClientVisible=false reportedDrawn=false reportedVisible=false
+      mAppStopped=true
+      resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+      mLastReportedMultiWindowMode=true mLastReportedPictureInPictureMode=false
+      supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+      configChanges=0x40003fb7
+      neverSandboxDisplayApis=false
+      alwaysSandboxDisplayApis=false
+      areBoundsLetterboxed=false
+      mCameraCompatControlState=hidden
+      mCameraCompatControlEnabled=false
+
