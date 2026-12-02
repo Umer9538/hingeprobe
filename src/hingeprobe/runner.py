@@ -83,6 +83,8 @@ class Runner:
         self.installed_by_run = False      # True when the package was not on the device before
         self.uninstalled: Optional[bool] = None
         self.ui_windows_flag: Optional[bool] = None
+        self.ui_failed = False             # the last dump_ui call got nothing
+        self.ui_error: Optional[str] = None
         os.makedirs(os.path.join(out_dir, "steps"), exist_ok=True)
 
     # ------------------------------------------------------------ helpers ----
@@ -313,7 +315,12 @@ class Runner:
     def dump_ui(self) -> Optional[str]:
         # --windows also returns windows that do not have focus (needed in
         # multi-window); older releases do not know the flag.
-        for flags in ("--windows ", "--windows ", ""):
+        # uiautomator waits for the UI to be idle. A screen that never stops
+        # animating makes every dump fail after several seconds, so once a
+        # call has failed completely, later calls try only once.
+        attempts = ("--windows ", "--windows ", "") if not self.ui_failed else (
+            ("--windows ",) if self.ui_windows_flag is not False else ("",))
+        for flags in attempts:
             if flags and self.ui_windows_flag is False:
                 continue
             out = self.adb.shell("uiautomator dump %s/sdcard/hingeprobe_ui.xml" % flags, record=False, timeout=40)
@@ -322,11 +329,23 @@ class Runner:
                 if "<hierarchy" in xml:
                     if flags:
                         self.ui_windows_flag = True
+                    self.ui_failed, self.ui_error = False, None
                     return xml
             elif flags and self.ui_windows_flag is None and ("nknown" in out.out + out.err or "sage" in out.out + out.err):
                 self.ui_windows_flag = False
+            said = [l.strip() for l in (out.out + "\n" + out.err).splitlines() if l.strip()]
+            self.ui_error = said[-1][:200] if said else "no output"
             self.sleep(1.0)
+        self.ui_failed = True
         return None
+
+    def ui_fail_reason(self) -> str:
+        why = "uiautomator dump failed"
+        if self.ui_error:
+            why += " (device said: %s)" % self.ui_error
+            if "idle" in self.ui_error:
+                why += "; uiautomator needs the screen to stop changing, and an animation that never ends prevents that"
+        return why
 
     def ui_nodes(self):
         xml = self.dump_ui()
@@ -468,7 +487,7 @@ class Runner:
         self.seed.update({"token": None, "text_ok": False, "text_reason": None})
         nodes, _ = self.ui_nodes()
         if nodes is None:
-            self.seed["text_reason"] = "uiautomator dump failed"
+            self.seed["text_reason"] = self.ui_fail_reason()
             return
         fields = parsers.editable_nodes(nodes)
         if not fields:
@@ -505,7 +524,7 @@ class Runner:
         self.seed.update({"scroll_ok": False, "scroll_reason": None, "anchors": []})
         nodes, _ = self.ui_nodes()
         if nodes is None:
-            self.seed["scroll_reason"] = "uiautomator dump failed"
+            self.seed["scroll_reason"] = self.ui_fail_reason()
             return
         idx = parsers.main_scrollable(nodes)
         if idx is None:

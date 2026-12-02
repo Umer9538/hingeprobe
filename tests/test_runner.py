@@ -134,6 +134,28 @@ class Skip(unittest.TestCase):
         self.assertEqual(kinds, set(rn.STEP_KINDS))
 
 
+class UiDump(unittest.TestCase):
+    IDLE = "ERROR: could not get idle state.\n"
+
+    def test_gives_up_faster_after_a_complete_failure(self):
+        r = make({"uiautomator dump": self.IDLE})
+        self.assertIsNone(r.dump_ui())
+        first = len([c for c in r.adb.sent if c.startswith("uiautomator dump")])
+        self.assertIsNone(r.dump_ui())
+        second = len([c for c in r.adb.sent if c.startswith("uiautomator dump")]) - first
+        self.assertEqual((first, second), (3, 1))
+        self.assertIn("could not get idle state", r.ui_fail_reason())
+        self.assertIn("animation", r.ui_fail_reason())
+
+    def test_recovers_when_a_dump_works_again(self):
+        r = make({"uiautomator dump": self.IDLE})
+        r.dump_ui()
+        r.adb.answers["uiautomator dump"] = "UI hierchary dumped to: /sdcard/hingeprobe_ui.xml\n"
+        r.adb.answers["cat /sdcard/hingeprobe_ui.xml"] = "<?xml version='1.0'?><hierarchy rotation=\"0\"></hierarchy>"
+        self.assertIn("<hierarchy", r.dump_ui())
+        self.assertFalse(r.ui_failed)
+
+
 class Install(unittest.TestCase):
     """install_and_resolve with the manifest reader stubbed out (the APK is
     an empty temp file)."""

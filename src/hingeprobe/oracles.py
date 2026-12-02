@@ -70,6 +70,10 @@ def process_oracle(before: Dict, after: Dict, log: Dict) -> Dict:
         return result(FAIL, "process restarted (pid %s -> %s)" % (before["pid"], after["pid"]), **ev)
     if ev["proc_deaths"] or ev["proc_starts"]:
         return result(FAIL, "process death/start logged during this step", **ev)
+    if log.get("lines") == 0:
+        # The pid is evidence on its own, but say that the log half is missing.
+        return result(PASS, "same process (pid %s); logcat returned no lines for this step, so crash and ANR "
+                      "records could not be checked" % after["pid"], **ev)
     return result(PASS, "same process (pid %s), no crash or ANR logged" % after["pid"], **ev)
 
 

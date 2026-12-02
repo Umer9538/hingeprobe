@@ -153,16 +153,29 @@ def cmd_manifest(args) -> int:
     if not os.path.isfile(args.apk):
         print("error: APK not found: %s" % args.apk, file=sys.stderr)
         return EXIT_ERROR
-    man = manifest_mod.read_manifest(args.apk, aapt2=None if args.no_aapt2 else "auto")
+    try:
+        man = manifest_mod.read_manifest(args.apk, aapt2=None if args.no_aapt2 else "auto")
+    except Exception as e:  # not a zip, no AndroidManifest.xml, or a manifest the reader cannot parse
+        print("error: could not read a manifest from %s (%s: %s)" % (args.apk, type(e).__name__, e), file=sys.stderr)
+        return EXIT_ERROR
     res = oracles.static_oracle(man)
     print(json.dumps({"manifest": man, "static_cross_check": res}, indent=1))
     return EXIT_OK
 
 
 def cmd_render(args) -> int:
-    with open(args.report, encoding="utf-8") as f:
-        rep = json.load(f)
-    sys.stdout.write(report.render_markdown(rep))
+    try:
+        with open(args.report, encoding="utf-8") as f:
+            rep = json.load(f)
+        text = report.render_markdown(rep)
+    except OSError as e:
+        print("error: cannot read %s: %s" % (args.report, e.strerror or e), file=sys.stderr)
+        return EXIT_ERROR
+    except (ValueError, KeyError, TypeError) as e:
+        print("error: %s is not a hingeprobe report.json (%s: %s)" % (args.report, type(e).__name__, e),
+              file=sys.stderr)
+        return EXIT_ERROR
+    sys.stdout.write(text)
     return EXIT_OK
 
 

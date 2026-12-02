@@ -2,9 +2,13 @@
 """Copy finished runs into examples/.
 
     python3 scripts/collect_examples.py <runs-dir>
+    python3 scripts/collect_examples.py <runs-dir> --recheck <name>
 
 <runs-dir> holds <subject>/run1 and <subject>/run2 as written by
-`hingeprobe run -o`. For run1 the reports, the state extracts and the
+`hingeprobe run -o`. With --recheck, <subject>/run1 is copied to
+examples/<subject>/<name>/ instead (reports and stdout only) and the
+existing run1 and run2 are left alone; this is for running a subject again
+with a later version of the tool. For run1 the reports, the state extracts and the
 screenshots (written again at half size) are copied; for run2 only the
 reports. UI dumps and logcat files are left out to keep the repository small. The two lines of stdout.txt that
 print absolute output paths are dropped, and the directory part of the APK
@@ -41,12 +45,15 @@ def halve(src, dst):
 
 def main():
     runs = sys.argv[1]
+    recheck = sys.argv[3] if len(sys.argv) > 3 and sys.argv[2] == "--recheck" else None
     for subject in sorted(os.listdir(runs)):
         for run in ("run1", "run2"):
             src = os.path.join(runs, subject, run)
             if not os.path.exists(os.path.join(src, "report.json")):
                 continue
-            dst = os.path.join(ROOT, "examples", subject, run)
+            if recheck and run != "run1":
+                continue
+            dst = os.path.join(ROOT, "examples", subject, recheck or run)
             if os.path.isdir(dst):
                 shutil.rmtree(dst)
             os.makedirs(dst)
@@ -55,12 +62,12 @@ def main():
             # path in command_log; cut the directory off here, as the tool now does.
             with open(os.path.join(src, "report.json"), encoding="utf-8") as f:
                 text = f.read()
-            text = re.sub(r'(install -r -t )/[^"]*/([^/"]+\.apk")', r"\1\2", text)
+            text = re.sub(r'(install -r -t (?:-g )?)/[^"]*/([^/"]+\.apk")', r"\1\2", text)
             with open(os.path.join(dst, "report.json"), "w", encoding="utf-8") as f:
                 f.write(text)
             if os.path.exists(os.path.join(src, "stdout.txt")):
                 copy_stdout(os.path.join(src, "stdout.txt"), os.path.join(dst, "stdout.txt"))
-            if run != "run1":
+            if run != "run1" or recheck:
                 continue
             steps = os.path.join(src, "steps")
             for step in sorted(os.listdir(steps)):

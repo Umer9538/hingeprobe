@@ -77,6 +77,20 @@ class Cli(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("# hingeprobe report", out.getvalue())
 
+    def test_render_and_manifest_refuse_bad_files_without_a_traceback(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            bad = os.path.join(d, "x.apk")
+            with open(bad, "w") as f:
+                f.write("not an apk, not json\n")
+            for argv, word in ((["render", bad], "not a hingeprobe report"),
+                               (["render", os.path.join(d, "missing.json")], "cannot read"),
+                               (["manifest", bad], "could not read a manifest")):
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err):
+                    self.assertEqual(cli.main(argv), cli.EXIT_ERROR, argv)
+                self.assertIn(word, err.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

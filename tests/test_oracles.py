@@ -218,6 +218,16 @@ class Process(unittest.TestCase):
     def test_same_pid(self):
         self.assertEqual(o.process_oracle({"pid": 10}, {"pid": 10}, QUIET)["status"], "pass")
 
+    def test_empty_logcat_is_said(self):
+        log = p.parse_logcat("logcat: invalid option -- T\n", PKG)
+        self.assertEqual(log["lines"], 0)
+        r = o.process_oracle({"pid": 5}, {"pid": 5}, log)
+        self.assertEqual(r["status"], "pass")
+        self.assertIn("no lines", r["summary"])
+        real = p.parse_logcat(fx("device", "logcat_rotate_quiet.txt"), PKG)
+        self.assertGreater(real["lines"], 0)
+        self.assertIn("no crash or ANR logged", o.process_oracle({"pid": 5}, {"pid": 5}, real)["summary"])
+
     def test_restart(self):
         r = o.process_oracle({"pid": 10}, {"pid": 11}, QUIET)
         self.assertEqual(r["status"], "fail")

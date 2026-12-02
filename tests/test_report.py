@@ -70,6 +70,16 @@ class Aggregate(unittest.TestCase):
         self.assertEqual(report.summarise(ok, report.aggregate_tests(ok), static)["exit_code"], 0)
         self.assertEqual(report.summarise(bad, report.aggregate_tests(bad), static)["exit_code"], 1)
 
+    def test_window_on_top_at_launch_is_an_observation(self):
+        # wording as written by the runner when a permission dialog had focus after launch
+        s0 = step("00-launch", ["T-Config_Orientation"], letterbox="pass")
+        s0["notes"] = ["after launch the focused Activity is com.google.android.permissioncontroller/"
+                       "com.android.permissioncontroller.permission.ui.GrantPermissionsActivity, not the app: "
+                       "another window is on top of it. The steps still run, but typing and scrolling may not "
+                       "reach the app"]
+        obs = report.observations([s0], {"evidence": {}}, {})
+        self.assertTrue(any(o.startswith("launch: ") and "GrantPermissionsActivity" in o for o in obs))
+
     def test_recreation_never_fails_a_test(self):
         for oracles in report.TEST_ORACLES.values():
             self.assertNotIn("recreation", oracles)

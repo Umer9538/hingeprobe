@@ -446,7 +446,7 @@ def parse_logcat(text: str, package: str, tokens: Optional[List[str]] = None) ->
     by token."""
     token_set = {str(t) for t in (tokens or []) if t}
     out = {"proc_starts": [], "proc_deaths": [], "kills": [], "crashes": [], "anrs": [],
-           "lifecycle": [], "recreate_events": [], "config_changes": 0}
+           "lifecycle": [], "recreate_events": [], "config_changes": 0, "lines": 0}
     pkg_re = re.compile(r"(?<![\w.])" + re.escape(package) + r"(?![\w.])")
     lines = text.splitlines()
     for i, line in enumerate(lines):
@@ -454,6 +454,7 @@ def parse_logcat(text: str, package: str, tokens: Optional[List[str]] = None) ->
         if not m:
             continue
         ts, pid, tag, msg = m.group(1), int(m.group(2)), m.group(5), m.group(6)
+        out["lines"] += 1
         if tag == "configuration_changed":
             out["config_changes"] += 1
             continue
