@@ -134,6 +134,39 @@ class Skip(unittest.TestCase):
         self.assertEqual(kinds, set(rn.STEP_KINDS))
 
 
+class Reseed(unittest.TestCase):
+    """After a step that lost the text, the token is typed again. If that
+    cannot be read back, later steps must try again instead of staying
+    cannot-judge (Pixel 8 run of subject D, steps 12 and 15)."""
+
+    def cont(self, text_status):
+        return {"evidence": {"text_status": text_status, "scroll_status": "cannot-judge"}}
+
+    def test_retries_when_an_earlier_retype_was_not_read_back(self):
+        r = make()
+        calls = []
+
+        def fake_seed_text():
+            calls.append(1)
+            r.seed["text_ok"] = len(calls) >= 2      # second try works
+        r.seed_text = fake_seed_text
+        r.text_was_seeded = True
+        r.seed = {"token": "hp48213", "text_ok": True}
+        r.reseed_after(self.cont("fail"), [])        # typed again, not read back
+        self.assertFalse(r.seed["text_ok"])
+        notes = r.reseed_after(self.cont("cannot-judge"), [])
+        self.assertEqual(len(calls), 2)
+        self.assertTrue(r.seed["text_ok"])
+        self.assertIn("typed it once more", notes[0])
+
+    def test_never_retypes_in_an_app_where_typing_never_worked(self):
+        # e.g. a calculator field: typing every step would only pile up input
+        r = make()
+        r.seed_text = lambda: self.fail("must not type")
+        r.seed = {"token": "hp48213", "text_ok": False}
+        self.assertEqual(r.reseed_after(self.cont("cannot-judge"), []), [])
+
+
 class UiDump(unittest.TestCase):
     IDLE = "ERROR: could not get idle state.\n"
 

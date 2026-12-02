@@ -84,6 +84,7 @@ class Runner:
         self.uninstalled: Optional[bool] = None
         self.ui_windows_flag: Optional[bool] = None
         self.ui_failed = False             # the last dump_ui call got nothing
+        self.text_was_seeded = False       # the token has been typed and read back at least once
         self.ui_error: Optional[str] = None
         os.makedirs(os.path.join(out_dir, "steps"), exist_ok=True)
 
@@ -558,6 +559,7 @@ class Runner:
         self.seed = {}
         self.seed_text()
         self.seed_scroll()
+        self.text_was_seeded = self.text_was_seeded or bool(self.seed.get("text_ok"))
 
     def reseed_after(self, cont: Dict, nodes) -> List[str]:
         """Keep the seed valid for the next step. Returns notes."""
@@ -566,6 +568,16 @@ class Runner:
         if ev.get("text_status") == oracles.FAIL:
             self.seed_text()
             notes.append("typed the token again for the next step")
+        elif self.text_was_seeded and not self.seed.get("text_ok"):
+            # Typing worked earlier in this run and the last attempt could
+            # not be read back (seen once on a phone, after a rotation to
+            # 270). Without another try the text check stays cannot-judge
+            # for every later step.
+            self.seed_text()
+            notes.append("the token could not be read back when it was typed again earlier; typed it once more%s"
+                         % ("" if self.seed.get("text_ok") else ", again without reading it back"))
+        if self.seed.get("text_ok"):
+            self.text_was_seeded = True
         if ev.get("scroll_status") == oracles.FAIL:
             self.seed_scroll()
             notes.append("scrolled the list again for the next step")

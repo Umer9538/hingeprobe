@@ -11,7 +11,8 @@ from tests import minischema
 
 ROOT = os.path.dirname(os.path.dirname(__file__))
 REPORTS = sorted(glob.glob(os.path.join(ROOT, "examples", "*", "run*", "report.json"))
-                 + glob.glob(os.path.join(ROOT, "examples", "*", "recheck*", "report.json")))
+                 + glob.glob(os.path.join(ROOT, "examples", "*", "recheck*", "report.json"))
+                 + glob.glob(os.path.join(ROOT, "examples", "P_*", "*", "report.json")))
 
 
 def load(path):
@@ -87,6 +88,17 @@ class Aggregate(unittest.TestCase):
         s1["oracles"]["letterbox"]["evidence"] = {"cutout_inset_only": True}
         obs = report.observations([s1], {"evidence": {}}, {})
         self.assertTrue(any(o.startswith("display cutout: in steps 1 ") for o in obs), obs)
+
+    def test_phone_sized_display_is_said(self):
+        # reports of the Pixel 8 run (sw411dp in every step); they were made
+        # before this line existed, so it is computed here from their steps
+        for sub in ("C_flutter_state_kept", "D_flutter_state_lost"):
+            rep = load(os.path.join(ROOT, "examples", "P_pixel8_android17", sub, "report.json"))
+            obs = report.observations(rep["steps"], rep["static_cross_check"], rep["options"])
+            self.assertTrue(any("under 600dp" in o and "sw411dp" in o for o in obs), obs)
+        emu = load(os.path.join(ROOT, "examples", "A_flutter_default", "run1", "report.json"))
+        obs = report.observations(emu["steps"], emu["static_cross_check"], emu["options"])
+        self.assertFalse(any("every step ran on a display under 600dp" in o for o in obs))
 
     def test_recreation_never_fails_a_test(self):
         for oracles in report.TEST_ORACLES.values():

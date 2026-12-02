@@ -136,6 +136,12 @@ def observations(steps: List[Dict], static: Dict, options: Dict) -> List[str]:
     for c in (options or {}).get("compat_overrides") or []:
         out.append("ran with app-compat change %s %sd for this app; results describe that configuration"
                    % (c["change"], c["action"]))
+    sws = [(s.get("observed_after") or {}).get("display_sw_dp") for s in steps if s["status"] != "not-exercised"]
+    sws = [x for x in sws if x]
+    if sws and max(sws) < 600:
+        out.append("every step ran on a display under 600dp smallest width (largest seen: sw%ddp). Google's "
+                   "Tier 3 page says to test at 600dp and above, so these results describe the app on this "
+                   "device and say nothing about a large screen" % max(sws))
     for s in steps[:1]:
         for n in s.get("notes", []):
             if "another window is on top" in n:

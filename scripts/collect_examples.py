@@ -3,6 +3,7 @@
 
     python3 scripts/collect_examples.py <runs-dir>
     python3 scripts/collect_examples.py <runs-dir> --recheck <name>
+    python3 scripts/collect_examples.py --physical <run-dir> <folder under examples/>
 
 <runs-dir> holds <subject>/run1 and <subject>/run2 as written by
 `hingeprobe run -o`. With --recheck, <subject>/run1 is copied to
@@ -43,7 +44,30 @@ def halve(src, dst):
     image.write_png(image.Image(len(rows[0]) // 3, len(rows), rows), dst)
 
 
+def copy_physical(src, dest):
+    """Reports of a run on a physical device: report.json and report.md
+    only, with the adb serial replaced by the word PHYSICAL-DEVICE. No
+    screenshots, UI dumps or state files: on a personal phone they can show
+    other apps and their data."""
+    import json
+    with open(os.path.join(src, "report.json"), encoding="utf-8") as f:
+        text = f.read()
+    serial = json.loads(text)["device"]["serial"]
+    dst = os.path.join(ROOT, "examples", dest)
+    os.makedirs(dst, exist_ok=True)
+    for name in ("report.json", "report.md"):
+        with open(os.path.join(src, name), encoding="utf-8") as f:
+            body = f.read()
+        if serial not in body:
+            raise SystemExit("serial not found in %s; nothing was written" % name)
+        with open(os.path.join(dst, name), "w", encoding="utf-8") as f:
+            f.write(body.replace(serial, "PHYSICAL-DEVICE"))
+    print("copied", dest)
+
+
 def main():
+    if sys.argv[1] == "--physical":
+        return copy_physical(sys.argv[2], sys.argv[3])
     runs = sys.argv[1]
     recheck = sys.argv[3] if len(sys.argv) > 3 and sys.argv[2] == "--recheck" else None
     for subject in sorted(os.listdir(runs)):
