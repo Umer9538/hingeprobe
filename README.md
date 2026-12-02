@@ -12,11 +12,18 @@ no tool can tell you "you will pass".
   evidence per step (screenshot, UI tree, `dumpsys` extracts, logcat).
 - Exit code 1 when any check fails, so it can gate CI.
 
-Status: version 0.2.0, 2 December 2026. All committed runs are from **one** setup (Android Emulator 36.5.10,
-Android 17 image, `pixel_9_pro_fold` profile, Apple-silicon Mac). Version 0.1.0 was also run once on one phone
-(Pixel 4a, Android 13) with two of the test apps; that run gave three wrong results (a letterbox fail for a
-correct split-screen half, a cutout inset called a letterbox, a freeform window counted although it was never
-shown), which are fixed and covered by unit tests, but 0.2.0 has not been run on the phone. See
+Status: version 0.2.0, 2 December 2026. All emulator runs are from **one** setup (Android Emulator 36.5.10,
+Android 17 image, `pixel_9_pro_fold` profile, Apple-silicon Mac). On physical devices there are two runs of two
+test apps each, both on slab phones, where the fold steps cannot run:
+
+- Version 0.2.0 on a Pixel 8 (Android 17). Reports are in
+  [`examples/P_pixel8_android17`](examples/P_pixel8_android17); no wrong verdict was found in them.
+- Version 0.1.0 on a Pixel 4a (Android 13). That run gave three wrong results (a letterbox fail for a correct
+  split-screen half, a cutout inset called a letterbox, a freeform window counted although it was never
+  shown). They are fixed, but the fixes are checked by unit tests only: the phone was not available again, so
+  0.2.0 has not run on Android 13.
+
+See
 [What this cannot tell you](#what-this-cannot-tell-you).
 
 ## Why
@@ -64,8 +71,12 @@ What the run leaves behind:
   `adb shell wm user-rotation free` and `adb emu unfold` undo the visible ones.
 
 hingeprobe **refuses to run on a physical device** unless you pass `--allow-physical`, because of those
-changes. `--allow-physical` was used once, with version 0.1.0, on a Pixel 4a (Android 13); the settings were
-back to their old values afterwards.
+changes. `--allow-physical` has been used on two phones (version 0.2.0 on a Pixel 8 with Android 17, version
+0.1.0 on a Pixel 4a with Android 13), each time with `--skip density`. After both, display size, density and
+the rotation settings were back at their old values, and on the Pixel 8 the tool uninstalled the test app. On a
+phone the app is tested next to whatever else is on it: in split-screen and freeform the screenshots of the
+Pixel 8 run show another app of the owner beside the test app, which is why those screenshots are not in this
+repository. Do not publish the evidence folder of a run on a personal device without looking at it.
 
 Other commands and flags:
 
@@ -150,6 +161,8 @@ What the runs show. Each line is a claim that `scripts/check_expectations.py` re
 JSON for both runs ("holds" or "DOES NOT HOLD" is its output, not hand-written):
 
 <!-- expectations:start -->
+- Pixel 8 (Android 17, version 0.2.0, `--allow-physical --skip density`), subject C: 11 steps exercised and 11 not (6 fold or posture steps: the phone has no fold states; 2 skipped; the narrow freeform resize: the window stayed wider than asked; 2 rotations in freeform: the display did not turn). No check fails, and state continuity passes on all 9 steps where it is judged: holds
+- Pixel 8, subject D: the same 11 steps exercised. State continuity fails on the 8 steps that change the app's size (1, 2, 4, 5, 9, 12, 15, 18) and passes when a second app takes focus (21); nothing else fails. On steps 12 and 15 the fail rests on the scroll position alone: the token typed again after step 9 could not be read back, so the text part is cannot-judge there: holds
 - A, run once more with version 0.2.0 (`recheck_0.2.0/`): every check on every step gives the same result as in run 1: holds
 - D, run once more with version 0.2.0 (`recheck_0.2.0/`): every check on every step gives the same result as in run 1: holds
 - A (clean app): no check fails: run 1 holds, run 2 holds
@@ -254,9 +267,9 @@ Two things these runs turned up that are worth knowing on their own, both on thi
   installing with `-g`, and a foreign Activity on top after launch is reported, but an overlay that is not an
   Activity is not detected.
 - **Real foldables.** An emulator has no real hinge, no Samsung or other OEM window policies, and this image
-  has the same density on both displays. The one phone run was on a slab phone, where the fold steps are "not
-  exercised".
-- **Other Android versions.** The committed runs are all on Android 17 (API 37). On Android 16 and later the
+  has the same density on both displays. Both phone runs were on slab phones, where the six fold and posture
+  steps are "not exercised" and every display is under 600dp, below where Tier 3 is tested.
+- **Other Android versions.** The committed runs are all on Android 17 (API 37), emulator and Pixel 8. On Android 16 and later the
   system ignores orientation locks on large displays for apps that target API 36 or higher, so a lock that
   letterboxes on Android 15 can look fine here. `--compat-disable UNIVERSAL_RESIZABLE_BY_DEFAULT` approximates
   the older behaviour on a new image; an older foldable image would be the real test and was not tried. The
@@ -264,13 +277,16 @@ Two things these runs turned up that are worth knowing on their own, both on thi
   may be more.
 - **Split-screen with a second app, and desktop windowing.** No working `adb` command was found for either on
   the tested image. Split-screen is entered with one app only.
-- **Paths in the tool that were never run on a device:** an emulator without fold states; the
-  `cmd device_state` fallback for folding; an ANR; an app in size-compatibility mode; a failed restore (the
-  warning that something is still changed is only unit-tested); SIGHUP.
+- **Paths in the tool that were never run on a device:** the `cmd device_state` fallback for folding; an ANR;
+  an app in size-compatibility mode; a failed restore (the warning that something is still changed is only
+  unit-tested); SIGHUP; the second try after a retyped token could not be read back, and the report line that
+  says every step ran below 600dp (both were added after the Pixel 8 run showed the need, and are unit-tested
+  against its reports). A device without fold states has now been run (the two phones); an emulator without
+  them has not.
 - **Paths that were run, but left no report in this repository** (see
   [`examples/README.md`](examples/README.md), "Runs that are not committed"): a package name as target (the
   preinstalled Clock app, complete run); Ctrl-C and `kill` in the middle of a run; `--skip`; `--no-grant` and
-  `--keep-installed`; version 0.1.0 with `--allow-physical` on a Pixel 4a.
+  `--keep-installed`; version 0.1.0 with `--allow-physical` on a Pixel 4a (Android 13).
 - **Linux, Windows, x86 emulators, physical foldables, CI runners.** Not run. The GitHub Actions file in
   `examples/` is an untested starting point.
 

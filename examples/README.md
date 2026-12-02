@@ -10,6 +10,8 @@ Two versions of the tool made these runs; each `report.json` says which (`tool.v
 - `A_flutter_default/recheck_0.2.0` and `D_flutter_state_lost/recheck_0.2.0`: the same two APKs run once more
   with version 0.2.0, reports only. Every check on every step gives the same result as in `run1`.
 - Folders `T1_` to `T5_`: third-party apps, version 0.2.0, see [Third-party apps](#third-party-apps).
+- `P_pixel8_android17`: subjects C and D on a physical phone, version 0.2.0, see
+  [Physical phone](#physical-phone-pixel-8-android-17).
 
 Version 0.2.0 differs from 0.1.0 in what it reports for a display-cutout inset, for a window whose task bounds
 are missing, for typed text found outside a text field, for a fold or density step that changed nothing, for
@@ -53,6 +55,8 @@ hingeprobe run <apk> -s emulator-5554 -o <dir> -q
 tests run it.
 
 <!-- expectations:start -->
+- Pixel 8 (Android 17, version 0.2.0, `--allow-physical --skip density`), subject C: 11 steps exercised and 11 not (6 fold or posture steps: the phone has no fold states; 2 skipped; the narrow freeform resize: the window stayed wider than asked; 2 rotations in freeform: the display did not turn). No check fails, and state continuity passes on all 9 steps where it is judged: holds
+- Pixel 8, subject D: the same 11 steps exercised. State continuity fails on the 8 steps that change the app's size (1, 2, 4, 5, 9, 12, 15, 18) and passes when a second app takes focus (21); nothing else fails. On steps 12 and 15 the fail rests on the scroll position alone: the token typed again after step 9 could not be read back, so the text part is cannot-judge there: holds
 - A, run once more with version 0.2.0 (`recheck_0.2.0/`): every check on every step gives the same result as in run 1: holds
 - D, run once more with version 0.2.0 (`recheck_0.2.0/`): every check on every step gives the same result as in run 1: holds
 - A (clean app): no check fails: run 1 holds, run 2 holds
@@ -144,6 +148,50 @@ A change that would turn the four `cannot-judge` of T1 into `pass` (do not call 
 has labelled elements of the app) was written and unit-tested, but could not be run: the host ran out of disk
 space and the emulator no longer started. It is not in this version.
 
+## Physical phone (Pixel 8, Android 17)
+
+`P_pixel8_android17/C_flutter_state_kept` and `P_pixel8_android17/D_flutter_state_lost`: one run each of
+subjects C and D on a Pixel 8 (Android 17, 1080x2400, 420 dpi, sw411dp) over wireless adb, made by the
+repository owner with version 0.2.0 (commit `5020d46`):
+
+```bash
+hingeprobe run subject_c.apk -s <serial> --allow-physical --skip density -o <dir>
+```
+
+Only `report.json` and `report.md` are committed, and `scripts/collect_examples.py --physical` replaced the adb
+serial in them by the word `PHYSICAL-DEVICE`. Screenshots, UI dumps and state files are left out on purpose:
+from the split-screen step on, the screenshots show another app that was open on the phone next to the test
+app. The evidence links in the two reports are therefore dead. The screenshots were looked at before leaving
+them out.
+
+What the reports say, and how it compares with the screenshots:
+
+- **11 of 22 steps exercised, in both runs.** Not exercised: the six fold and posture steps (the phone
+  reports one device state, `DEFAULT`); the two density steps (skipped on the command line); the narrow
+  freeform resize; the two rotations in freeform. This count is right for a phone that does not fold.
+- **Narrow freeform resize (step 17).** The tool asked for a window 432 px wide and the system made it 577 px
+  wide and as tall as asked. The step is "not exercised" because the bounds are not the ones asked for. A
+  resize did happen, so this is the tool being strict, and the checks did not run on that size.
+- **Rotation in freeform (steps 19, 20).** `wm user-rotation lock 1` did not turn the display while the
+  freeform window was in front. The app asks for no fixed orientation, so the step is "not exercised", not
+  "blocked by app". Why the display stayed is not known.
+- **Freeform itself (step 16)** worked on this phone, unlike on the Pixel 4a: the Activity was resumed and
+  visible in a 577x1080 window, and the screenshot shows it.
+- **C: 0 fail, 50 pass.** Text and list position are where they were in every screenshot. Agrees.
+- **D: 8 fail, all state continuity** (steps 1, 2, 4, 5, 9, 12, 15, 18), pass in step 21 where nothing is
+  resized. The screenshots show the empty field and the list back at the top in those steps. Agrees.
+- **A gap in D, steps 12 and 15:** after step 9 (rotation to 270) the tool typed the token again and could not
+  read it back, for a reason that was not found. Version 0.2.0 as run then did not try again, so in steps 12
+  and 15 the text half of the check was `cannot-judge` and the fail rests on the scroll position alone. The
+  verdict is still right. The tool now types again on the next step; that change is unit-tested only.
+- **Display size.** Every step ran at sw411dp. Google's Tier 3 page tests at 600dp and above, so a `pass` for
+  `T-Config_Orientation` in these two reports says nothing about a large screen. The two reports do not say
+  this themselves; the tool now adds that line under "Worth a look" (a unit test computes it from these
+  reports).
+- The runs took 11 and 18 minutes.
+- Afterwards, as reported by the owner: display size, density and rotation settings at their starting values,
+  test app uninstalled by the tool.
+
 ## Runs that are not committed
 
 These were done on 2 December 2026 during a review of version 0.1.0. They left no report here, so take them as
@@ -171,8 +219,8 @@ the reviewer's notes, not as data you can check.
   repository owner. State continuity behaved as on the emulator (C passed, D failed on rotation and
   split-screen). Wrong results: a letterbox fail for C in split-screen, a "letterbox" note in every landscape
   step, and a freeform step counted as exercised although the app was not on screen. All three are fixed and
-  three ActivityRecords from that run are test fixtures (`activity_api33_*`). Version 0.2.0 has not been run
-  on the phone.
+  three ActivityRecords from that run are test fixtures (`activity_api33_*`). The phone was not available
+  again, so version 0.2.0 has not been run on Android 13 and these three fixes are verified by unit tests only.
 
 ## Notes on individual runs
 

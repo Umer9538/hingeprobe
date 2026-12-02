@@ -13,7 +13,10 @@ against output recorded from that setup, plus three `ActivityRecord` dumps
 from one run on a Pixel 4a with Android 13 (`tests/fixtures/`,
 `activity_api33_*`). That phone run showed two differences from Android 17
 which are handled now: a `}` after the class name in `ActivityRecord{...}`,
-and a task that `am stack list` did not report while in split-screen.
+and a task that `am stack list` did not report while in split-screen. Those
+fixes have not been run on Android 13 since. Version 0.2.0 was run on a
+Pixel 8 with Android 17 (`examples/P_pixel8_android17`); nothing in its
+`dumpsys` text was parsed wrongly.
 
 ## 1. What is run on the device
 
@@ -85,6 +88,15 @@ was already in the wanted state, so the command changed nothing (for example
 "rotate back to portrait" right after a rotation that the app blocked). A rotation that the display
 refuses while the app asks for a fixed orientation is marked **blocked by
 app** (see 2d).
+
+**Phones.** A device with a single device state has no fold or posture
+steps (six "not exercised"). On the Pixel 8 two more things kept steps from
+being exercised: `am task resize` to 432 px width gave a 577 px wide window
+(the bounds must match what was asked within 4 px, so the step does not
+count although the window did change size), and `wm user-rotation lock 1` did
+not turn the display while a freeform window was in front. When no exercised
+step ran on a display of 600dp or more, the report says so under "Worth a
+look".
 
 **Freeform on a phone.** On the Pixel 4a (Android 13) `am start
 --windowingMode 5` produced an ActivityRecord in mode `freeform` that was
@@ -238,7 +250,11 @@ Only `fail` changes the exit code.
 - Scroll: pass if any anchor label is still visible; fail if none is and a
   label that had been scrolled out is visible again; `cannot-judge` otherwise.
 - After a fail the tool types and scrolls again so the next step is judged on
-  its own.
+  its own. If the token typed again cannot be read back, the text half is
+  `cannot-judge` on the next step and the tool types once more after it. (In
+  the Pixel 8 run of subject D this happened after step 9, and the version
+  used there did not try again, so steps 12 and 15 were judged on the scroll
+  position alone.)
 - `cannot-judge` whenever the app shows no editable field or no scrollable
   list with readable children to `uiautomator`. A Flutter app with semantics
   disabled, a canvas or game UI, or a screen with no input lands here. The

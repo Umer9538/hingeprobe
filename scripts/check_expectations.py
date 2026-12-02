@@ -281,8 +281,67 @@ def signature(rep):
             for s in rep["steps"]]
 
 
+# ---- one run each on a physical phone (Pixel 8, Android 17), made by the repository owner ----
+
+def load_path(*parts):
+    p = os.path.join(ROOT, "examples", *parts, "report.json")
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def reasons(r, word):
+    return [s["index"] for s in r["steps"] if s["status"] == "not-exercised" and word in (s.get("reason") or "")]
+
+
+def phone_common(r):
+    """What both phone runs have in common: which steps could run at all."""
+    return (r["device"]["is_emulator"] is False and r["device"]["model"] == "Pixel 8"
+            and r["tool"]["version"] == "0.2.0" and r["options"]["allow_physical"] is True
+            and r["summary"]["steps_exercised"] == 11 and r["summary"]["steps_not_exercised"] == 11
+            and reasons(r, "device state") == [3, 6, 7, 8, 10, 11]      # no fold states on a slab phone
+            and reasons(r, "skipped by --skip") == [13, 14]
+            and reasons(r, "task bounds are") == [17]                   # window not resized to the wanted width
+            and reasons(r, "rotation") == [19, 20]                      # display did not rotate in freeform
+            and r["steps"][16]["status"] == "exercised"
+            and r["steps"][16]["observed_after"]["activity"]["state"] == "RESUMED"
+            and r["options"]["uninstalled_after_run"] is True)
+
+
+PHYSICAL = [
+    (("P_pixel8_android17", "C_flutter_state_kept"),
+     "Pixel 8 (Android 17, version 0.2.0, `--allow-physical --skip density`), subject C: 11 steps exercised and "
+     "11 not (6 fold or posture steps: the phone has no fold states; 2 skipped; the narrow freeform resize: the "
+     "window stayed wider than asked; 2 rotations in freeform: the display did not turn). No check fails, and "
+     "state continuity passes on all 9 steps where it is judged",
+     lambda r: phone_common(r) and r["summary"]["oracle_results"] == {"pass": 50, "fail": 0, "cannot_judge": 0}
+     and len(steps_where(r, "state_continuity", "pass")) == 9),
+    (("P_pixel8_android17", "D_flutter_state_lost"),
+     "Pixel 8, subject D: the same 11 steps exercised. State continuity fails on the 8 steps that change the "
+     "app's size (1, 2, 4, 5, 9, 12, 15, 18) and passes when a second app takes focus (21); nothing else fails. "
+     "On steps 12 and 15 the fail rests on the scroll position alone: the token typed again after step 9 could "
+     "not be read back, so the text part is cannot-judge there",
+     lambda r: phone_common(r) and steps_where(r, "state_continuity", "fail") == [1, 2, 4, 5, 9, 12, 15, 18]
+     and steps_where(r, "state_continuity", "pass") == [21]
+     and not any(steps_where(r, n, "fail") for n in ("process", "letterbox", "orientation_lock"))
+     and [s["index"] for s in r["steps"] if "state_continuity" in s["oracles"]
+          and s["oracles"]["state_continuity"]["evidence"]["text_status"] == "cannot-judge"] == [12, 15]),
+]
+
+
 def main():
     bad = 0
+    for parts, text, fn in PHYSICAL:
+        rep = load_path(*parts)
+        if rep is None:
+            continue
+        try:
+            ok = bool(fn(rep))
+        except Exception:
+            ok = False
+        bad += 0 if ok else 1
+        print("- %s: %s" % (text, "holds" if ok else "DOES NOT HOLD"))
     for subject_dir, subject, folder, version in RECHECKS:
         old, new = load(subject_dir, "run1"), load(subject_dir, folder)
         if new is None:
